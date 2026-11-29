@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Air Fryer Crispy Brussels Sprouts with Balsamic Glaze</title>
+      <link>https://viralmia.me/recipes/air-fryer-crispy-brussels-sprouts-balsamic-glaze</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/air-fryer-crispy-brussels-sprouts-balsamic-glaze</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Snacks &amp; Sides</category>
+      <description>Make restaurant-quality air fryer brussels sprouts at home in under 15 minutes. Super crispy, tossed in tangy balsamic glaze, and cheaper than DoorDash.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/kvbotn1581012881.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>How to Store Fresh Cilantro and Parsley So They Last a Full Month</title>
       <link>https://viralmia.me/recipes/how-to-store-fresh-herbs-cilantro-parsley-month</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/how-to-store-fresh-herbs-cilantro-parsley-month</guid>
@@ -221,15 +230,6 @@
       <category>Quick Dinners</category>
       <description>Fast, flavorful, and zero sink pileup. These easy black bean taco bowls whip up in 15 minutes using canned beans, warm spices, and pantry staples.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/j8c1d51782772399.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Grandma’s 25-Minute Fluffy Buttermilk Biscuits (Under $3 a Batch!)</title>
-      <link>https://viralmia.me/recipes/grandmas-fluffy-buttermilk-biscuits-25-minutes</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/grandmas-fluffy-buttermilk-biscuits-25-minutes</guid>
-      <pubDate>Mon, 16 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Comfort Food</category>
-      <description>Skip the pricey brunch takeout! These fluffy buttermilk biscuits bake up golden and sky-high in 25 minutes using budget-friendly pantry staples.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/q47rkb1762324620.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>

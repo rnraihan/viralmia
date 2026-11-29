@@ -31,6 +31,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://viralmia.me/category/snacks-sides</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://viralmia.me/category/kitchen-hacks</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
@@ -61,12 +67,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/snacks-sides</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://viralmia.me/category/desserts-sweets</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
@@ -77,6 +77,16 @@
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://viralmia.me/recipes/air-fryer-crispy-brussels-sprouts-balsamic-glaze</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.themealdb.com/images/media/meals/kvbotn1581012881.jpg</image:loc>
+      <image:title>Air Fryer Crispy Brussels Sprouts with Balsamic Glaze</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://viralmia.me/recipes/how-to-store-fresh-herbs-cilantro-parsley-month</loc>
