@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Cozy Spiced Cinnamon Roll Apple Cobbler</title>
+      <link>https://viralmia.me/recipes/cozy-spiced-cinnamon-roll-apple-cobbler</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/cozy-spiced-cinnamon-roll-apple-cobbler</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Desserts &amp; Sweets</category>
+      <description>Bake a quick cinnamon roll apple cobbler in a single skillet. Warm apples and store-bought dough beat takeout cravings in under thirty minutes.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/7b862e1763194846.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>15-Minute Teriyaki Chicken Fried Rice</title>
       <link>https://viralmia.me/recipes/15-minute-teriyaki-chicken-fried-rice</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/15-minute-teriyaki-chicken-fried-rice</guid>
@@ -221,15 +230,6 @@
       <category>Comfort Food</category>
       <description>Forget standing over a hot stove. This slow cooker potato leek soup uses a simple starch trick for a velvety texture without the constant stirring.</description>
       <enclosure url="https://images.pexels.com/photos/31997380/pexels-photo-31997380.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
-    </item>
-    <item>
-      <title>The $0 Rice Hack: Why I Put Ice Cubes in My Microwave (And Saved $25)</title>
-      <link>https://viralmia.me/recipes/how-to-reheat-rice-in-microwave-ice-cube-hack</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/how-to-reheat-rice-in-microwave-ice-cube-hack</guid>
-      <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Kitchen Hacks</category>
-      <description>Stop eating crunchy leftover rice! Use Mia&apos;s simple ice cube trick to reheat rice in the microwave for fluffy results every time. Save money on takeout tonight.</description>
-      <enclosure url="https://images.pexels.com/photos/19813728/pexels-photo-19813728.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
   </channel>
 </rss>
