@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>How to Bake Juicy Chicken Breast Without Brining or Drying Out</title>
+      <link>https://viralmia.me/recipes/how-to-bake-juicy-chicken-breast</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/how-to-bake-juicy-chicken-breast</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Kitchen Hacks</category>
+      <description>Stop eating rubbery chicken. Learn how to bake juicy chicken breast every single time using a simple pound-and-sear pantry trick that costs under $3 a plate.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/wyrqqq1468233628.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>Cozy Spiced Cinnamon Roll Apple Cobbler</title>
       <link>https://viralmia.me/recipes/cozy-spiced-cinnamon-roll-apple-cobbler</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/cozy-spiced-cinnamon-roll-apple-cobbler</guid>
@@ -221,15 +230,6 @@
       <category>Breakfast &amp; Brunch</category>
       <description>Ditch the soggy microwave sticks! These air fryer french toast sticks are perfectly golden, crisp on the edges, and soft inside. Ready in under 15 minutes.</description>
       <enclosure url="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" type="image/jpeg" />
-    </item>
-    <item>
-      <title>The Lazy Girl Guide to Silky Slow Cooker Potato Leek Soup</title>
-      <link>https://viralmia.me/recipes/slow-cooker-potato-leek-soup</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/slow-cooker-potato-leek-soup</guid>
-      <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Comfort Food</category>
-      <description>Forget standing over a hot stove. This slow cooker potato leek soup uses a simple starch trick for a velvety texture without the constant stirring.</description>
-      <enclosure url="https://images.pexels.com/photos/31997380/pexels-photo-31997380.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
   </channel>
 </rss>
