@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>One-Pot Creamy Cheddar Broccoli Soup (Panera Copycat)</title>
+      <link>https://viralmia.me/recipes/one-pot-creamy-cheddar-broccoli-soup-copycat</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/one-pot-creamy-cheddar-broccoli-soup-copycat</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Comfort Food</category>
+      <description>Make restaurant-style broccoli cheddar soup copycat at home in just 25 minutes. A rich, velvety one-pot comfort food with zero graininess.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/tvvxpv1511191952.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>How to Bake Juicy Chicken Breast Without Brining or Drying Out</title>
       <link>https://viralmia.me/recipes/how-to-bake-juicy-chicken-breast</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/how-to-bake-juicy-chicken-breast</guid>
@@ -221,15 +230,6 @@
       <category>Kitchen Hacks</category>
       <description>Stop tearing up every dinner prep! Here is the simple science-backed trick to chop onions without crying, using tools you already have at home.</description>
       <enclosure url="https://images.pexels.com/photos/36895511/pexels-photo-36895511.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Better Than The Freezer Aisle: My Crispy Air Fryer French Toast Sticks</title>
-      <link>https://viralmia.me/recipes/air-fryer-french-toast-sticks</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/air-fryer-french-toast-sticks</guid>
-      <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Breakfast &amp; Brunch</category>
-      <description>Ditch the soggy microwave sticks! These air fryer french toast sticks are perfectly golden, crisp on the edges, and soft inside. Ready in under 15 minutes.</description>
-      <enclosure url="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" type="image/jpeg" />
     </item>
   </channel>
 </rss>
