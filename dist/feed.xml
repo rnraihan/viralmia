@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>10-Minute Mediterranean Tuna Salad with Avocado (No Mayo)</title>
+      <link>https://viralmia.me/recipes/10-minute-mediterranean-tuna-salad-avocado-no-mayo</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/10-minute-mediterranean-tuna-salad-avocado-no-mayo</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Quick Lunches</category>
+      <description>Crisp, lemony Mediterranean tuna salad with creamy avocado, briny kalamata olives, and zero mayo. Ready in 10 minutes for an easy desk lunch.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>Crispy Air Fryer Salmon Bites with Spicy Mayo Dip</title>
       <link>https://viralmia.me/recipes/crispy-air-fryer-salmon-bites-spicy-mayo</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/crispy-air-fryer-salmon-bites-spicy-mayo</guid>
@@ -221,15 +230,6 @@
       <category>Desserts &amp; Sweets</category>
       <description>Cure your late-night chocolate craving in minutes. This fudgy microwave mug brownie is rich, gooey, and made with simple pantry staples.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/yypvst1511386427.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>One-Pan Creamy Pesto Chicken and Penne</title>
-      <link>https://viralmia.me/recipes/one-pan-creamy-pesto-chicken-penne</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/one-pan-creamy-pesto-chicken-penne</guid>
-      <pubDate>Fri, 20 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Quick Dinners</category>
-      <description>Make creamy pesto chicken pasta in just one pan with zero boiling required. Skip the $35 DoorDash fee and eat in under twenty minutes tonight.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
