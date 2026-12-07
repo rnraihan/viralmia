@@ -44,4 +44,7 @@ jobs:
             git commit -m "✨ Fresh home recipe published: $(date '+%Y-%m-%d')"
             git pull --rebase origin main
             git push origin main
+            echo "⏳ Waiting 60s for Cloudflare Pages deploy before IndexNow ping..."
+            sleep 60
+            node indexnow_ping.js
           fi

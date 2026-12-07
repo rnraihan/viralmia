@@ -240,15 +240,16 @@ button { font-family: inherit; }
 }
 .nav-links {
   display: flex;
-  gap: 26px;
+  gap: 20px;
   align-items: center;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
 }
 .nav-links a {
   position: relative;
   padding: 4px 0;
+  white-space: nowrap;
 }
 .nav-links a::after {
   content: '';
@@ -2931,6 +2932,10 @@ Sitemap: ${SITE_URL}/sitemap.xml
   const adsTxt = `google.com, pub-9090955380596984, DIRECT, f08c47fec0942fa0
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'ads.txt'), adsTxt);
+
+  // IndexNow Verification Key File (Instant indexing on Bing, Yahoo, DuckDuckGo & Yandex)
+  const indexNowKey = '8f4c2e9a7b1d4063a5e8c2f19d3b704e';
+  fs.writeFileSync(path.join(DIST_DIR, `${indexNowKey}.txt`), indexNowKey);
 
   // Cloudflare Pages _redirects
   const redirects = `/recipes/viral-air-fryer-apple%20cider-donuts /recipes/viral-air-fryer-apple-cider-donuts 301

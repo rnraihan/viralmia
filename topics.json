@@ -348,12 +348,6 @@
     "status": "done"
   },
   {
-    "topic": "How to Save Oversalted Soup Without Throwing It Away",
-    "category": "Kitchen Hacks",
-    "keyword": "how to fix salty soup",
-    "status": "pending"
-  },
-  {
     "topic": "15-Minute Teriyaki Chicken Fried Rice (Using Leftover Rice)",
     "category": "Quick Dinners",
     "keyword": "teriyaki chicken fried rice",
@@ -364,12 +358,6 @@
     "category": "Desserts & Sweets",
     "keyword": "cinnamon roll apple cobbler",
     "status": "done"
-  },
-  {
-    "topic": "The Butter Grater Trick for Flakiest Pastries and Scones",
-    "category": "Kitchen Hacks",
-    "keyword": "how to grate cold butter",
-    "status": "pending"
   },
   {
     "topic": "One-Pot Creamy Cheddar Broccoli Soup (Panera Copycat)",
@@ -384,22 +372,10 @@
     "status": "done"
   },
   {
-    "topic": "How to Keep Bananas from Ripening Too Fast (The Stem Wrap Trick)",
-    "category": "Kitchen Hacks",
-    "keyword": "how to keep bananas fresh",
-    "status": "pending"
-  },
-  {
     "topic": "10-Minute Mediterranean Tuna Salad with Avocado (No Mayo)",
     "category": "Quick Lunches",
     "keyword": "mediterranean tuna salad",
     "status": "done"
-  },
-  {
-    "topic": "How to Sharpen Kitchen Knives at Home Using a Ceramic Mug",
-    "category": "Kitchen Hacks",
-    "keyword": "how to sharpen knife with mug",
-    "status": "pending"
   },
   {
     "topic": "One-Skillet Crispy Lemon Thyme Chicken Thighs",
@@ -414,16 +390,352 @@
     "status": "done"
   },
   {
-    "topic": "How to Clean an Oven Door Glass Naturally with Baking Soda",
-    "category": "Kitchen Hacks",
-    "keyword": "how to clean oven door glass",
-    "status": "pending"
-  },
-  {
     "topic": "Cozy Creamy Garlic Parmesan Tortellini Soup",
     "category": "Comfort Food",
     "keyword": "creamy tortellini soup",
     "status": "done"
+  },
+  {
+    "topic": "How to Cook Trader Joe's Cauliflower Gnocchi in the Air Fryer So It Gets Actually Crispy",
+    "category": "Air Fryer Meals",
+    "keyword": "trader joes cauliflower gnocchi air fryer crispy",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Frozen Salmon Fillets with Garlic Butter (No Thawing, Exact Time & Temp)",
+    "category": "Air Fryer Meals",
+    "keyword": "frozen salmon in air fryer no thawing time temp",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Reheat Leftover Costco Pizza in an Air Fryer So the Crust Stays Crisp",
+    "category": "Kitchen Hacks",
+    "keyword": "reheat costco pizza in air fryer time temp",
+    "status": "pending"
+  },
+  {
+    "topic": "15-Minute Hot Honey Air Fryer Salmon Bites Rice Bowls",
+    "category": "Air Fryer Meals",
+    "keyword": "hot honey air fryer salmon bites bowl",
+    "status": "pending"
+  },
+  {
+    "topic": "Aldi Red Bag Chicken Sandwich Hack in the Air Fryer (Better Than Chick-fil-A)",
+    "category": "Quick Dinners",
+    "keyword": "aldi red bag chicken air fryer time",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Cook Frozen Chicken Breasts in an Air Fryer Without Drying Them Out",
+    "category": "Air Fryer Meals",
+    "keyword": "frozen chicken breast in air fryer juicy",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Crispy Smashed Baby Potatoes with Garlic Herb Butter",
+    "category": "Snacks & Sides",
+    "keyword": "air fryer smashed baby potatoes garlic butter",
+    "status": "pending"
+  },
+  {
+    "topic": "10-Minute Spicy Tuna Crispy Rice Bites (Easy Air Fryer Shortcut)",
+    "category": "Snacks & Sides",
+    "keyword": "air fryer crispy rice spicy tuna shortcut",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Baked Cinnamon Apples with Oat Crumble in 15 Minutes",
+    "category": "Desserts & Sweets",
+    "keyword": "air fryer baked apples cinnamon crumble 15 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "Everything Bagel Crusted Air Fryer Salmon in 12 Minutes",
+    "category": "Air Fryer Meals",
+    "keyword": "everything bagel air fryer salmon 12 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "15-Minute Leftover Costco Rotisserie Chicken Buffalo Wraps",
+    "category": "Quick Lunches",
+    "keyword": "leftover costco rotisserie chicken buffalo wraps",
+    "status": "pending"
+  },
+  {
+    "topic": "One-Pan Costco Rotisserie Chicken White Enchilada Skillet in 20 Minutes",
+    "category": "Quick Dinners",
+    "keyword": "rotisserie chicken white enchilada skillet",
+    "status": "pending"
+  },
+  {
+    "topic": "Trader Joe's Soup Dumplings 10-Minute Chili Crisp Broth Bowl",
+    "category": "Quick Lunches",
+    "keyword": "trader joes soup dumplings broth bowl hack",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Upgrade Trader Joe's Mandarin Orange Chicken in a Skillet So It Stays Crunchy",
+    "category": "Quick Dinners",
+    "keyword": "trader joes orange chicken crispy skillet hack",
+    "status": "pending"
+  },
+  {
+    "topic": "15-Minute Creamy Garlic Boursin Cheese Pasta with Baby Spinach",
+    "category": "Quick Dinners",
+    "keyword": "15 minute boursin cheese pasta spinach",
+    "status": "pending"
+  },
+  {
+    "topic": "High-Protein Cottage Cheese Alfredo Pasta (Silky 10-Minute Blender Sauce)",
+    "category": "Quick Dinners",
+    "keyword": "cottage cheese alfredo pasta blender sauce",
+    "status": "pending"
+  },
+  {
+    "topic": "15-Minute Egg Roll in a Bowl with Ground Turkey and Coleslaw Mix",
+    "category": "Quick Dinners",
+    "keyword": "ground turkey egg roll in a bowl coleslaw mix",
+    "status": "pending"
+  },
+  {
+    "topic": "20-Minute One-Pan Philly Cheesesteak Skillet with Provolone (Low Carb)",
+    "category": "Quick Dinners",
+    "keyword": "one pan philly cheesesteak skillet provolone",
+    "status": "pending"
+  },
+  {
+    "topic": "Sheet Pan Trader Joe's Gnocchi with Chicken Sausage and Broccolini",
+    "category": "Quick Dinners",
+    "keyword": "sheet pan gnocchi chicken sausage broccolini",
+    "status": "pending"
+  },
+  {
+    "topic": "15-Minute Korean Ground Beef and Rice Bowls Under $3 Per Serving",
+    "category": "Quick Dinners",
+    "keyword": "cheap korean ground beef rice bowls 15 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Fix Watery Mac and Cheese in 2 Minutes Without Ruining the Flavor",
+    "category": "Kitchen Hacks",
+    "keyword": "how to fix watery mac and cheese fast",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Fix Curdled or Broken Cream Sauce Without Starting Over",
+    "category": "Kitchen Hacks",
+    "keyword": "how to fix curdled cream sauce",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Thaw Ground Beef Safely in 10 Minutes Without Gray Microwave Edges",
+    "category": "Kitchen Hacks",
+    "keyword": "thaw ground beef fast without microwave",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Keep Guacamole Bright Green Overnight Using the Cold Water Trick",
+    "category": "Kitchen Hacks",
+    "keyword": "keep guacamole green overnight water trick",
+    "status": "pending"
+  },
+  {
+    "topic": "Why Your Air Fryer Parchment Paper Flies Up (And the 2-Second Safe Fix)",
+    "category": "Kitchen Hacks",
+    "keyword": "stop air fryer parchment paper flying up",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Crisp Up Soggy Restaurant French Fries in 4 Minutes",
+    "category": "Kitchen Hacks",
+    "keyword": "how to reheat soggy french fries crispy",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Peel a Whole Head of Garlic in 15 Seconds Using the Jar Shake Method",
+    "category": "Kitchen Hacks",
+    "keyword": "peel garlic fast jar shake trick",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Fix Oversalted Chili or Stew Fast (What Actually Works vs Myths)",
+    "category": "Kitchen Hacks",
+    "keyword": "how to fix oversalted chili fast",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Soften Rock-Hard Cream Cheese in 3 Minutes Without Melting It",
+    "category": "Kitchen Hacks",
+    "keyword": "soften cream cheese fast without melting",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Stop Pasta Water from Boiling Over Using the Wooden Spoon & Heat Trick",
+    "category": "Kitchen Hacks",
+    "keyword": "stop pasta pot boiling over trick",
+    "status": "pending"
+  },
+  {
+    "topic": "20-Minute Stovetop Marry Me Chickpeas in Creamy Sun-Dried Tomato Sauce",
+    "category": "Comfort Food",
+    "keyword": "20 minute marry me chickpeas skillet",
+    "status": "pending"
+  },
+  {
+    "topic": "15-Minute Creamy Lasagna Soup Shortcut Using Broken Oven-Ready Noodles",
+    "category": "Comfort Food",
+    "keyword": "quick lasagna soup shortcut 15 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "One-Pot Garlic Parmesan Chicken and Orzo Skillet in 20 Minutes",
+    "category": "Comfort Food",
+    "keyword": "one pot garlic parmesan chicken orzo skillet",
+    "status": "pending"
+  },
+  {
+    "topic": "20-Minute Cheeseburger Soup with Ground Beef and Sharp Cheddar",
+    "category": "Comfort Food",
+    "keyword": "20 minute cheeseburger soup ground beef",
+    "status": "pending"
+  },
+  {
+    "topic": "15-Minute French Onion Ground Beef Rice Skillet (One Pan)",
+    "category": "Comfort Food",
+    "keyword": "french onion ground beef rice skillet",
+    "status": "pending"
+  },
+  {
+    "topic": "Cozy 20-Minute Pastina Soup (Italian Penicillin for Cold Winter Nights)",
+    "category": "Comfort Food",
+    "keyword": "20 minute pastina soup italian penicillin",
+    "status": "pending"
+  },
+  {
+    "topic": "15-Minute Creamy Tuscan White Bean Skillet with Crusty Bread",
+    "category": "Comfort Food",
+    "keyword": "creamy tuscan white bean skillet 15 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "One-Pot Hamburger Helper Copycat Using Real Sharp Cheddar (20 Minutes)",
+    "category": "Comfort Food",
+    "keyword": "homemade hamburger helper real cheddar 20 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "15-Minute Creamy Cajun Sausage and Corn Chowder",
+    "category": "Comfort Food",
+    "keyword": "quick cajun sausage corn chowder",
+    "status": "pending"
+  },
+  {
+    "topic": "20-Minute Baked Feta and Roasted Cherry Tomato Soup",
+    "category": "Comfort Food",
+    "keyword": "baked feta tomato soup 20 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "2-Ingredient Greek Yogurt Flatbread (No Yeast, Ready in 12 Minutes)",
+    "category": "Breakfast & Brunch",
+    "keyword": "2 ingredient greek yogurt flatbread no yeast",
+    "status": "pending"
+  },
+  {
+    "topic": "5-Minute Cottage Cheese Scrambled Eggs That Stay Extra Fluffy",
+    "category": "Breakfast & Brunch",
+    "keyword": "cottage cheese scrambled eggs fluffy",
+    "status": "pending"
+  },
+  {
+    "topic": "Make-Ahead Starbucks Copycat Egg Bites in a Muffin Tin (No Sous Vide)",
+    "category": "Breakfast & Brunch",
+    "keyword": "starbucks egg bites muffin tin no sous vide",
+    "status": "pending"
+  },
+  {
+    "topic": "10-Minute Crispy Feta Fried Eggs on Sourdough with Chili Crunch",
+    "category": "Breakfast & Brunch",
+    "keyword": "crispy feta fried eggs chili crunch",
+    "status": "pending"
+  },
+  {
+    "topic": "Overnight High-Protein Tiramisu Chia Oats (5-Minute Prep)",
+    "category": "Breakfast & Brunch",
+    "keyword": "tiramisu overnight oats high protein",
+    "status": "pending"
+  },
+  {
+    "topic": "10-Minute Smashed Chickpea Avocado Salad Sandwich for Work Lunches",
+    "category": "Quick Lunches",
+    "keyword": "smashed chickpea avocado salad sandwich",
+    "status": "pending"
+  },
+  {
+    "topic": "5-Minute Crispy Grinder Salad Wrap Using Deli Turkey and Pepperoncini",
+    "category": "Quick Lunches",
+    "keyword": "viral grinder salad wrap deli turkey",
+    "status": "pending"
+  },
+  {
+    "topic": "10-Minute High-Protein Buffalo Chicken Cottage Cheese Dip",
+    "category": "Snacks & Sides",
+    "keyword": "buffalo chicken cottage cheese dip high protein",
+    "status": "pending"
+  },
+  {
+    "topic": "Crispy Air Fryer Chickpeas That Actually Stay Crunchy for 3 Days",
+    "category": "Snacks & Sides",
+    "keyword": "air fryer chickpeas stay crunchy",
+    "status": "pending"
+  },
+  {
+    "topic": "5-Minute Whipped Cottage Cheese Chocolate Mousse (High Protein Dessert)",
+    "category": "Desserts & Sweets",
+    "keyword": "cottage cheese chocolate mousse 5 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "3-Ingredient No-Bake Biscoff Cookie Butter Truffles",
+    "category": "Desserts & Sweets",
+    "keyword": "3 ingredient biscoff cookie butter truffles",
+    "status": "pending"
+  },
+  {
+    "topic": "10-Minute Single-Serve Air Fryer Chocolate Chip Skillet Cookie",
+    "category": "Desserts & Sweets",
+    "keyword": "single serve air fryer chocolate chip cookie",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Save Oversalted Soup Without Throwing It Away",
+    "category": "Kitchen Hacks",
+    "keyword": "how to fix salty soup",
+    "status": "pending"
+  },
+  {
+    "topic": "The Butter Grater Trick for Flakiest Pastries and Scones",
+    "category": "Kitchen Hacks",
+    "keyword": "how to grate cold butter",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Keep Bananas from Ripening Too Fast (The Stem Wrap Trick)",
+    "category": "Kitchen Hacks",
+    "keyword": "how to keep bananas fresh",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Sharpen Kitchen Knives at Home Using a Ceramic Mug",
+    "category": "Kitchen Hacks",
+    "keyword": "how to sharpen knife with mug",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Clean an Oven Door Glass Naturally with Baking Soda",
+    "category": "Kitchen Hacks",
+    "keyword": "how to clean oven door glass",
+    "status": "pending"
   },
   {
     "topic": "Air Fryer Bang Bang Cauliflower Bites (Crispy & Tangy)",
