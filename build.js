@@ -1573,6 +1573,7 @@ function layout(title, content, meta = {}) {
 
   <!-- Verification & Core SEO -->
   <meta name="msvalidate.01" content="10C2D4086B957B65F94D90B4447965A6">
+  <meta name="p:domain_verify" content="4db0d6e702b523b6df52634d1eb8190c">
   <meta name="description" content="${metaDesc}">
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hreflang="en-US" href="${canonical}">
