@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Cozy Creamy Garlic Parmesan Tortellini Soup</title>
+      <link>https://viralmia.me/recipes/cozy-creamy-garlic-parmesan-tortellini-soup</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/cozy-creamy-garlic-parmesan-tortellini-soup</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Comfort Food</category>
+      <description>Make this creamy tortellini soup in 20 minutes for a cozy weeknight dinner that beats expensive delivery. Simple ingredients, massive comfort.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/zc9cwz1763196177.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>Why These 3-Ingredient Peanut Butter Cookies Actually Work (Food Science)</title>
       <link>https://viralmia.me/recipes/3-ingredient-peanut-butter-cookies-science</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/3-ingredient-peanut-butter-cookies-science</guid>
@@ -221,15 +230,6 @@
       <category>Snacks &amp; Sides</category>
       <description>Crispy air fryer sweet potato cubes tossed in garlic herb seasoning. Easy, budget-friendly 15-minute side dish for under 85 cents a serving.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/5vhbzt1782239221.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>15-Minute Beef and Broccoli Stir Fry That Beats the Delivery Fee</title>
-      <link>https://viralmia.me/recipes/easy-beef-and-broccoli-stir-fry</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/easy-beef-and-broccoli-stir-fry</guid>
-      <pubDate>Sun, 22 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Quick Dinners</category>
-      <description>Skip the $38 takeout bill. This easy beef and broccoli stir fry takes 15 minutes in one hot skillet with tender flank steak and a glossy savory sauce.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/pbzcrx1763765096.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
