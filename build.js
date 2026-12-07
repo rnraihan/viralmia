@@ -1567,6 +1567,10 @@ function layout(title, content, meta = {}) {
     gtag('config', 'G-DWE4LNEEMC');
   </script>
 
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9090955380596984">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9090955380596984" crossorigin="anonymous"></script>
+
   <!-- Verification & Core SEO -->
   <meta name="msvalidate.01" content="10C2D4086B957B65F94D90B4447965A6">
   <meta name="description" content="${metaDesc}">
@@ -2921,6 +2925,11 @@ Sitemap: ${SITE_URL}/sitemap.xml
 \t<user>10C2D4086B957B65F94D90B4447965A6</user>
 </users>`;
   fs.writeFileSync(path.join(DIST_DIR, 'BingSiteAuth.xml'), bingAuthXml);
+
+  // Google AdSense ads.txt (Authorized Digital Sellers)
+  const adsTxt = `google.com, pub-9090955380596984, DIRECT, f08c47fec0942fa0
+`;
+  fs.writeFileSync(path.join(DIST_DIR, 'ads.txt'), adsTxt);
 
   // Cloudflare Pages _redirects
   const redirects = `/recipes/viral-air-fryer-apple%20cider-donuts /recipes/viral-air-fryer-apple-cider-donuts 301
