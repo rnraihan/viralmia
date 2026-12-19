@@ -31,6 +31,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://viralmia.me/category/quick-dinners</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://viralmia.me/category/comfort-food</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
@@ -38,12 +44,6 @@
   </url>
   <url>
     <loc>https://viralmia.me/category/kitchen-hacks</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://viralmia.me/category/quick-dinners</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -77,6 +77,16 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://viralmia.me/recipes/15-minute-boursin-cheese-pasta-spinach</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.themealdb.com/images/media/meals/qcprt21782497529.jpg</image:loc>
+      <image:title>15-Minute Garlic Boursin Cheese Pasta with Baby Spinach</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://viralmia.me/recipes/20-minute-marry-me-chickpeas-skillet</loc>

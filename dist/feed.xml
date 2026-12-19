@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>15-Minute Garlic Boursin Cheese Pasta with Baby Spinach</title>
+      <link>https://viralmia.me/recipes/15-minute-boursin-cheese-pasta-spinach</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/15-minute-boursin-cheese-pasta-spinach</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Quick Dinners</category>
+      <description>Master creamy 15 minute boursin cheese pasta spinach with zero heavy cream. Learn the starch emulsion trick that keeps garlic-herb cheese silky every time.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/qcprt21782497529.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>20-Minute Marry Me Chickpeas Skillet (My Tuesday Night Lifesaver)</title>
       <link>https://viralmia.me/recipes/20-minute-marry-me-chickpeas-skillet</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/20-minute-marry-me-chickpeas-skillet</guid>
@@ -221,15 +230,6 @@
       <category>Kitchen Hacks</category>
       <description>Stop ruining nice end-grain boards with bleach. Learn how to clean wooden cutting boards naturally using coarse kosher salt and cheap lemons for under $1.</description>
       <enclosure url="https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" type="image/jpeg" />
-    </item>
-    <item>
-      <title>One-Pot Creamy Cheddar Broccoli Soup (Panera Copycat)</title>
-      <link>https://viralmia.me/recipes/one-pot-creamy-cheddar-broccoli-soup-copycat</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/one-pot-creamy-cheddar-broccoli-soup-copycat</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Comfort Food</category>
-      <description>Make restaurant-style broccoli cheddar soup copycat at home in just 25 minutes. A rich, velvety one-pot comfort food with zero graininess.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/tvvxpv1511191952.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
