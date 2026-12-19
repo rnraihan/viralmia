@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>20-Minute Marry Me Chickpeas Skillet (My Tuesday Night Lifesaver)</title>
+      <link>https://viralmia.me/recipes/20-minute-marry-me-chickpeas-skillet</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/20-minute-marry-me-chickpeas-skillet</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Comfort Food</category>
+      <description>Tired of takeout fees? This 20-minute marry me chickpeas skillet turns two pantry cans, sun-dried tomatoes, and cream into a fast, rich dinner.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/ctw3ba1763788978.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>The 2-Minute Starch Slurry Fix for Runny Mac and Cheese Sauce</title>
       <link>https://viralmia.me/recipes/how-to-fix-watery-mac-and-cheese-fast</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/how-to-fix-watery-mac-and-cheese-fast</guid>
@@ -221,15 +230,6 @@
       <category>Kitchen Hacks</category>
       <description>Stop eating rubbery chicken. Learn how to bake juicy chicken breast every single time using a simple pound-and-sear pantry trick that costs under $3 a plate.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/wyrqqq1468233628.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Cozy Spiced Cinnamon Roll Apple Cobbler</title>
-      <link>https://viralmia.me/recipes/cozy-spiced-cinnamon-roll-apple-cobbler</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/cozy-spiced-cinnamon-roll-apple-cobbler</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Desserts &amp; Sweets</category>
-      <description>Bake a quick cinnamon roll apple cobbler in a single skillet. Warm apples and store-bought dough beat takeout cravings in under thirty minutes.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/7b862e1763194846.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
