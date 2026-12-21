@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>One-Pot Garlic Parmesan Chicken and Orzo Skillet in 20 Minutes</title>
+      <link>https://viralmia.me/recipes/one-pot-garlic-parmesan-chicken-and-orzo-skillet</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/one-pot-garlic-parmesan-chicken-and-orzo-skillet</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Comfort Food</category>
+      <description>Make a creamy one pot garlic parmesan chicken orzo skillet in just 20 minutes with zero extra pans to wash. Big flavor, minimal weeknight cleanup.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/vwwspt1487394060.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>15-Minute Creamy Lasagna Soup Shortcut Using Broken Oven-Ready Noodles</title>
       <link>https://viralmia.me/recipes/15-minute-creamy-lasagna-soup-shortcut</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/15-minute-creamy-lasagna-soup-shortcut</guid>
@@ -221,15 +230,6 @@
       <category>Kitchen Hacks</category>
       <description>Learn how to soften brown sugar in seconds using a simple microwave trick. Stop wasting rock-hard baking supplies with this quick kitchen hack.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/vvtvtr1511180578.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>10-Minute Mediterranean Tuna Salad with Avocado (No Mayo)</title>
-      <link>https://viralmia.me/recipes/10-minute-mediterranean-tuna-salad-avocado-no-mayo</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/10-minute-mediterranean-tuna-salad-avocado-no-mayo</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Quick Lunches</category>
-      <description>Crisp, lemony Mediterranean tuna salad with creamy avocado, briny kalamata olives, and zero mayo. Ready in 10 minutes for an easy desk lunch.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
