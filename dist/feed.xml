@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>20-Minute One-Pan Philly Cheesesteak Skillet with Provolone</title>
+      <link>https://viralmia.me/recipes/20-minute-one-pan-philly-cheesesteak-skillet-provolone</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/20-minute-one-pan-philly-cheesesteak-skillet-provolone</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Quick Dinners</category>
+      <description>Skip the hoagie roll and make this fast 20-minute one-pan Philly cheesesteak skillet featuring thinly sliced beef, peppers, onions, and melted provolone.</description>
+      <enclosure url="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" type="image/jpeg" />
+    </item>
+    <item>
       <title>How to Keep Guacamole Bright Green for 2 Days Using the Cold Water Trick</title>
       <link>https://viralmia.me/recipes/keep-guacamole-green-overnight-water-trick</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/keep-guacamole-green-overnight-water-trick</guid>
@@ -221,15 +230,6 @@
       <category>Air Fryer Meals</category>
       <description>Stop boiling gummy potato pillows. Learn how to cook Trader Joe&apos;s cauliflower gnocchi in the air fryer so the outside shatters crisp and the inside stays tender.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/yleo1y1784839077.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Cozy Creamy Garlic Parmesan Tortellini Soup</title>
-      <link>https://viralmia.me/recipes/cozy-creamy-garlic-parmesan-tortellini-soup</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/cozy-creamy-garlic-parmesan-tortellini-soup</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Comfort Food</category>
-      <description>Make this creamy tortellini soup in 20 minutes for a cozy weeknight dinner that beats expensive delivery. Simple ingredients, massive comfort.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/zc9cwz1763196177.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
