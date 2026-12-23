@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>20-Minute Cheeseburger Soup with Ground Beef and Sharp Cheddar</title>
+      <link>https://viralmia.me/recipes/20-minute-cheeseburger-soup-ground-beef</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/20-minute-cheeseburger-soup-ground-beef</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Comfort Food</category>
+      <description>Make this rich 20 minute cheeseburger soup with ground beef and sharp cheddar in a single pot. Creamy, comforting, and minimal dishes to wash.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/sqpqtp1515365614.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>20-Minute One-Pan Philly Cheesesteak Skillet with Provolone</title>
       <link>https://viralmia.me/recipes/20-minute-one-pan-philly-cheesesteak-skillet-provolone</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/20-minute-one-pan-philly-cheesesteak-skillet-provolone</guid>
@@ -221,15 +230,6 @@
       <category>Kitchen Hacks</category>
       <description>Stop eating soggy microwave pizza. Use this quick air fryer method to get that signature Costco crust crunchy and cheese bubbly again in just minutes.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/lrfdwz1764438393.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>How to Cook Trader Joe&apos;s Cauliflower Gnocchi in the Air Fryer So It Gets Actually Crispy</title>
-      <link>https://viralmia.me/recipes/trader-joes-cauliflower-gnocchi-air-fryer-crispy</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/trader-joes-cauliflower-gnocchi-air-fryer-crispy</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Air Fryer Meals</category>
-      <description>Stop boiling gummy potato pillows. Learn how to cook Trader Joe&apos;s cauliflower gnocchi in the air fryer so the outside shatters crisp and the inside stays tender.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/yleo1y1784839077.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
