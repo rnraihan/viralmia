@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>15-Minute French Onion Ground Beef Rice Skillet</title>
+      <link>https://viralmia.me/recipes/15-minute-french-onion-ground-beef-rice-skillet</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/15-minute-french-onion-ground-beef-rice-skillet</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Comfort Food</category>
+      <description>Make a comforting French onion ground beef rice skillet in just 15 minutes. Rich beef flavor, caramelized onions, and melted cheese for under $4 a serving.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/yvpuuy1511797244.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>How to Stop Air Fryer Parchment Paper from Flying Up and Burning</title>
       <link>https://viralmia.me/recipes/stop-air-fryer-parchment-paper-flying-up</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/stop-air-fryer-parchment-paper-flying-up</guid>
@@ -221,15 +230,6 @@
       <category>Snacks &amp; Sides</category>
       <description>Make ultra-crispy air fryer smashed baby potatoes finished with rich garlic herb butter. Tested for maximum crunch using simple food science.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/1550441882.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>The 15-Minute Air Fryer Salmon Hack: No Thawing, No Mess, Just Garlic Butter</title>
-      <link>https://viralmia.me/recipes/air-fryer-frozen-salmon-no-thaw</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/air-fryer-frozen-salmon-no-thaw</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Air Fryer Meals</category>
-      <description>Stop overpaying for takeout because you forgot to defrost dinner. Learn the exact time and temp to cook frozen salmon in the air fryer from frozen.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/prrirc1763781360.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
