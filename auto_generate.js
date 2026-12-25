@@ -233,15 +233,18 @@ async function selectUniqueSmartImage(topic, category, usedImages) {
 
   const unusedInPool = pool.filter(u => !usedImages.has(u));
 
-  // 2. Prioritize crisp 1200px+ high-res images (Unsplash / Pexels) for Google Discover & Pinterest quality
-  for (const candidate of unusedInPool.filter(isHighResPhotoUrl)) {
-    if (await isImageReachable(candidate)) return candidate;
-  }
-
-  // 3. For food dishes (skip for cleaning/equipment kitchen hacks), try exact-dish search on TheMealDB
+  // 2. For food dishes (skip for cleaning/equipment kitchen hacks), try
+  // exact-dish search on TheMealDB FIRST so the photo matches the dish
+  // instead of a generic category pool image.
   if (!isNonFoodKitchenHack(topic, category)) {
     const dynamicImg = await findUniqueMealDbImage(topic, usedImages);
     if (dynamicImg) return dynamicImg;
+  }
+
+  // 3. Then crisp 1200px+ high-res images (Unsplash / Pexels) from the
+  // matched category pool.
+  for (const candidate of unusedInPool.filter(isHighResPhotoUrl)) {
+    if (await isImageReachable(candidate)) return candidate;
   }
 
   // 4. Try remaining unused curated URLs in the matched pool
@@ -258,18 +261,8 @@ async function selectUniqueSmartImage(topic, category, usedImages) {
     if (await isImageReachable(candidate)) return candidate;
   }
 
-  // 6. Last-resort fallback: grab a random unused meal photo from TheMealDB
-  for (let attempt = 0; attempt < 6; attempt++) {
-    try {
-      const r = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
-      if (r.ok) {
-        const d = await r.json();
-        const thumb = d.meals?.[0]?.strMealThumb;
-        if (thumb && !usedImages.has(thumb)) return thumb;
-      }
-    } catch {}
-  }
-
+  // 6. Last resort: reuse the matched category pool's first image rather
+  // than a random unrelated meal photo.
   return pool[0];
 }
 
@@ -373,8 +366,6 @@ async function generateNextPost() {
 
   const isKitchenHack = targetTopic.category === 'Kitchen Hacks';
   const randomServings = isKitchenHack ? '1 Batch' : String([2, 3, 4, 4, 6][Math.floor(Math.random() * 5)]);
-  const randomRating = (4.8 + Math.random() * 0.2).toFixed(1);
-  const randomReviews = Math.floor(Math.random() * 38) + 29;
   const dynamicTemp = (0.78 + Math.random() * 0.14).toFixed(2);
 
   console.log(`🍳 Generating Authentic Post: "${targetTopic.topic}" [${targetTopic.category}]`);
@@ -416,8 +407,6 @@ Return ONLY a valid raw JSON object (no markdown code fences) with these exact k
   "servings": "${randomServings}",
   "calories": "${isKitchenHack ? 'N/A' : 'e.g. 385 kcal'}",
   "costPerServing": "${isKitchenHack ? 'Under $1' : 'e.g. ~$3.50 / serving'}",
-  "rating": "${randomRating}",
-  "reviewCount": ${randomReviews},
   "nutrition": {
     "calories": "${isKitchenHack ? 'N/A' : '385 kcal'}",
     "protein": "${isKitchenHack ? '0g' : '24g'}",
@@ -466,6 +455,10 @@ Return ONLY a valid raw JSON object (no markdown code fences) with these exact k
     if (!recipeData.title || !Array.isArray(recipeData.ingredients) || !Array.isArray(recipeData.instructions)) {
       throw new Error('Generated JSON is missing required recipe fields (title, ingredients, or instructions).');
     }
+    // Never publish invented ratings: a new post starts unrated until
+    // genuine reader reviews exist.
+    delete recipeData.rating;
+    delete recipeData.reviewCount;
     recipeData.category = recipeData.category || targetTopic.category;
     recipeData.date = recipeData.date || new Date().toISOString().split('T')[0];
     recipeData.postStyle = recipeData.postStyle || chosenStyle.id;

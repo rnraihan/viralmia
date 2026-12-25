@@ -102,10 +102,16 @@ function getAllPosts() {
       const content = fs.readFileSync(path.join(POSTS_DIR, file), 'utf8');
       const post = JSON.parse(content);
       post.slug = slugify(post.slug || file.replace(/\.json$/i, ''));
-      // Only show a rating when the post carries a real one; never invent
-      // a rating or review count for new/unrated posts.
-      post.hasRating = Boolean(post.rating && post.reviewCount);
+      // Only show a rating backed by genuine written reviews. Legacy bot
+      // posts carry invented rating/reviewCount values with no reviews
+      // behind them, so they must not render stars or aggregateRating.
+      const writtenReviews = Array.isArray(post.writtenReviews) ? post.writtenReviews.length : 0;
+      post.hasRating = Boolean(post.rating && post.reviewCount && (post.verifiedReviews === true || writtenReviews > 0));
       if (!post.hasRating) { post.rating = ''; post.reviewCount = 0; }
+      // Hide placeholder calories (e.g. "N/A" on kitchen hacks) instead of
+      // printing them on cards.
+      if (!post.calories || /^n\/?a$/i.test(String(post.calories).trim())) post.calories = '';
+      if (post.nutrition && /^n\/?a$/i.test(String(post.nutrition.calories || '').trim())) post.nutrition.calories = '';
       post.prepMinutes = parseMinutes(post.prepTime) || 5;
       post.cookMinutes = parseMinutes(post.cookTime);
       post.totalMinutes = post.prepMinutes + post.cookMinutes;
@@ -126,6 +132,25 @@ function getAllPosts() {
   return posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
+// A post belongs on the Air Fryer page if it is filed there OR it is
+// genuinely an air-fryer recipe filed under another category (desserts,
+// snacks, breakfast...). Kitchen hacks about the appliance stay out.
+function isAirFryerPost(post) {
+  if (post.category === 'Air Fryer Meals') return true;
+  if (post.category === 'Kitchen Hacks') return false;
+  return /air[\s-]?fryer/i.test(`${post.title || ''} ${post.slug || ''}`);
+}
+
+// Request card-sized images from CDNs that support width params.
+function cardImageUrl(url, width = 600) {
+  const u = String(url || '');
+  if (u.includes('images.unsplash.com')) return u.replace(/([?&])w=\d+/, `$1w=${width}`);
+  if (u.includes('images.pexels.com')) {
+    return /[?&]w=\d+/.test(u) ? u.replace(/([?&])w=\d+/, `$1w=${width}`) : `${u}${u.includes('?') ? '&' : '?'}w=${width}`;
+  }
+  return u;
+}
+
 // EDITORIAL LUXURY US FOOD PUBLICATION CSS
 const GLOBAL_CSS = `
 :root {
@@ -135,7 +160,7 @@ const GLOBAL_CSS = `
   --primary-glow: rgba(200, 62, 38, 0.22);
   --sage: #245d4a;
   --sage-light: #eaf4f0;
-  --gold: #d97706;
+  --gold: #92400e;
   --gold-soft: #fef3c7;
   --bg: #fbf8f3;
   --bg-warm: #f4eee4;
@@ -158,6 +183,7 @@ const GLOBAL_CSS = `
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+#recipe-card, .step-row, [id] { scroll-margin-top: 110px; }
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg);
@@ -460,10 +486,9 @@ button { font-family: inherit; }
 .trust-strip-inner {
   max-width: 1260px;
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  flex-wrap: wrap;
   gap: 16px;
   font-size: 13px;
   font-weight: 700;
@@ -472,6 +497,8 @@ button { font-family: inherit; }
 .trust-item {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 8px;
 }
 .trust-item strong { color: var(--ink); }
@@ -1534,7 +1561,7 @@ button { font-family: inherit; }
   .hero h1 { font-size: 33px; }
   .hero p { font-size: 15.5px; }
   .floating-particle { display: none; }
-  .trust-strip-inner { justify-content: center; text-align: center; gap: 10px; font-size: 12px; }
+  .trust-strip-inner { grid-template-columns: repeat(2, 1fr); text-align: center; gap: 10px; font-size: 12px; }
   .featured-title { font-size: 26px; }
   .catalog-title-group h2 { font-size: 25px; }
   .posts-grid { grid-template-columns: 1fr; gap: 22px; }
@@ -1708,6 +1735,7 @@ const GLOBAL_JS = `document.addEventListener('DOMContentLoaded', () => {
   const loadMoreWrap = document.getElementById('loadMoreWrap');
   const loadMoreBtn = document.getElementById('loadMoreBtn');
   const loadMoreMeta = document.getElementById('loadMoreMeta');
+  const catalogCount = document.getElementById('catalogCount');
   const PAGE_SIZE = 24;
   let visibleLimit = PAGE_SIZE;
   let activeSort = 'newest';
@@ -1765,6 +1793,14 @@ const GLOBAL_JS = `document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      if (catalogCount) {
+        catalogCount.textContent = query
+          ? 'Showing ' + matchingCount + ' matching recipe' + (matchingCount === 1 ? '' : 's') + ' & guides'
+          : (activeSort === 'saved'
+            ? 'Showing ' + matchingCount + ' saved recipe' + (matchingCount === 1 ? '' : 's')
+            : 'Showing ' + matchingCount + ' recipes & guides');
+      }
+
       if (searchEmpty) {
         searchEmpty.style.display = matchingCount === 0 ? 'block' : 'none';
       }
@@ -1820,15 +1856,15 @@ const GLOBAL_JS = `document.addEventListener('DOMContentLoaded', () => {
       if (!isFinite(val)) return '';
       const whole = Math.floor(val);
       const frac = val - whole;
-      const fracs = [[0.25, '1/4'], [1 / 3, '1/3'], [0.5, '1/2'], [2 / 3, '2/3'], [0.75, '3/4']];
+      const fracs = [[0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾']];
       for (const pair of fracs) {
-        if (Math.abs(frac - pair[0]) < 0.04) return whole > 0 ? whole + ' ' + pair[1] : pair[1];
+        if (Math.abs(frac - pair[0]) < 0.04) return whole > 0 ? whole + pair[1] : pair[1];
       }
       const rounded = Math.round(val * 4) / 4;
       if (Number.isInteger(rounded)) return String(rounded);
       const rWhole = Math.floor(rounded);
-      const rMap = { 0.25: '1/4', 0.5: '1/2', 0.75: '3/4' };
-      if (rMap[rounded - rWhole]) return rWhole > 0 ? rWhole + ' ' + rMap[rounded - rWhole] : rMap[rounded - rWhole];
+      const rMap = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+      if (rMap[rounded - rWhole]) return rWhole > 0 ? rWhole + rMap[rounded - rWhole] : rMap[rounded - rWhole];
       return String(Math.round(val * 10) / 10);
     };
     const formatMetric = (val) => {
@@ -2195,11 +2231,12 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
     return `<a href="${href}" class="cat-btn ${isAct ? 'active' : ''}">${label}</a>`;
   }).join('');
 
-  const postCards = posts.map((post, idx) => `
+  const gridPosts = featuredPost ? posts.filter(p => p.slug !== featuredPost.slug) : posts;
+  const postCards = gridPosts.map((post, idx) => `
     <article class="post-card" data-category="${escapeAttr(post.category)}" data-slug="${escapeAttr(post.slug)}" data-time="${post.totalMinutes || 15}" data-rating="${escapeAttr(post.rating)}" data-index="${idx}">
       <div class="card-img-wrap">
         <a href="/recipes/${post.slug}/">
-          <img class="post-card-img" src="${escapeAttr(post.heroImage)}" alt="${escapeAttr(post.title)}" width="600" height="412" loading="lazy" decoding="async">
+          <img class="post-card-img" src="${escapeAttr(cardImageUrl(post.heroImage))}" alt="${escapeAttr(post.title)}" width="600" height="412" loading="lazy" decoding="async">
         </a>
         <span class="card-badge">${post.category}</span>
         <span class="card-time-pill">⏱ ${formatTotalTime(post.totalMinutes)}</span>
@@ -2209,8 +2246,8 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
         <div class="card-meta-row">
           ${post.hasRating ? `<div class="card-rating">
             ★★★★★ <strong>${post.rating}</strong> <span>(${post.reviewCount})</span>
-          </div>` : `<div class="card-rating"><span>New recipe</span></div>`}
-          <span>${post.calories || '350 kcal'}</span>
+          </div>` : `<div class="card-rating"><span>Be the first to rate</span></div>`}
+          ${post.calories ? `<span>${post.calories}</span>` : ''}
         </div>
         <h3 class="post-card-title">
           <a href="/recipes/${post.slug}/">${post.title}</a>
@@ -2232,7 +2269,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
     <section class="featured-section">
       <article class="featured-card">
         <a href="/recipes/${featuredPost.slug}/" class="featured-img-wrap">
-          <img src="${escapeAttr(featuredPost.heroImage)}" alt="${escapeAttr(featuredPost.title)}" width="800" height="540" decoding="async">
+          <img src="${escapeAttr(cardImageUrl(featuredPost.heroImage, 900))}" alt="${escapeAttr(featuredPost.title)}" width="800" height="540" loading="lazy" decoding="async">
           <span class="featured-ribbon">🔥 Editor's Pick • Trending Now</span>
         </a>
         <div class="featured-body">
@@ -2246,9 +2283,9 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
           </h2>
           <p class="featured-desc">${featuredPost.description}</p>
           <div class="featured-meta">
-            ${featuredPost.hasRating ? `<span>⭐ ${featuredPost.rating} (${featuredPost.reviewCount} reviews)</span>` : `<span>⭐ New recipe</span>`}
+            ${featuredPost.hasRating ? `<span>⭐ ${featuredPost.rating} (${featuredPost.reviewCount} reviews)</span>` : `<span>⭐ Be the first to rate</span>`}
             <span>⏱ ${formatTotalTime(featuredPost.totalMinutes)}</span>
-            <span>🔥 ${featuredPost.calories || '350 kcal'}</span>
+            ${featuredPost.calories ? `<span>🔥 ${featuredPost.calories}</span>` : ''}
           </div>
           <a href="/recipes/${featuredPost.slug}/" class="featured-cta">Cook This Tonight &rarr;</a>
         </div>
@@ -2265,7 +2302,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
   const pageDesc = isCategory
     ? `Browse Mia's tested ${currentCategory.toLowerCase()} recipes made with everyday US pantry staples—fast, budget-friendly, and designed for busy weeknights.`
     : SITE_DESC;
-  const sectionHeading = isCategory ? `All ${currentCategory}` : 'Latest Tested Recipes &amp; Hacks';
+  const sectionHeading = isCategory ? `All ${currentCategory}` : 'Latest Recipes &amp; Hacks';
 
   const content = `
     <!-- Editorial Hero -->
@@ -2297,14 +2334,14 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
 
         <div class="search-wrapper">
           <span class="search-icon">🔍</span>
-          <input type="text" id="recipe-search" class="search-input" placeholder="Search 15-min pasta, air fryer chicken, soup, storage hacks..." autocomplete="off">
+          <input type="text" id="recipe-search" class="search-input" placeholder="Search pasta, chicken, soup, hacks..." autocomplete="off">
         </div>
 
         <div class="hero-highlights">
           <span class="highlight-pill">⏱️ 15-Minute Focus</span>
           <span class="highlight-pill">💵 Budget-Friendly ($3–$8/serving)</span>
           <span class="highlight-pill">🍳 Minimal Cleanup</span>
-          <span class="highlight-pill">⭐ 4.9/5 Reader Rating</span>
+          <span class="highlight-pill">⭐ Reader-Rated Recipes</span>
         </div>
       </div>
     </section>
@@ -2315,7 +2352,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
         <span class="trust-item">✅ <strong>Standard US Measurements</strong> (Cups, Tbsp &amp; °F)</span>
         <span class="trust-item">🛒 <strong>Everyday Grocery Staples</strong> (Aldi • Trader Joe's • Walmart)</span>
         <span class="trust-item">⚖️ <strong>1x / 2x / 3x Batch Scaler</strong> on Every Recipe</span>
-        <span class="trust-item">🔥 <strong>${posts.length} Tested Recipes</strong> Ready to Cook</span>
+        <span class="trust-item">🔥 <strong>${posts.length} Recipes &amp; Guides</strong> Ready to Cook</span>
       </div>
     </div>
 
@@ -2326,12 +2363,11 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
       <div class="catalog-header-row">
         <div class="catalog-title-group">
           <h2>${sectionHeading}</h2>
-          <span class="catalog-count">Showing ${posts.length} kitchen-tested recipes &amp; guides</span>
+          <span class="catalog-count" id="catalogCount">Showing ${gridPosts.length} recipes &amp; guides</span>
         </div>
         <div class="sort-pills" role="group" aria-label="Sort recipes">
           <button class="sort-btn active" data-sort="newest">Newest</button>
           <button class="sort-btn" data-sort="fastest">⚡ Fastest First</button>
-          <button class="sort-btn" data-sort="rating">⭐ Top Rated</button>
           <button class="sort-btn saved-toggle" data-sort="saved">❤️ Saved (<span id="savedCountBadge">0</span>)</button>
         </div>
       </div>
@@ -2345,10 +2381,10 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
       ${postCards}
     </main>
 
-    ${posts.length > 24 ? `
+    ${gridPosts.length > 24 ? `
     <!-- Progressive Load More Pagination -->
     <div class="load-more-wrap" id="loadMoreWrap">
-      <p class="load-more-meta" id="loadMoreMeta">Showing 24 of ${posts.length} recipes</p>
+      <p class="load-more-meta" id="loadMoreMeta">Showing 24 of ${gridPosts.length} recipes</p>
       <button type="button" class="load-more-btn" id="loadMoreBtn">Load More Recipes ↓</button>
     </div>
     ` : ''}
@@ -2721,7 +2757,7 @@ function buildRecipePage(post, allPosts = []) {
           <span>•</span>
           <span>Updated ${formatUsDate(post.date)}</span>
           <span>•</span>
-          ${post.hasRating ? `<span style="color: var(--gold); font-weight: 800;">★★★★★ ${post.rating} (${post.reviewCount} Reviews)</span>` : `<span style="color: var(--gold); font-weight: 800;">New recipe — be the first to rate it below</span>`}
+          ${post.hasRating ? `<span style="color: var(--gold); font-weight: 800;">★★★★★ ${post.rating} (${post.reviewCount} Reviews)</span>` : `<span style="color: var(--gold); font-weight: 800;">Be the first to rate it below</span>`}
         </div>
 
         <div class="action-buttons">
@@ -2877,13 +2913,13 @@ function buildRecipePage(post, allPosts = []) {
                 <article class="post-card">
                   <div class="card-img-wrap">
                     <a href="/recipes/${r.slug}/">
-                      <img class="post-card-img" src="${escapeAttr(r.heroImage)}" alt="${escapeAttr(r.title)}" width="400" height="275" loading="lazy" decoding="async">
+                      <img class="post-card-img" src="${escapeAttr(cardImageUrl(r.heroImage))}" alt="${escapeAttr(r.title)}" width="400" height="275" loading="lazy" decoding="async">
                     </a>
                     <span class="card-badge">${r.category}</span>
                   </div>
                   <div class="post-card-body">
                     <div class="card-meta-row">
-                      ${r.hasRating ? `<div class="card-rating">★★★★★ <strong>${r.rating}</strong></div>` : `<div class="card-rating"><span>New recipe</span></div>`}
+                      ${r.hasRating ? `<div class="card-rating">★★★★★ <strong>${r.rating}</strong></div>` : `<div class="card-rating"><span>Be the first to rate</span></div>`}
                       <span>⏱️ ${formatTotalTime(r.totalMinutes)}</span>
                     </div>
                     <h4 class="post-card-title">
@@ -2966,7 +3002,7 @@ function buildStaticPages(posts = []) {
       </header>
       <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 44px 32px; text-align: center; box-shadow: var(--shadow-sm);">
         <p style="font-size: 18px; margin-bottom: 14px;">We love hearing from our community of everyday home cooks across the USA!</p>
-        <p style="font-size: 24px; font-weight: 800; color: var(--primary);">📧 hello@viralmia.me</p>
+        <p style="font-size: 24px; font-weight: 800; color: var(--primary);">📧 <a href="mailto:hello@viralmia.me" style="color: var(--primary); text-decoration: underline; text-underline-offset: 4px;">hello@viralmia.me</a></p>
         <p style="margin-top: 22px; color: var(--text-muted); font-size: 15px;">For recipe licensing, brand sponsorships, or press inquiries, please include <em>[Partnership]</em> in your email subject line.</p>
       </div>
     </article>
@@ -3047,7 +3083,7 @@ function buildStaticPages(posts = []) {
             <article class="post-card">
               <div class="card-img-wrap">
                 <a href="/recipes/${r.slug}/">
-                  <img class="post-card-img" src="${escapeAttr(r.heroImage)}" alt="${escapeAttr(r.title)}" loading="lazy">
+                  <img class="post-card-img" src="${escapeAttr(cardImageUrl(r.heroImage))}" alt="${escapeAttr(r.title)}" loading="lazy">
                 </a>
                 <span class="card-badge">${r.category}</span>
               </div>
@@ -3166,7 +3202,9 @@ Sitemap: ${SITE_URL}/sitemap.xml
   fs.writeFileSync(path.join(DIST_DIR, `${indexNowKey}.txt`), indexNowKey);
 
   // Cloudflare Pages _redirects
-  const redirects = `/recipes/viral-air-fryer-apple%20cider-donuts /recipes/viral-air-fryer-apple-cider-donuts/ 301
+  const redirects = `/terms-of-service /terms/ 301
+/terms-of-service/ /terms/ 301
+/recipes/viral-air-fryer-apple%20cider-donuts /recipes/viral-air-fryer-apple-cider-donuts/ 301
 /recipes/viral-air-fryer-apple%20cider-donuts/ /recipes/viral-air-fryer-apple-cider-donuts/ 301
 `;
   fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirects);
@@ -3238,7 +3276,7 @@ function main() {
   // 3. Category Pages
   categories.forEach(cat => {
     const catSlug = slugify(cat);
-    const catPosts = posts.filter(p => p.category === cat);
+    const catPosts = cat === 'Air Fryer Meals' ? posts.filter(isAirFryerPost) : posts.filter(p => p.category === cat);
     const catDir = path.join(DIST_DIR, 'category', catSlug);
     ensureDir(catDir);
     fs.writeFileSync(path.join(catDir, 'index.html'), buildHomePage(catPosts, cat, allCategoryTabs));
