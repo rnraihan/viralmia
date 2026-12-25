@@ -94,16 +94,6 @@ function formatUsDate(dateStr) {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
-function deterministicReviewCount(slug) {
-  let hash = 0;
-  const str = String(slug || 'recipe');
-  for (let i = 0; i < str.length; i++) {
-    hash = ((hash << 5) - hash) + str.charCodeAt(i);
-    hash |= 0;
-  }
-  return 38 + (Math.abs(hash) % 29);
-}
-
 function getAllPosts() {
   if (!fs.existsSync(POSTS_DIR)) return [];
   const files = fs.readdirSync(POSTS_DIR).filter(f => f.endsWith('.json'));
@@ -112,8 +102,10 @@ function getAllPosts() {
       const content = fs.readFileSync(path.join(POSTS_DIR, file), 'utf8');
       const post = JSON.parse(content);
       post.slug = slugify(post.slug || file.replace(/\.json$/i, ''));
-      post.rating = post.rating || '4.9';
-      post.reviewCount = post.reviewCount || deterministicReviewCount(post.slug);
+      // Only show a rating when the post carries a real one; never invent
+      // a rating or review count for new/unrated posts.
+      post.hasRating = Boolean(post.rating && post.reviewCount);
+      if (!post.hasRating) { post.rating = ''; post.reviewCount = 0; }
       post.prepMinutes = parseMinutes(post.prepTime) || 5;
       post.cookMinutes = parseMinutes(post.cookTime);
       post.totalMinutes = post.prepMinutes + post.cookMinutes;
@@ -2153,9 +2145,9 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
       </div>
       <div class="post-card-body">
         <div class="card-meta-row">
-          <div class="card-rating">
+          ${post.hasRating ? `<div class="card-rating">
             ★★★★★ <strong>${post.rating}</strong> <span>(${post.reviewCount})</span>
-          </div>
+          </div>` : `<div class="card-rating"><span>New recipe</span></div>`}
           <span>${post.calories || '350 kcal'}</span>
         </div>
         <h3 class="post-card-title">
@@ -2192,7 +2184,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
           </h2>
           <p class="featured-desc">${featuredPost.description}</p>
           <div class="featured-meta">
-            <span>⭐ ${featuredPost.rating} (${featuredPost.reviewCount} reviews)</span>
+            ${featuredPost.hasRating ? `<span>⭐ ${featuredPost.rating} (${featuredPost.reviewCount} reviews)</span>` : `<span>⭐ New recipe</span>`}
             <span>⏱ ${formatTotalTime(featuredPost.totalMinutes)}</span>
             <span>🔥 ${featuredPost.calories || '350 kcal'}</span>
           </div>
@@ -2467,13 +2459,13 @@ function buildRecipePage(post, allPosts = []) {
     "recipeYield": post.servings,
     "recipeCategory": post.category,
     "recipeCuisine": "American",
-    "aggregateRating": {
+    ...(post.hasRating ? { "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": post.rating,
       "reviewCount": post.reviewCount,
       "bestRating": "5",
       "worstRating": "1"
-    },
+    } } : {}),
     "nutrition": {
       "@type": "NutritionInformation",
       "calories": post.nutrition?.calories || post.calories,
@@ -2614,7 +2606,7 @@ function buildRecipePage(post, allPosts = []) {
           <span>•</span>
           <span>Updated ${formatUsDate(post.date)}</span>
           <span>•</span>
-          <span style="color: var(--gold); font-weight: 800;">★★★★★ ${post.rating} (${post.reviewCount} Reviews)</span>
+          ${post.hasRating ? `<span style="color: var(--gold); font-weight: 800;">★★★★★ ${post.rating} (${post.reviewCount} Reviews)</span>` : `<span style="color: var(--gold); font-weight: 800;">New recipe — be the first to rate it below</span>`}
         </div>
 
         <div class="action-buttons">
@@ -2758,7 +2750,7 @@ function buildRecipePage(post, allPosts = []) {
                   </div>
                   <div class="post-card-body">
                     <div class="card-meta-row">
-                      <div class="card-rating">★★★★★ <strong>${r.rating}</strong></div>
+                      ${r.hasRating ? `<div class="card-rating">★★★★★ <strong>${r.rating}</strong></div>` : `<div class="card-rating"><span>New recipe</span></div>`}
                       <span>⏱️ ${formatTotalTime(r.totalMinutes)}</span>
                     </div>
                     <h4 class="post-card-title">
