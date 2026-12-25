@@ -185,12 +185,19 @@ async function findUniqueMealDbImage(topic, usedImages) {
   return null;
 }
 
-async function selectUniqueSmartImage(topic, category, usedImages) {
-  // 1. First try dynamic dish-specific search on TheMealDB (guarantees fresh, unique, exact-dish food photos!)
-  const dynamicImg = await findUniqueMealDbImage(topic, usedImages);
-  if (dynamicImg) return dynamicImg;
+function isHighResPhotoUrl(url) {
+  return String(url || '').includes('images.unsplash.com') || String(url || '').includes('images.pexels.com');
+}
 
-  // 2. Next pick strictly matched curated pool (fixed keyword precedence so "crispy" never triggers dessert!)
+function isNonFoodKitchenHack(topic, category) {
+  if (category !== 'Kitchen Hacks') return false;
+  const text = String(topic || '').toLowerCase();
+  const nonFoodTerms = ['parchment', 'foil', 'oven door', 'clean', 'burnt pot', 'cutting board', 'cast iron', 'knife', 'knives', 'sharpen', 'disposal', 'sink', 'microwave', 'air fryer liner', 'sponge', 'pan', 'jar', 'container', 'plastic', 'stain', 'smell', 'odor', 'stink', 'mug'];
+  return nonFoodTerms.some(term => text.includes(term));
+}
+
+async function selectUniqueSmartImage(topic, category, usedImages) {
+  // 1. First match topic/category against curated food photography pools
   const text = `${topic} ${category}`.toLowerCase();
   let pool = CURATED_FOOD_IMAGES.general;
 
@@ -224,19 +231,34 @@ async function selectUniqueSmartImage(topic, category, usedImages) {
     pool = CURATED_FOOD_IMAGES.hack;
   }
 
-  // Strictly choose an UNUSED verified image from the matched pool first
   const unusedInPool = pool.filter(u => !usedImages.has(u));
-  for (const candidate of unusedInPool) {
+
+  // 2. Prioritize crisp 1200px+ high-res images (Unsplash / Pexels) for Google Discover & Pinterest quality
+  for (const candidate of unusedInPool.filter(isHighResPhotoUrl)) {
     if (await isImageReachable(candidate)) return candidate;
   }
 
-  // 3. Fallback: pick ANY unused verified image across all curated pools
-  const allCurated = [...new Set(Object.values(CURATED_FOOD_IMAGES).flat())].filter(u => !usedImages.has(u));
-  for (const candidate of allCurated) {
+  // 3. For food dishes (skip for cleaning/equipment kitchen hacks), try exact-dish search on TheMealDB
+  if (!isNonFoodKitchenHack(topic, category)) {
+    const dynamicImg = await findUniqueMealDbImage(topic, usedImages);
+    if (dynamicImg) return dynamicImg;
+  }
+
+  // 4. Try remaining unused curated URLs in the matched pool
+  for (const candidate of unusedInPool.filter(u => !isHighResPhotoUrl(u))) {
     if (await isImageReachable(candidate)) return candidate;
   }
 
-  // 4. Last-resort fallback: grab a random unused meal photo from TheMealDB
+  // 5. Fallback across all curated pools (1200px+ high-res first, then others)
+  const allUnused = [...new Set(Object.values(CURATED_FOOD_IMAGES).flat())].filter(u => !usedImages.has(u));
+  for (const candidate of allUnused.filter(isHighResPhotoUrl)) {
+    if (await isImageReachable(candidate)) return candidate;
+  }
+  for (const candidate of allUnused.filter(u => !isHighResPhotoUrl(u))) {
+    if (await isImageReachable(candidate)) return candidate;
+  }
+
+  // 6. Last-resort fallback: grab a random unused meal photo from TheMealDB
   for (let attempt = 0; attempt < 6; attempt++) {
     try {
       const r = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');

@@ -7,79 +7,79 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/about</loc>
+    <loc>https://viralmia.me/about/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/contact</loc>
+    <loc>https://viralmia.me/contact/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/privacy-policy</loc>
+    <loc>https://viralmia.me/privacy-policy/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/terms</loc>
+    <loc>https://viralmia.me/terms/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/quick-dinners</loc>
+    <loc>https://viralmia.me/category/quick-dinners/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/comfort-food</loc>
+    <loc>https://viralmia.me/category/comfort-food/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/kitchen-hacks</loc>
+    <loc>https://viralmia.me/category/kitchen-hacks/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/air-fryer-meals</loc>
+    <loc>https://viralmia.me/category/air-fryer-meals/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/quick-lunches</loc>
+    <loc>https://viralmia.me/category/quick-lunches/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/snacks-sides</loc>
+    <loc>https://viralmia.me/category/snacks-sides/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/desserts-sweets</loc>
+    <loc>https://viralmia.me/category/desserts-sweets/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/breakfast-brunch</loc>
+    <loc>https://viralmia.me/category/breakfast-brunch/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-korean-ground-beef-rice-bowls</loc>
+    <loc>https://viralmia.me/recipes/15-minute-korean-ground-beef-rice-bowls/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -89,7 +89,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-french-onion-ground-beef-rice-skillet</loc>
+    <loc>https://viralmia.me/recipes/15-minute-french-onion-ground-beef-rice-skillet/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -99,7 +99,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/stop-air-fryer-parchment-paper-flying-up</loc>
+    <loc>https://viralmia.me/recipes/stop-air-fryer-parchment-paper-flying-up/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -109,7 +109,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/20-minute-cheeseburger-soup-ground-beef</loc>
+    <loc>https://viralmia.me/recipes/20-minute-cheeseburger-soup-ground-beef/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -119,7 +119,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/sheet-pan-trader-joes-gnocchi-chicken-sausage-broccolini</loc>
+    <loc>https://viralmia.me/recipes/sheet-pan-trader-joes-gnocchi-chicken-sausage-broccolini/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -129,7 +129,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/20-minute-one-pan-philly-cheesesteak-skillet-provolone</loc>
+    <loc>https://viralmia.me/recipes/20-minute-one-pan-philly-cheesesteak-skillet-provolone/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -139,7 +139,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/keep-guacamole-green-overnight-water-trick</loc>
+    <loc>https://viralmia.me/recipes/keep-guacamole-green-overnight-water-trick/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -149,7 +149,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/ground-turkey-egg-roll-in-a-bowl-coleslaw-mix</loc>
+    <loc>https://viralmia.me/recipes/ground-turkey-egg-roll-in-a-bowl-coleslaw-mix/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -159,7 +159,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/one-pot-garlic-parmesan-chicken-and-orzo-skillet</loc>
+    <loc>https://viralmia.me/recipes/one-pot-garlic-parmesan-chicken-and-orzo-skillet/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -169,7 +169,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-creamy-lasagna-soup-shortcut</loc>
+    <loc>https://viralmia.me/recipes/15-minute-creamy-lasagna-soup-shortcut/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -179,7 +179,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/high-protein-cottage-cheese-alfredo-pasta-blender-sauce</loc>
+    <loc>https://viralmia.me/recipes/high-protein-cottage-cheese-alfredo-pasta-blender-sauce/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -189,7 +189,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/thaw-ground-beef-fast-without-microwave</loc>
+    <loc>https://viralmia.me/recipes/thaw-ground-beef-fast-without-microwave/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -199,7 +199,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-boursin-cheese-pasta-spinach</loc>
+    <loc>https://viralmia.me/recipes/15-minute-boursin-cheese-pasta-spinach/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -209,7 +209,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/20-minute-marry-me-chickpeas-skillet</loc>
+    <loc>https://viralmia.me/recipes/20-minute-marry-me-chickpeas-skillet/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -219,7 +219,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-fix-curdled-cream-sauce</loc>
+    <loc>https://viralmia.me/recipes/how-to-fix-curdled-cream-sauce/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -229,7 +229,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-fix-watery-mac-and-cheese-fast</loc>
+    <loc>https://viralmia.me/recipes/how-to-fix-watery-mac-and-cheese-fast/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -239,7 +239,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/trader-joes-orange-chicken-crispy-skillet-hack</loc>
+    <loc>https://viralmia.me/recipes/trader-joes-orange-chicken-crispy-skillet-hack/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -249,7 +249,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/everything-bagel-air-fryer-salmon-12-minutes</loc>
+    <loc>https://viralmia.me/recipes/everything-bagel-air-fryer-salmon-12-minutes/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -259,7 +259,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/trader-joes-soup-dumplings-broth-bowl-hack</loc>
+    <loc>https://viralmia.me/recipes/trader-joes-soup-dumplings-broth-bowl-hack/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -269,7 +269,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/costco-rotisserie-chicken-white-enchilada-skillet</loc>
+    <loc>https://viralmia.me/recipes/costco-rotisserie-chicken-white-enchilada-skillet/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -279,7 +279,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/frozen-chicken-breast-in-air-fryer-juicy</loc>
+    <loc>https://viralmia.me/recipes/frozen-chicken-breast-in-air-fryer-juicy/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -289,7 +289,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-leftover-costco-rotisserie-chicken-buffalo-wraps</loc>
+    <loc>https://viralmia.me/recipes/15-minute-leftover-costco-rotisserie-chicken-buffalo-wraps/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -299,7 +299,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/air-fryer-crispy-rice-spicy-tuna-shortcut</loc>
+    <loc>https://viralmia.me/recipes/air-fryer-crispy-rice-spicy-tuna-shortcut/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -309,7 +309,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-hot-honey-air-fryer-salmon-bites-rice-bowls</loc>
+    <loc>https://viralmia.me/recipes/15-minute-hot-honey-air-fryer-salmon-bites-rice-bowls/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -319,7 +319,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/air-fryer-baked-cinnamon-apples-oat-crumble-15-mins</loc>
+    <loc>https://viralmia.me/recipes/air-fryer-baked-cinnamon-apples-oat-crumble-15-mins/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -329,7 +329,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/air-fryer-crispy-smashed-baby-potatoes-garlic-herb-butter</loc>
+    <loc>https://viralmia.me/recipes/air-fryer-crispy-smashed-baby-potatoes-garlic-herb-butter/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -339,7 +339,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/air-fryer-frozen-salmon-no-thaw</loc>
+    <loc>https://viralmia.me/recipes/air-fryer-frozen-salmon-no-thaw/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -349,7 +349,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/aldi-red-bag-chicken-air-fryer-time</loc>
+    <loc>https://viralmia.me/recipes/aldi-red-bag-chicken-air-fryer-time/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -359,7 +359,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/reheat-costco-pizza-air-fryer-crispy</loc>
+    <loc>https://viralmia.me/recipes/reheat-costco-pizza-air-fryer-crispy/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -369,7 +369,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/trader-joes-cauliflower-gnocchi-air-fryer-crispy</loc>
+    <loc>https://viralmia.me/recipes/trader-joes-cauliflower-gnocchi-air-fryer-crispy/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -379,7 +379,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/cozy-creamy-garlic-parmesan-tortellini-soup</loc>
+    <loc>https://viralmia.me/recipes/cozy-creamy-garlic-parmesan-tortellini-soup/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -389,7 +389,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/3-ingredient-peanut-butter-cookies-science</loc>
+    <loc>https://viralmia.me/recipes/3-ingredient-peanut-butter-cookies-science/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -399,7 +399,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-soften-hard-brown-sugar</loc>
+    <loc>https://viralmia.me/recipes/how-to-soften-hard-brown-sugar/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -409,7 +409,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/10-minute-mediterranean-tuna-salad-avocado-no-mayo</loc>
+    <loc>https://viralmia.me/recipes/10-minute-mediterranean-tuna-salad-avocado-no-mayo/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -419,7 +419,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/one-skillet-crispy-lemon-thyme-chicken-thighs</loc>
+    <loc>https://viralmia.me/recipes/one-skillet-crispy-lemon-thyme-chicken-thighs/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -429,7 +429,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/crispy-air-fryer-salmon-bites-spicy-mayo</loc>
+    <loc>https://viralmia.me/recipes/crispy-air-fryer-salmon-bites-spicy-mayo/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -439,7 +439,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-clean-wooden-cutting-boards</loc>
+    <loc>https://viralmia.me/recipes/how-to-clean-wooden-cutting-boards/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -449,7 +449,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/one-pot-creamy-cheddar-broccoli-soup-copycat</loc>
+    <loc>https://viralmia.me/recipes/one-pot-creamy-cheddar-broccoli-soup-copycat/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -459,7 +459,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-bake-juicy-chicken-breast</loc>
+    <loc>https://viralmia.me/recipes/how-to-bake-juicy-chicken-breast/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -469,7 +469,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/cozy-spiced-cinnamon-roll-apple-cobbler</loc>
+    <loc>https://viralmia.me/recipes/cozy-spiced-cinnamon-roll-apple-cobbler/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -479,7 +479,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-teriyaki-chicken-fried-rice</loc>
+    <loc>https://viralmia.me/recipes/15-minute-teriyaki-chicken-fried-rice/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -489,7 +489,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/air-fryer-crispy-brussels-sprouts-balsamic-glaze</loc>
+    <loc>https://viralmia.me/recipes/air-fryer-crispy-brussels-sprouts-balsamic-glaze/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -499,7 +499,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-store-fresh-herbs-cilantro-parsley-month</loc>
+    <loc>https://viralmia.me/recipes/how-to-store-fresh-herbs-cilantro-parsley-month/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -509,7 +509,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-sweet-chili-glazed-meatballs</loc>
+    <loc>https://viralmia.me/recipes/15-minute-sweet-chili-glazed-meatballs/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -519,7 +519,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/creamy-white-chicken-chili-25-minutes</loc>
+    <loc>https://viralmia.me/recipes/creamy-white-chicken-chili-25-minutes/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -529,7 +529,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/3-ingredient-cloud-bread</loc>
+    <loc>https://viralmia.me/recipes/3-ingredient-cloud-bread/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -539,7 +539,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-test-egg-freshness</loc>
+    <loc>https://viralmia.me/recipes/how-to-test-egg-freshness/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -549,7 +549,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/crispy-baked-tortilla-pizza-under-10-minutes</loc>
+    <loc>https://viralmia.me/recipes/crispy-baked-tortilla-pizza-under-10-minutes/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -559,7 +559,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/greek-chickpea-salad-feta-dressing</loc>
+    <loc>https://viralmia.me/recipes/greek-chickpea-salad-feta-dressing/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -569,7 +569,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/air-fryer-garlic-butter-steak-bites</loc>
+    <loc>https://viralmia.me/recipes/air-fryer-garlic-butter-steak-bites/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -579,7 +579,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-clean-cast-iron-skillet</loc>
+    <loc>https://viralmia.me/recipes/how-to-clean-cast-iron-skillet/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -589,7 +589,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/sunday-night-baked-macaroni-cheese</loc>
+    <loc>https://viralmia.me/recipes/sunday-night-baked-macaroni-cheese/</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -599,7 +599,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/2-ingredient-protein-bagels-science</loc>
+    <loc>https://viralmia.me/recipes/2-ingredient-protein-bagels-science/</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -609,7 +609,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/foil-trick-for-crisp-celery-and-carrots</loc>
+    <loc>https://viralmia.me/recipes/foil-trick-for-crisp-celery-and-carrots/</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -619,7 +619,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/air-fryer-crispy-sweet-potato-cubes</loc>
+    <loc>https://viralmia.me/recipes/air-fryer-crispy-sweet-potato-cubes/</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -629,7 +629,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/easy-beef-and-broccoli-stir-fry</loc>
+    <loc>https://viralmia.me/recipes/easy-beef-and-broccoli-stir-fry/</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -639,7 +639,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-keep-apples-from-browning-lunchbox-hack</loc>
+    <loc>https://viralmia.me/recipes/how-to-keep-apples-from-browning-lunchbox-hack/</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -649,7 +649,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/one-pot-creamy-chicken-and-wild-rice-soup</loc>
+    <loc>https://viralmia.me/recipes/one-pot-creamy-chicken-and-wild-rice-soup/</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -659,7 +659,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/5-minute-microwave-mug-brownie</loc>
+    <loc>https://viralmia.me/recipes/5-minute-microwave-mug-brownie/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -669,7 +669,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/one-pan-creamy-pesto-chicken-penne</loc>
+    <loc>https://viralmia.me/recipes/one-pan-creamy-pesto-chicken-penne/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -679,7 +679,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-lemon-herb-butter-shrimp-skillet</loc>
+    <loc>https://viralmia.me/recipes/15-minute-lemon-herb-butter-shrimp-skillet/</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -689,7 +689,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-chop-onion-without-crying-science-hack</loc>
+    <loc>https://viralmia.me/recipes/how-to-chop-onion-without-crying-science-hack/</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -699,7 +699,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/air-fryer-french-toast-sticks</loc>
+    <loc>https://viralmia.me/recipes/air-fryer-french-toast-sticks/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -709,7 +709,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/slow-cooker-potato-leek-soup</loc>
+    <loc>https://viralmia.me/recipes/slow-cooker-potato-leek-soup/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -719,7 +719,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-reheat-rice-in-microwave-ice-cube-hack</loc>
+    <loc>https://viralmia.me/recipes/how-to-reheat-rice-in-microwave-ice-cube-hack/</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -729,7 +729,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/loaded-15-minute-black-bean-taco-bowls</loc>
+    <loc>https://viralmia.me/recipes/loaded-15-minute-black-bean-taco-bowls/</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -739,7 +739,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/grandmas-fluffy-buttermilk-biscuits-25-minutes</loc>
+    <loc>https://viralmia.me/recipes/grandmas-fluffy-buttermilk-biscuits-25-minutes/</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -749,7 +749,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-clean-burnt-pots-baking-soda-vinegar</loc>
+    <loc>https://viralmia.me/recipes/how-to-clean-burnt-pots-baking-soda-vinegar/</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -759,7 +759,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/crispy-air-fryer-green-bean-fries</loc>
+    <loc>https://viralmia.me/recipes/crispy-air-fryer-green-bean-fries/</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -769,7 +769,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-store-carrots-and-celery-crisp-in-water</loc>
+    <loc>https://viralmia.me/recipes/how-to-store-carrots-and-celery-crisp-in-water/</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -779,7 +779,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/cozy-apple-pear-crisp-oat-crunch</loc>
+    <loc>https://viralmia.me/recipes/cozy-apple-pear-crisp-oat-crunch/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -789,7 +789,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/creamy-tuscan-gnocchi-skillet</loc>
+    <loc>https://viralmia.me/recipes/creamy-tuscan-gnocchi-skillet/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -799,7 +799,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/homemade-cranberry-sauce</loc>
+    <loc>https://viralmia.me/recipes/homemade-cranberry-sauce/</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -809,7 +809,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/sheet-pan-fall-sausage</loc>
+    <loc>https://viralmia.me/recipes/sheet-pan-fall-sausage/</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -819,7 +819,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/cranberry-brie-bread-skillet</loc>
+    <loc>https://viralmia.me/recipes/cranberry-brie-bread-skillet/</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -829,7 +829,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/fast-caramelized-onions-baking-soda-hack</loc>
+    <loc>https://viralmia.me/recipes/fast-caramelized-onions-baking-soda-hack/</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -839,7 +839,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-sweet-potato-casserole-pecan-streusel</loc>
+    <loc>https://viralmia.me/recipes/15-minute-sweet-potato-casserole-pecan-streusel/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -849,7 +849,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/creamy-white-chicken-chili-one-pot</loc>
+    <loc>https://viralmia.me/recipes/creamy-white-chicken-chili-one-pot/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -859,7 +859,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/brown-butter-mashed-potatoes</loc>
+    <loc>https://viralmia.me/recipes/brown-butter-mashed-potatoes/</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -869,7 +869,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/viral-air-fryer-apple-cider-donuts</loc>
+    <loc>https://viralmia.me/recipes/viral-air-fryer-apple-cider-donuts/</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -879,7 +879,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/garlic-butter-steak-bites-crispy-potatoes</loc>
+    <loc>https://viralmia.me/recipes/garlic-butter-steak-bites-crispy-potatoes/</loc>
     <lastmod>2026-11-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -889,7 +889,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/juicy-air-fryer-turkey-breast-hack</loc>
+    <loc>https://viralmia.me/recipes/juicy-air-fryer-turkey-breast-hack/</loc>
     <lastmod>2026-11-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -899,7 +899,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-honey-soy-glazed-salmon</loc>
+    <loc>https://viralmia.me/recipes/15-minute-honey-soy-glazed-salmon/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -909,7 +909,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-loaded-baked-potato-soup</loc>
+    <loc>https://viralmia.me/recipes/15-minute-loaded-baked-potato-soup/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -919,7 +919,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/crispy-parmesan-zucchini-fries</loc>
+    <loc>https://viralmia.me/recipes/crispy-parmesan-zucchini-fries/</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -929,7 +929,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-freeze-avocados</loc>
+    <loc>https://viralmia.me/recipes/how-to-freeze-avocados/</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -939,7 +939,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/10-minute-spicy-peanut-butter-ramen-upgrade</loc>
+    <loc>https://viralmia.me/recipes/10-minute-spicy-peanut-butter-ramen-upgrade/</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -949,7 +949,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-revive-stale-bread</loc>
+    <loc>https://viralmia.me/recipes/how-to-revive-stale-bread/</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -959,7 +959,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/3-ingredient-banana-pancakes-no-sugar</loc>
+    <loc>https://viralmia.me/recipes/3-ingredient-banana-pancakes-no-sugar/</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -969,7 +969,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/one-pot-creamy-tuscan-garlic-chicken</loc>
+    <loc>https://viralmia.me/recipes/one-pot-creamy-tuscan-garlic-chicken/</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -979,7 +979,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/20-minute-creamy-tomato-basil-soup</loc>
+    <loc>https://viralmia.me/recipes/20-minute-creamy-tomato-basil-soup/</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -989,7 +989,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-peel-hard-boiled-eggs-water-hack</loc>
+    <loc>https://viralmia.me/recipes/how-to-peel-hard-boiled-eggs-water-hack/</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -999,7 +999,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/sheet-pan-sausage-and-veggies</loc>
+    <loc>https://viralmia.me/recipes/sheet-pan-sausage-and-veggies/</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -1009,7 +1009,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/15-minute-creamy-garlic-butter-pasta</loc>
+    <loc>https://viralmia.me/recipes/15-minute-creamy-garlic-butter-pasta/</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -1019,7 +1019,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/crispy-air-fryer-chicken-bites</loc>
+    <loc>https://viralmia.me/recipes/crispy-air-fryer-chicken-bites/</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -1029,7 +1029,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://viralmia.me/recipes/how-to-keep-strawberries-fresh-for-3-weeks</loc>
+    <loc>https://viralmia.me/recipes/how-to-keep-strawberries-fresh-for-3-weeks/</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

@@ -30,7 +30,7 @@ async function pingIndexNow() {
     urlList = [
       `${SITE_URL}/`,
       `${SITE_URL}/feed.xml`,
-      ...posts.slice(0, 3).map(p => `${SITE_URL}/recipes/${p.slug}`)
+      ...posts.slice(0, 3).map(p => `${SITE_URL}/recipes/${p.slug}/`)
     ];
   }
 

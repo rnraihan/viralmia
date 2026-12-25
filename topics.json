@@ -546,36 +546,6 @@
     "status": "done"
   },
   {
-    "topic": "How to Crisp Up Soggy Restaurant French Fries in 4 Minutes",
-    "category": "Kitchen Hacks",
-    "keyword": "how to reheat soggy french fries crispy",
-    "status": "pending"
-  },
-  {
-    "topic": "How to Peel a Whole Head of Garlic in 15 Seconds Using the Jar Shake Method",
-    "category": "Kitchen Hacks",
-    "keyword": "peel garlic fast jar shake trick",
-    "status": "pending"
-  },
-  {
-    "topic": "How to Fix Oversalted Chili or Stew Fast (What Actually Works vs Myths)",
-    "category": "Kitchen Hacks",
-    "keyword": "how to fix oversalted chili fast",
-    "status": "pending"
-  },
-  {
-    "topic": "How to Soften Rock-Hard Cream Cheese in 3 Minutes Without Melting It",
-    "category": "Kitchen Hacks",
-    "keyword": "soften cream cheese fast without melting",
-    "status": "pending"
-  },
-  {
-    "topic": "How to Stop Pasta Water from Boiling Over Using the Wooden Spoon & Heat Trick",
-    "category": "Kitchen Hacks",
-    "keyword": "stop pasta pot boiling over trick",
-    "status": "pending"
-  },
-  {
     "topic": "20-Minute Stovetop Marry Me Chickpeas in Creamy Sun-Dried Tomato Sauce",
     "category": "Comfort Food",
     "keyword": "20 minute marry me chickpeas skillet",
@@ -604,6 +574,156 @@
     "category": "Comfort Food",
     "keyword": "french onion ground beef rice skillet",
     "status": "done"
+  },
+  {
+    "topic": "Air Fryer Frozen Shrimp Tacos in 10 Minutes",
+    "category": "Air Fryer Meals",
+    "keyword": "air fryer frozen shrimp tacos 10 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Trader Joe's Hashbrown Patties Breakfast Melt",
+    "category": "Air Fryer Meals",
+    "keyword": "trader joes hashbrown patties air fryer melt",
+    "status": "pending"
+  },
+  {
+    "topic": "Crispy Air Fryer Chicken Thighs with Garlic Parmesan Crust",
+    "category": "Air Fryer Meals",
+    "keyword": "air fryer garlic parmesan chicken thighs crispy",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Frozen Dumplings & Potstickers (No Sticking Trick)",
+    "category": "Air Fryer Meals",
+    "keyword": "air fryer frozen dumplings no sticking",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Honey Garlic Pork Tenderloin in 18 Minutes",
+    "category": "Air Fryer Meals",
+    "keyword": "air fryer honey garlic pork tenderloin",
+    "status": "pending"
+  },
+  {
+    "topic": "Crispy Air Fryer Buffalo Cauliflower Wings",
+    "category": "Air Fryer Meals",
+    "keyword": "air fryer buffalo cauliflower wings crispy",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Stuffed Bell Peppers Shortcut in 15 Minutes",
+    "category": "Air Fryer Meals",
+    "keyword": "air fryer stuffed bell peppers 15 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Frozen Tater Tots Loaded Nachos",
+    "category": "Air Fryer Meals",
+    "keyword": "air fryer tater tot nachos",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Maple Glazed Carrots in 12 Minutes",
+    "category": "Air Fryer Meals",
+    "keyword": "air fryer maple glazed carrots 12 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "Air Fryer Crispy Chickpea Gyro Bowls",
+    "category": "Air Fryer Meals",
+    "keyword": "air fryer crispy chickpea gyro bowls",
+    "status": "pending"
+  },
+  {
+    "topic": "10-Minute Mediterranean Couscous Jar Salad for Work",
+    "category": "Quick Lunches",
+    "keyword": "mediterranean couscous jar salad work lunch",
+    "status": "pending"
+  },
+  {
+    "topic": "5-Minute Spicy Tuna Avocado Rice Paper Wraps",
+    "category": "Quick Lunches",
+    "keyword": "spicy tuna avocado rice paper wraps",
+    "status": "pending"
+  },
+  {
+    "topic": "10-Minute Caprese Pesto Grilled Cheese on Sourdough",
+    "category": "Quick Lunches",
+    "keyword": "caprese pesto grilled cheese sourdough",
+    "status": "pending"
+  },
+  {
+    "topic": "5-Minute Rotisserie Chicken Caesar Pasta Salad",
+    "category": "Quick Lunches",
+    "keyword": "rotisserie chicken caesar pasta salad",
+    "status": "pending"
+  },
+  {
+    "topic": "10-Minute High-Protein Turkey Taco Bento Box",
+    "category": "Quick Lunches",
+    "keyword": "high protein turkey taco bento box",
+    "status": "pending"
+  },
+  {
+    "topic": "5-Minute Single-Serve Cinnamon Roll in a Mug",
+    "category": "Desserts & Sweets",
+    "keyword": "cinnamon roll in a mug 5 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "3-Ingredient Frozen Yogurt Bark with Berries and Honey",
+    "category": "Desserts & Sweets",
+    "keyword": "3 ingredient frozen yogurt bark berries",
+    "status": "pending"
+  },
+  {
+    "topic": "10-Minute Air Fryer S'mores Dip Skillet",
+    "category": "Desserts & Sweets",
+    "keyword": "air fryer smores dip skillet 10 minutes",
+    "status": "pending"
+  },
+  {
+    "topic": "5-Minute No-Bake Peanut Butter Oat Energy Bites",
+    "category": "Desserts & Sweets",
+    "keyword": "no bake peanut butter oat energy bites",
+    "status": "pending"
+  },
+  {
+    "topic": "3-Ingredient Oreo Mug Cake Without Eggs",
+    "category": "Desserts & Sweets",
+    "keyword": "3 ingredient oreo mug cake no eggs",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Crisp Up Soggy Restaurant French Fries in 4 Minutes",
+    "category": "Kitchen Hacks",
+    "keyword": "how to reheat soggy french fries crispy",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Peel a Whole Head of Garlic in 15 Seconds Using the Jar Shake Method",
+    "category": "Kitchen Hacks",
+    "keyword": "peel garlic fast jar shake trick",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Fix Oversalted Chili or Stew Fast (What Actually Works vs Myths)",
+    "category": "Kitchen Hacks",
+    "keyword": "how to fix oversalted chili fast",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Soften Rock-Hard Cream Cheese in 3 Minutes Without Melting It",
+    "category": "Kitchen Hacks",
+    "keyword": "soften cream cheese fast without melting",
+    "status": "pending"
+  },
+  {
+    "topic": "How to Stop Pasta Water from Boiling Over Using the Wooden Spoon & Heat Trick",
+    "category": "Kitchen Hacks",
+    "keyword": "stop pasta pot boiling over trick",
+    "status": "pending"
   },
   {
     "topic": "Cozy 20-Minute Pastina Soup (Italian Penicillin for Cold Winter Nights)",

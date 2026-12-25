@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const POSTS_DIR = path.join(__dirname, 'posts');
 const DIST_DIR = path.join(__dirname, 'dist');
@@ -11,6 +12,17 @@ const DEFAULT_OG_IMAGE = 'https://images.unsplash.com/photo-1556910103-1c02745aa
 
 function ensureDir(dir) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+}
+
+function shortHash(str) {
+  return crypto.createHash('sha256').update(String(str)).digest('hex').slice(0, 8);
+}
+
+function getImageDimensions(url) {
+  if (String(url || '').includes('themealdb.com')) {
+    return { width: 700, height: 700 };
+  }
+  return { width: 1200, height: 800 };
 }
 
 function escapeAttr(str) {
@@ -677,6 +689,8 @@ button { font-family: inherit; }
   display: flex;
   flex-direction: column;
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 440px;
 }
 .post-card:hover {
   transform: translateY(-6px);
@@ -1540,15 +1554,408 @@ button { font-family: inherit; }
   .nav-links a { padding: 11px 4px; border-bottom: 1px solid var(--border-light); }
   .nav-links a.nav-cta { text-align: center; margin-top: 10px; border-bottom: none; padding: 12px 20px !important; }
 }
+
+/* Load More Pagination */
+.load-more-wrap {
+  max-width: 1260px;
+  margin: -36px auto 72px;
+  padding: 0 24px;
+  text-align: center;
+}
+.load-more-meta {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: #ffffff;
+  border: none;
+  padding: 14px 34px;
+  border-radius: 50px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.load-more-btn:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(200, 62, 38, 0.28);
+}
 `;
+
+// External cached JavaScript (zero inline bloat, progressive pagination, passive rAF scroll)
+const GLOBAL_JS = `document.addEventListener('DOMContentLoaded', () => {
+  // 0. Mobile Navigation Toggle
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  if (mobileMenuBtn && navLinks) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      mobileMenuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+  }
+
+  // 1. Scroll Progress Bar & Back To Top (Throttled with rAF + passive)
+  const progressBar = document.getElementById('progressBar');
+  const backToTop = document.getElementById('backToTop');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const winScroll = window.scrollY || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if (height > 0 && progressBar) {
+          progressBar.style.width = ((winScroll / height) * 100) + '%';
+        }
+        if (backToTop) {
+          if (winScroll > 400) backToTop.classList.add('show');
+          else backToTop.classList.remove('show');
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // 2. Intersection Observer Scroll Reveal
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-ready');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
+    revealElements.forEach(el => observer.observe(el));
+  }
+
+  // 3. Persistent Saved Favorites (localStorage)
+  const FAV_KEY = 'viralmia_favorites';
+  const getFavs = () => {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; }
+  };
+  const saveFavs = (arr) => {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
+  };
+  const updateSavedCountUI = () => {
+    const badge = document.getElementById('savedCountBadge');
+    if (badge) badge.textContent = String(getFavs().length);
+  };
+
+  const heartBtns = document.querySelectorAll('.card-heart-btn');
+  const initialFavs = getFavs();
+  heartBtns.forEach(btn => {
+    const slug = btn.getAttribute('data-slug');
+    if (slug && initialFavs.includes(slug)) {
+      btn.classList.add('liked');
+      btn.textContent = '❤️';
+    }
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      let favs = getFavs();
+      const isLiked = btn.classList.toggle('liked');
+      if (isLiked) {
+        btn.textContent = '❤️';
+        if (slug && !favs.includes(slug)) favs.push(slug);
+        showToast('Saved to your recipe box! ❤️');
+      } else {
+        btn.textContent = '🤍';
+        if (slug) favs = favs.filter(s => s !== slug);
+        showToast('Removed from saved recipes');
+      }
+      saveFavs(favs);
+      updateSavedCountUI();
+      if (window._applyGridFilters) window._applyGridFilters();
+    });
+  });
+  updateSavedCountUI();
+
+  // 4. Live Search, Quick Sort, Saved Filter & Progressive Load More (with ?q= URL Support)
+  const searchInput = document.getElementById('recipe-search');
+  const searchEmpty = document.getElementById('search-empty');
+  const recipesGrid = document.getElementById('recipes');
+  const sortBtns = document.querySelectorAll('.sort-btn');
+  const loadMoreWrap = document.getElementById('loadMoreWrap');
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+  const loadMoreMeta = document.getElementById('loadMoreMeta');
+  const PAGE_SIZE = 24;
+  let visibleLimit = PAGE_SIZE;
+  let activeSort = 'newest';
+
+  if (recipesGrid) {
+    const applyGridFilters = () => {
+      const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+      const cards = Array.from(recipesGrid.querySelectorAll('.post-card'));
+      const favs = getFavs();
+      const isFiltering = Boolean(query) || activeSort === 'saved';
+
+      // Sort cards first
+      if (activeSort === 'fastest') {
+        cards.sort((a, b) => Number(a.dataset.time || 999) - Number(b.dataset.time || 999));
+      } else if (activeSort === 'rating') {
+        cards.sort((a, b) => Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0));
+      } else {
+        cards.sort((a, b) => Number(a.dataset.index || 0) - Number(b.dataset.index || 0));
+      }
+      cards.forEach(c => recipesGrid.appendChild(c));
+
+      let matchingCount = 0;
+      let shownCount = 0;
+      const cap = isFiltering ? Infinity : visibleLimit;
+
+      cards.forEach(card => {
+        const title = card.querySelector('.post-card-title').textContent.toLowerCase();
+        const desc = card.querySelector('.post-card-desc').textContent.toLowerCase();
+        const cat = card.querySelector('.card-badge').textContent.toLowerCase();
+        const slug = card.dataset.slug || '';
+        const matchesQuery = !query || title.includes(query) || desc.includes(query) || cat.includes(query);
+        const matchesSaved = activeSort !== 'saved' || favs.includes(slug);
+
+        if (matchesQuery && matchesSaved) {
+          matchingCount++;
+          if (shownCount < cap) {
+            card.style.display = 'flex';
+            shownCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (loadMoreWrap) {
+        if (!isFiltering && matchingCount > visibleLimit) {
+          loadMoreWrap.style.display = 'block';
+          if (loadMoreMeta) {
+            loadMoreMeta.textContent = 'Showing ' + shownCount + ' of ' + matchingCount + ' recipes';
+          }
+        } else {
+          loadMoreWrap.style.display = 'none';
+        }
+      }
+
+      if (searchEmpty) {
+        searchEmpty.style.display = matchingCount === 0 ? 'block' : 'none';
+      }
+    };
+
+    window._applyGridFilters = applyGridFilters;
+
+    sortBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sortBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSort = btn.dataset.sort || 'newest';
+        visibleLimit = PAGE_SIZE;
+        applyGridFilters();
+      });
+    });
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        visibleLimit += PAGE_SIZE;
+        applyGridFilters();
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        visibleLimit = PAGE_SIZE;
+        applyGridFilters();
+      });
+      const initialQuery = new URLSearchParams(window.location.search).get('q');
+      if (initialQuery) {
+        searchInput.value = initialQuery;
+      }
+    }
+
+    applyGridFilters();
+  }
+
+  // 5. Ingredient Checkboxes with Strikethrough
+  document.querySelectorAll('.ing-item').forEach(item => {
+    const checkbox = item.querySelector('input[type="checkbox"]');
+    if (checkbox) {
+      checkbox.addEventListener('change', () => {
+        item.classList.toggle('checked', checkbox.checked);
+      });
+    }
+  });
+
+  // 6. Interactive 1x / 2x / 3x Serving Size Scaler
+  const scaleBtns = document.querySelectorAll('.scale-btn');
+  if (scaleBtns.length > 0) {
+    const formatNum = (val) => {
+      const rounded = Math.round(val * 4) / 4;
+      const whole = Math.floor(rounded);
+      const frac = rounded - whole;
+      const fracMap = { 0.25: '1/4', 0.5: '1/2', 0.75: '3/4' };
+      if (fracMap[frac]) return whole > 0 ? whole + ' ' + fracMap[frac] : fracMap[frac];
+      return Number.isInteger(rounded) ? String(rounded) : String(Math.round(val * 10) / 10);
+    };
+    const scaleIngredientText = (orig, mult) => {
+      if (mult === 1) return orig;
+      return orig.replace(/^(\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?)/, (match) => {
+        let num = 0;
+        if (match.includes(' ')) {
+          const parts = match.split(/\\s+/);
+          const f = parts[1].split('/');
+          num = parseFloat(parts[0]) + (parseFloat(f[0]) / parseFloat(f[1]));
+        } else if (match.includes('/')) {
+          const f = match.split('/');
+          num = parseFloat(f[0]) / parseFloat(f[1]);
+        } else {
+          num = parseFloat(match);
+        }
+        return isNaN(num) ? match : formatNum(num * mult);
+      });
+    };
+
+    const ingLabels = document.querySelectorAll('.ingredients-list label');
+    ingLabels.forEach(lbl => { lbl.dataset.original = lbl.textContent.trim(); });
+    const yieldEl = document.getElementById('recipeYieldVal');
+    if (yieldEl) yieldEl.dataset.original = yieldEl.textContent.trim();
+
+    scaleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        scaleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mult = parseFloat(btn.dataset.scale || '1');
+        ingLabels.forEach(lbl => {
+          lbl.textContent = scaleIngredientText(lbl.dataset.original || lbl.textContent, mult);
+        });
+        if (yieldEl && yieldEl.dataset.original) {
+          const baseNum = parseFloat(yieldEl.dataset.original);
+          if (!isNaN(baseNum)) {
+            yieldEl.textContent = '🍽️ ' + Math.round(baseNum * mult) + (mult > 1 ? ' (' + mult + 'x)' : '');
+          }
+        }
+        showToast(mult === 1 ? 'Reset to original 1x servings' : 'Scaled ingredients to ' + mult + 'x batch!');
+      });
+    });
+  }
+
+  // 7. Interactive Step Completion (Tap a step to mark done)
+  document.querySelectorAll('.step-row').forEach(step => {
+    step.addEventListener('click', () => {
+      step.classList.toggle('step-done');
+    });
+  });
+
+  // 8. Interactive Star Rating Widget
+  const starPicker = document.getElementById('starPicker');
+  if (starPicker) {
+    const slug = starPicker.dataset.slug || '';
+    const rateKey = 'viralmia_rating_' + slug;
+    const stars = starPicker.querySelectorAll('.star-btn');
+    const paintStars = (val) => {
+      stars.forEach(s => s.classList.toggle('lit', Number(s.dataset.val) <= val));
+    };
+    const savedRate = Number(localStorage.getItem(rateKey) || 0);
+    if (savedRate) paintStars(savedRate);
+    stars.forEach(s => {
+      s.addEventListener('click', () => {
+        const v = Number(s.dataset.val);
+        paintStars(v);
+        try { localStorage.setItem(rateKey, String(v)); } catch {}
+        showToast('Thanks for rating this ' + v + '/5 stars! ⭐');
+      });
+    });
+  }
+
+  // 9. Interactive FAQ Accordion
+  document.querySelectorAll('.faq-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const card = header.closest('.faq-card');
+      if (card) card.classList.toggle('open');
+    });
+  });
+});
+
+function showToast(msg) {
+  const toast = document.getElementById('toastMsg');
+  const text = document.getElementById('toastText');
+  if (toast && text) {
+    text.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+}
+
+let wakeLock = null;
+async function toggleCookMode() {
+  const btn = document.getElementById('cookModeBtn');
+  const txt = document.getElementById('cookModeText');
+  if ('wakeLock' in navigator) {
+    try {
+      if (!wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        if (btn) btn.classList.add('active');
+        if (txt) txt.textContent = 'Cook Mode: ON (Screen Awake)';
+        showToast('🔥 Cook Mode ON: Screen will stay awake while cooking!');
+        wakeLock.addEventListener('release', () => {
+          wakeLock = null;
+          if (btn) btn.classList.remove('active');
+          if (txt) txt.textContent = 'Cook Mode (Keep Screen Awake)';
+        });
+      } else {
+        await wakeLock.release();
+        wakeLock = null;
+        if (btn) btn.classList.remove('active');
+        if (txt) txt.textContent = 'Cook Mode (Keep Screen Awake)';
+        showToast('💤 Cook Mode OFF');
+      }
+    } catch (err) {
+      showToast('Cook mode not supported on this device');
+    }
+  } else {
+    showToast('Wake Lock API not supported in this browser');
+  }
+}
+
+function copyIngredients() {
+  const items = Array.from(document.querySelectorAll('.ingredients-list label')).map(l => '• ' + l.textContent.trim()).join('\\n');
+  const title = document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : 'Recipe';
+  const text = title + ' - Ingredients:\\n\\n' + items + '\\n\\nSource: ' + window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('📋 Ingredients copied to clipboard!');
+    }).catch(() => {
+      showToast('Could not copy to clipboard');
+    });
+  } else {
+    showToast('Clipboard not supported');
+  }
+}
+`;
+
+const CSS_HASH = shortHash(GLOBAL_CSS);
+const JS_HASH = shortHash(GLOBAL_JS);
 
 // HTML Shell Template
 function layout(title, content, meta = {}) {
   const safeTitle = escapeAttr(title);
   const metaDesc = escapeAttr(meta.description || SITE_DESC);
-  const canonical = escapeAttr(meta.canonical || SITE_URL);
-  const ogImage = escapeAttr(meta.image || DEFAULT_OG_IMAGE);
+  const canonical = escapeAttr(meta.canonical || `${SITE_URL}/`);
+  const rawOgImage = meta.image || DEFAULT_OG_IMAGE;
+  const ogImage = escapeAttr(rawOgImage);
+  const ogDims = getImageDimensions(rawOgImage);
   const ogImageAlt = escapeAttr(meta.imageAlt || title);
+  const robotsContent = escapeAttr(meta.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   const schemas = meta.schemas || [];
   const schemasHtml = schemas.map(s => `<script type="application/ld+json">${safeJsonLd(s)}</script>`).join('\n  ');
 
@@ -1580,7 +1987,7 @@ function layout(title, content, meta = {}) {
   <link rel="alternate" hreflang="en-US" href="${canonical}">
   <link rel="alternate" hreflang="x-default" href="${canonical}">
   <link rel="alternate" type="application/rss+xml" title="${SITE_NAME} RSS Feed" href="${SITE_URL}/feed.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="${robotsContent}">
   <meta name="author" content="Mia">
   <meta name="theme-color" content="#c83e26">
 
@@ -1595,8 +2002,8 @@ function layout(title, content, meta = {}) {
   <meta property="og:description" content="${metaDesc}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${ogImage}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="800">
+  <meta property="og:image:width" content="${ogDims.width}">
+  <meta property="og:image:height" content="${ogDims.height}">
   <meta property="og:image:alt" content="${ogImageAlt}">
   <meta property="og:locale" content="en_US">
   ${meta.publishedTime ? `<meta property="article:published_time" content="${escapeAttr(meta.publishedTime)}">` : ''}
@@ -1620,7 +2027,7 @@ function layout(title, content, meta = {}) {
   ${meta.preloadImage ? `<link rel="preload" as="image" href="${escapeAttr(meta.preloadImage)}" fetchpriority="high">` : ''}
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>${GLOBAL_CSS}</style>
+  <link rel="stylesheet" href="/assets/styles.${CSS_HASH}.css">
   ${schemasHtml}
 </head>
 <body>
@@ -1643,12 +2050,12 @@ function layout(title, content, meta = {}) {
       <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
         <a href="/">Home</a>
-        <a href="/category/quick-dinners">Quick Dinners</a>
-        <a href="/category/air-fryer-meals">Air Fryer</a>
-        <a href="/category/comfort-food">Comfort Food</a>
-        <a href="/category/kitchen-hacks">Kitchen Hacks</a>
-        <a href="/about">About Mia</a>
-        <a href="/contact" class="nav-cta">Say Hello 👋</a>
+        <a href="/category/quick-dinners/">Quick Dinners</a>
+        <a href="/category/air-fryer-meals/">Air Fryer</a>
+        <a href="/category/comfort-food/">Comfort Food</a>
+        <a href="/category/kitchen-hacks/">Kitchen Hacks</a>
+        <a href="/about/">About Mia</a>
+        <a href="/contact/" class="nav-cta">Say Hello 👋</a>
       </nav>
     </div>
   </header>
@@ -1672,28 +2079,28 @@ function layout(title, content, meta = {}) {
       <div class="footer-col">
         <h4>Popular Categories</h4>
         <ul>
-          <li><a href="/category/quick-dinners">🍝 15-Minute Dinners</a></li>
-          <li><a href="/category/air-fryer-meals">🍗 Air Fryer Favorites</a></li>
-          <li><a href="/category/comfort-food">🥣 Cozy Comfort Food</a></li>
-          <li><a href="/category/kitchen-hacks">💡 Smart Kitchen Hacks</a></li>
+          <li><a href="/category/quick-dinners/">🍝 15-Minute Dinners</a></li>
+          <li><a href="/category/air-fryer-meals/">🍗 Air Fryer Favorites</a></li>
+          <li><a href="/category/comfort-food/">🥣 Cozy Comfort Food</a></li>
+          <li><a href="/category/kitchen-hacks/">💡 Smart Kitchen Hacks</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>More Collections</h4>
         <ul>
-          <li><a href="/category/breakfast-brunch">🥞 Breakfast &amp; Brunch</a></li>
-          <li><a href="/category/snacks-sides">🥨 Snacks &amp; Sides</a></li>
-          <li><a href="/category/desserts-sweets">🍰 Easy Desserts</a></li>
+          <li><a href="/category/breakfast-brunch/">🥞 Breakfast &amp; Brunch</a></li>
+          <li><a href="/category/snacks-sides/">🥨 Snacks &amp; Sides</a></li>
+          <li><a href="/category/desserts-sweets/">🍰 Easy Desserts</a></li>
           <li><a href="/feed.xml">📡 RSS Recipe Feed</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>About &amp; Legal</h4>
         <ul>
-          <li><a href="/about">About Mia</a></li>
-          <li><a href="/contact">Contact &amp; Press</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/about/">About Mia</a></li>
+          <li><a href="/contact/">Contact &amp; Press</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
           <li><a href="/sitemap.xml">XML Sitemap</a></li>
         </ul>
       </div>
@@ -1704,321 +2111,7 @@ function layout(title, content, meta = {}) {
     </div>
   </footer>
 
-  <!-- Interactive Editorial JS (Zero External Dependencies, Passive rAF Scroll for 0ms INP) -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 0. Mobile Navigation Toggle
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const navLinks = document.getElementById('navLinks');
-      if (mobileMenuBtn && navLinks) {
-        mobileMenuBtn.addEventListener('click', () => {
-          const isOpen = navLinks.classList.toggle('open');
-          mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          mobileMenuBtn.textContent = isOpen ? '✕' : '☰';
-        });
-      }
-
-      // 1. Scroll Progress Bar & Back To Top (Throttled with rAF + passive)
-      const progressBar = document.getElementById('progressBar');
-      const backToTop = document.getElementById('backToTop');
-      let ticking = false;
-      window.addEventListener('scroll', () => {
-        if (!ticking) {
-          window.requestAnimationFrame(() => {
-            const winScroll = window.scrollY || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            if (height > 0 && progressBar) {
-              progressBar.style.width = ((winScroll / height) * 100) + '%';
-            }
-            if (backToTop) {
-              if (winScroll > 400) backToTop.classList.add('show');
-              else backToTop.classList.remove('show');
-            }
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }, { passive: true });
-
-      // 2. Intersection Observer Scroll Reveal
-      const revealElements = document.querySelectorAll('.reveal-on-scroll');
-      if ('IntersectionObserver' in window) {
-        document.documentElement.classList.add('js-ready');
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('revealed');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
-        revealElements.forEach(el => observer.observe(el));
-      }
-
-      // 3. Persistent Saved Favorites (localStorage)
-      const FAV_KEY = 'viralmia_favorites';
-      const getFavs = () => {
-        try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; }
-      };
-      const saveFavs = (arr) => {
-        try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
-      };
-      const updateSavedCountUI = () => {
-        const badge = document.getElementById('savedCountBadge');
-        if (badge) badge.textContent = String(getFavs().length);
-      };
-
-      const heartBtns = document.querySelectorAll('.card-heart-btn');
-      const initialFavs = getFavs();
-      heartBtns.forEach(btn => {
-        const slug = btn.getAttribute('data-slug');
-        if (slug && initialFavs.includes(slug)) {
-          btn.classList.add('liked');
-          btn.textContent = '❤️';
-        }
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          let favs = getFavs();
-          const isLiked = btn.classList.toggle('liked');
-          if (isLiked) {
-            btn.textContent = '❤️';
-            if (slug && !favs.includes(slug)) favs.push(slug);
-            showToast('Saved to your recipe box! ❤️');
-          } else {
-            btn.textContent = '🤍';
-            if (slug) favs = favs.filter(s => s !== slug);
-            showToast('Removed from saved recipes');
-          }
-          saveFavs(favs);
-          updateSavedCountUI();
-          if (window._applyGridFilters) window._applyGridFilters();
-        });
-      });
-      updateSavedCountUI();
-
-      // 4. Live Search, Quick Sort & Saved Filter (with ?q= URL Support)
-      const searchInput = document.getElementById('recipe-search');
-      const searchEmpty = document.getElementById('search-empty');
-      const recipesGrid = document.getElementById('recipes');
-      const sortBtns = document.querySelectorAll('.sort-btn');
-      let activeSort = 'newest';
-
-      if (recipesGrid) {
-        const applyGridFilters = () => {
-          const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-          const cards = Array.from(recipesGrid.querySelectorAll('.post-card'));
-          const favs = getFavs();
-
-          // Sort cards first
-          if (activeSort === 'fastest') {
-            cards.sort((a, b) => Number(a.dataset.time || 999) - Number(b.dataset.time || 999));
-          } else if (activeSort === 'rating') {
-            cards.sort((a, b) => Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0));
-          } else {
-            cards.sort((a, b) => Number(a.dataset.index || 0) - Number(b.dataset.index || 0));
-          }
-          cards.forEach(c => recipesGrid.appendChild(c));
-
-          let visibleCount = 0;
-          cards.forEach(card => {
-            const title = card.querySelector('.post-card-title').textContent.toLowerCase();
-            const desc = card.querySelector('.post-card-desc').textContent.toLowerCase();
-            const cat = card.querySelector('.card-badge').textContent.toLowerCase();
-            const slug = card.dataset.slug || '';
-            const matchesQuery = !query || title.includes(query) || desc.includes(query) || cat.includes(query);
-            const matchesSaved = activeSort !== 'saved' || favs.includes(slug);
-
-            if (matchesQuery && matchesSaved) {
-              card.style.display = 'flex';
-              visibleCount++;
-            } else {
-              card.style.display = 'none';
-            }
-          });
-          if (searchEmpty) {
-            searchEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
-          }
-        };
-
-        window._applyGridFilters = applyGridFilters;
-
-        sortBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            sortBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            activeSort = btn.dataset.sort || 'newest';
-            applyGridFilters();
-          });
-        });
-
-        if (searchInput) {
-          searchInput.addEventListener('input', applyGridFilters);
-          const initialQuery = new URLSearchParams(window.location.search).get('q');
-          if (initialQuery) {
-            searchInput.value = initialQuery;
-            applyGridFilters();
-          }
-        }
-      }
-
-      // 5. Ingredient Checkboxes with Strikethrough
-      document.querySelectorAll('.ing-item').forEach(item => {
-        const checkbox = item.querySelector('input[type="checkbox"]');
-        if (checkbox) {
-          checkbox.addEventListener('change', () => {
-            item.classList.toggle('checked', checkbox.checked);
-          });
-        }
-      });
-
-      // 6. Interactive 1x / 2x / 3x Serving Size Scaler
-      const scaleBtns = document.querySelectorAll('.scale-btn');
-      if (scaleBtns.length > 0) {
-        const formatNum = (val) => {
-          const rounded = Math.round(val * 4) / 4;
-          const whole = Math.floor(rounded);
-          const frac = rounded - whole;
-          const fracMap = { 0.25: '1/4', 0.5: '1/2', 0.75: '3/4' };
-          if (fracMap[frac]) return whole > 0 ? whole + ' ' + fracMap[frac] : fracMap[frac];
-          return Number.isInteger(rounded) ? String(rounded) : String(Math.round(val * 10) / 10);
-        };
-        const scaleIngredientText = (orig, mult) => {
-          if (mult === 1) return orig;
-          return orig.replace(/^(\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?)/, (match) => {
-            let num = 0;
-            if (match.includes(' ')) {
-              const parts = match.split(/\\s+/);
-              const f = parts[1].split('/');
-              num = parseFloat(parts[0]) + (parseFloat(f[0]) / parseFloat(f[1]));
-            } else if (match.includes('/')) {
-              const f = match.split('/');
-              num = parseFloat(f[0]) / parseFloat(f[1]);
-            } else {
-              num = parseFloat(match);
-            }
-            return isNaN(num) ? match : formatNum(num * mult);
-          });
-        };
-
-        const ingLabels = document.querySelectorAll('.ingredients-list label');
-        ingLabels.forEach(lbl => { lbl.dataset.original = lbl.textContent.trim(); });
-        const yieldEl = document.getElementById('recipeYieldVal');
-        if (yieldEl) yieldEl.dataset.original = yieldEl.textContent.trim();
-
-        scaleBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            scaleBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const mult = parseFloat(btn.dataset.scale || '1');
-            ingLabels.forEach(lbl => {
-              lbl.textContent = scaleIngredientText(lbl.dataset.original || lbl.textContent, mult);
-            });
-            if (yieldEl && yieldEl.dataset.original) {
-              const baseNum = parseFloat(yieldEl.dataset.original);
-              if (!isNaN(baseNum)) {
-                yieldEl.textContent = '🍽️ ' + Math.round(baseNum * mult) + (mult > 1 ? ' (' + mult + 'x)' : '');
-              }
-            }
-            showToast(mult === 1 ? 'Reset to original 1x servings' : 'Scaled ingredients to ' + mult + 'x batch!');
-          });
-        });
-      }
-
-      // 7. Interactive Step Completion (Tap a step to mark done)
-      document.querySelectorAll('.step-row').forEach(step => {
-        step.addEventListener('click', () => {
-          step.classList.toggle('step-done');
-        });
-      });
-
-      // 8. Interactive Star Rating Widget
-      const starPicker = document.getElementById('starPicker');
-      if (starPicker) {
-        const slug = starPicker.dataset.slug || '';
-        const rateKey = 'viralmia_rating_' + slug;
-        const stars = starPicker.querySelectorAll('.star-btn');
-        const paintStars = (val) => {
-          stars.forEach(s => s.classList.toggle('lit', Number(s.dataset.val) <= val));
-        };
-        const savedRate = Number(localStorage.getItem(rateKey) || 0);
-        if (savedRate) paintStars(savedRate);
-        stars.forEach(s => {
-          s.addEventListener('click', () => {
-            const v = Number(s.dataset.val);
-            paintStars(v);
-            try { localStorage.setItem(rateKey, String(v)); } catch {}
-            showToast('Thanks for rating this ' + v + '/5 stars! ⭐');
-          });
-        });
-      }
-
-      // 9. Interactive FAQ Accordion
-      document.querySelectorAll('.faq-header').forEach(header => {
-        header.addEventListener('click', () => {
-          const card = header.closest('.faq-card');
-          if (card) card.classList.toggle('open');
-        });
-      });
-    });
-
-    function showToast(msg) {
-      const toast = document.getElementById('toastMsg');
-      const text = document.getElementById('toastText');
-      if (toast && text) {
-        text.textContent = msg;
-        toast.classList.add('show');
-        clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
-      }
-    }
-
-    let wakeLock = null;
-    async function toggleCookMode() {
-      const btn = document.getElementById('cookModeBtn');
-      const txt = document.getElementById('cookModeText');
-      if ('wakeLock' in navigator) {
-        try {
-          if (!wakeLock) {
-            wakeLock = await navigator.wakeLock.request('screen');
-            if (btn) btn.classList.add('active');
-            if (txt) txt.textContent = 'Cook Mode: ON (Screen Awake)';
-            showToast('🔥 Cook Mode ON: Screen will stay awake while cooking!');
-            wakeLock.addEventListener('release', () => {
-              wakeLock = null;
-              if (btn) btn.classList.remove('active');
-              if (txt) txt.textContent = 'Cook Mode (Keep Screen Awake)';
-            });
-          } else {
-            await wakeLock.release();
-            wakeLock = null;
-            if (btn) btn.classList.remove('active');
-            if (txt) txt.textContent = 'Cook Mode (Keep Screen Awake)';
-            showToast('💤 Cook Mode OFF');
-          }
-        } catch (err) {
-          showToast('Cook mode not supported on this device');
-        }
-      } else {
-        showToast('Wake Lock API not supported in this browser');
-      }
-    }
-
-    function copyIngredients() {
-      const items = Array.from(document.querySelectorAll('.ingredients-list label')).map(l => '• ' + l.textContent.trim()).join('\\n');
-      const title = document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : 'Recipe';
-      const text = title + ' - Ingredients:\\n\\n' + items + '\\n\\nSource: ' + window.location.href;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('📋 Ingredients copied to clipboard!');
-        }).catch(() => {
-          showToast('Could not copy to clipboard');
-        });
-      } else {
-        showToast('Clipboard not supported');
-      }
-    }
-  </script>
+  <script src="/assets/app.${JS_HASH}.js" defer></script>
 </body>
 </html>`;
 }
@@ -2043,7 +2136,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
 
   const catPills = categories.map(cat => {
     const isAct = cat === currentCategory;
-    const href = cat === 'All' ? '/' : `/category/${slugify(cat)}`;
+    const href = cat === 'All' ? '/' : `/category/${slugify(cat)}/`;
     const label = categoryIcons[cat] || `🍳 ${cat}`;
     return `<a href="${href}" class="cat-btn ${isAct ? 'active' : ''}">${label}</a>`;
   }).join('');
@@ -2051,7 +2144,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
   const postCards = posts.map((post, idx) => `
     <article class="post-card" data-category="${escapeAttr(post.category)}" data-slug="${escapeAttr(post.slug)}" data-time="${post.totalMinutes || 15}" data-rating="${escapeAttr(post.rating)}" data-index="${idx}">
       <div class="card-img-wrap">
-        <a href="/recipes/${post.slug}">
+        <a href="/recipes/${post.slug}/">
           <img class="post-card-img" src="${escapeAttr(post.heroImage)}" alt="${escapeAttr(post.title)}" width="600" height="412" loading="lazy" decoding="async">
         </a>
         <span class="card-badge">${post.category}</span>
@@ -2066,7 +2159,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
           <span>${post.calories || '350 kcal'}</span>
         </div>
         <h3 class="post-card-title">
-          <a href="/recipes/${post.slug}">${post.title}</a>
+          <a href="/recipes/${post.slug}/">${post.title}</a>
         </h3>
         <p class="post-card-desc">${post.description}</p>
         <div class="card-footer">
@@ -2075,7 +2168,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
             <span>•</span>
             <span>${post.readTime || '3 min read'}</span>
           </div>
-          <a href="/recipes/${post.slug}" class="view-btn-arrow">Get Recipe &rarr;</a>
+          <a href="/recipes/${post.slug}/" class="view-btn-arrow">Get Recipe &rarr;</a>
         </div>
       </div>
     </article>
@@ -2084,7 +2177,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
   const featuredHtml = featuredPost ? `
     <section class="featured-section">
       <article class="featured-card">
-        <a href="/recipes/${featuredPost.slug}" class="featured-img-wrap">
+        <a href="/recipes/${featuredPost.slug}/" class="featured-img-wrap">
           <img src="${escapeAttr(featuredPost.heroImage)}" alt="${escapeAttr(featuredPost.title)}" width="800" height="540" decoding="async">
           <span class="featured-ribbon">🔥 Editor's Pick • Trending Now</span>
         </a>
@@ -2095,7 +2188,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
             <span>${formatUsDate(featuredPost.date)}</span>
           </div>
           <h2 class="featured-title">
-            <a href="/recipes/${featuredPost.slug}">${featuredPost.title}</a>
+            <a href="/recipes/${featuredPost.slug}/">${featuredPost.title}</a>
           </h2>
           <p class="featured-desc">${featuredPost.description}</p>
           <div class="featured-meta">
@@ -2103,7 +2196,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
             <span>⏱ ${formatTotalTime(featuredPost.totalMinutes)}</span>
             <span>🔥 ${featuredPost.calories || '350 kcal'}</span>
           </div>
-          <a href="/recipes/${featuredPost.slug}" class="featured-cta">Cook This Tonight &rarr;</a>
+          <a href="/recipes/${featuredPost.slug}/" class="featured-cta">Cook This Tonight &rarr;</a>
         </div>
       </article>
     </section>
@@ -2198,6 +2291,14 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
       ${postCards}
     </main>
 
+    ${posts.length > 24 ? `
+    <!-- Progressive Load More Pagination -->
+    <div class="load-more-wrap" id="loadMoreWrap">
+      <p class="load-more-meta" id="loadMoreMeta">Showing 24 of ${posts.length} recipes</p>
+      <button type="button" class="load-more-btn" id="loadMoreBtn">Load More Recipes ↓</button>
+    </div>
+    ` : ''}
+
     <!-- Empty Search / Saved State -->
     <div id="search-empty" class="search-empty-state" style="display: none;">
       <h3>🍳 No matching recipes found</h3>
@@ -2220,7 +2321,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": SITE_NAME,
-    "url": SITE_URL,
+    "url": `${SITE_URL}/`,
     "description": SITE_DESC,
     "inLanguage": "en-US",
     "potentialAction": {
@@ -2234,7 +2335,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": SITE_NAME,
-    "url": SITE_URL,
+    "url": `${SITE_URL}/`,
     "logo": {
       "@type": "ImageObject",
       "url": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=400&q=80"
@@ -2253,14 +2354,14 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
     "itemListElement": posts.slice(0, 12).map((p, idx) => ({
       "@type": "ListItem",
       "position": idx + 1,
-      "url": `${SITE_URL}/recipes/${p.slug}`,
+      "url": `${SITE_URL}/recipes/${p.slug}/`,
       "name": p.title
     }))
   };
 
   return layout(pageTitle, content, {
     description: pageDesc,
-    canonical: isCategory ? `${SITE_URL}/category/${slugify(currentCategory)}` : SITE_URL,
+    canonical: isCategory ? `${SITE_URL}/category/${slugify(currentCategory)}/` : `${SITE_URL}/`,
     schemas: [websiteSchema, orgSchema, itemListSchema],
     preloadImage: '/assets/hero-bg.jpg'
   });
@@ -2316,7 +2417,8 @@ function buildRecipePage(post, allPosts = []) {
   const cookMins = post.cookMinutes || 0;
   const totalMins = prepMins + cookMins;
   const catSlug = slugify(post.category);
-  const recipeUrl = `${SITE_URL}/recipes/${post.slug}`;
+  const recipeUrl = `${SITE_URL}/recipes/${post.slug}/`;
+  const imgDims = getImageDimensions(post.heroImage);
 
   // Use genuine HowTo schema for Kitchen Hacks and Recipe schema for Recipes (Google E-E-A-T best practice!)
   const primarySchema = isHackGuide ? {
@@ -2325,7 +2427,7 @@ function buildRecipePage(post, allPosts = []) {
     "mainEntityOfPage": { "@type": "WebPage", "@id": recipeUrl },
     "name": post.title,
     "description": post.description,
-    "image": { "@type": "ImageObject", "url": post.heroImage, "width": 1200, "height": 800 },
+    "image": { "@type": "ImageObject", "url": post.heroImage, "width": imgDims.width, "height": imgDims.height },
     "totalTime": toIsoDuration(Math.max(1, totalMins)),
     "inLanguage": "en-US",
     "supply": (post.ingredients || []).map(item => ({ "@type": "HowToSupply", "name": item })),
@@ -2344,11 +2446,11 @@ function buildRecipePage(post, allPosts = []) {
       {
         "@type": "ImageObject",
         "url": post.heroImage,
-        "width": 1200,
-        "height": 800
+        "width": imgDims.width,
+        "height": imgDims.height
       }
     ],
-    "author": { "@type": "Person", "name": "Mia", "url": `${SITE_URL}/about` },
+    "author": { "@type": "Person", "name": "Mia", "url": `${SITE_URL}/about/` },
     "publisher": {
       "@type": "Organization",
       "name": SITE_NAME,
@@ -2393,8 +2495,8 @@ function buildRecipePage(post, allPosts = []) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
-      { "@type": "ListItem", "position": 2, "name": post.category, "item": `${SITE_URL}/category/${catSlug}` },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
+      { "@type": "ListItem", "position": 2, "name": post.category, "item": `${SITE_URL}/category/${catSlug}/` },
       { "@type": "ListItem", "position": 3, "name": post.title, "item": recipeUrl }
     ]
   };
@@ -2497,7 +2599,7 @@ function buildRecipePage(post, allPosts = []) {
       <!-- Breadcrumbs -->
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> &rsaquo;
-        <a href="/category/${catSlug}">${post.category}</a> &rsaquo;
+        <a href="/category/${catSlug}/">${post.category}</a> &rsaquo;
         <span>${post.title}</span>
       </nav>
 
@@ -2643,13 +2745,13 @@ function buildRecipePage(post, allPosts = []) {
           <section class="related-recipes-wrap reveal-on-scroll">
             <div class="sec-title-row">
               <h3>👩‍🍳 You May Also Love</h3>
-              <a href="/category/${catSlug}" class="view-all-link">See all ${post.category} &rarr;</a>
+              <a href="/category/${catSlug}/" class="view-all-link">See all ${post.category} &rarr;</a>
             </div>
             <div class="related-grid">
               ${related.map(r => `
                 <article class="post-card">
                   <div class="card-img-wrap">
-                    <a href="/recipes/${r.slug}">
+                    <a href="/recipes/${r.slug}/">
                       <img class="post-card-img" src="${escapeAttr(r.heroImage)}" alt="${escapeAttr(r.title)}" width="400" height="275" loading="lazy" decoding="async">
                     </a>
                     <span class="card-badge">${r.category}</span>
@@ -2660,11 +2762,11 @@ function buildRecipePage(post, allPosts = []) {
                       <span>⏱️ ${formatTotalTime(r.totalMinutes)}</span>
                     </div>
                     <h4 class="post-card-title">
-                      <a href="/recipes/${r.slug}">${r.title}</a>
+                      <a href="/recipes/${r.slug}/">${r.title}</a>
                     </h4>
                     <p class="post-card-desc">${r.description.slice(0, 95)}...</p>
                     <div class="card-footer" style="padding-top: 10px;">
-                      <a href="/recipes/${r.slug}" class="view-btn-arrow">Get Recipe &rarr;</a>
+                      <a href="/recipes/${r.slug}/" class="view-btn-arrow">Get Recipe &rarr;</a>
                     </div>
                   </div>
                 </article>
@@ -2715,17 +2817,17 @@ function buildStaticPages(posts = []) {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": `About Mia - ${SITE_NAME}`,
-    "url": `${SITE_URL}/about`,
+    "url": `${SITE_URL}/about/`,
     "description": "Meet Mia: Quick 15-minute meals and kitchen hacks tested in an apartment kitchen for busy US home cooks.",
     "mainEntity": {
       "@type": "Person",
       "name": "Mia",
       "jobTitle": "Recipe Developer & Home Cook",
-      "url": `${SITE_URL}/about`
+      "url": `${SITE_URL}/about/`
     }
   };
   fs.writeFileSync(path.join(DIST_DIR, 'about', 'index.html'), layout('About Mia', aboutContent, {
-    canonical: `${SITE_URL}/about`,
+    canonical: `${SITE_URL}/about/`,
     description: "Meet Mia: Quick 15-minute meals, budget comfort food, and smart kitchen hacks tested for busy US home cooks.",
     schemas: [aboutSchema]
   }));
@@ -2749,11 +2851,11 @@ function buildStaticPages(posts = []) {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": `Contact - ${SITE_NAME}`,
-    "url": `${SITE_URL}/contact`,
+    "url": `${SITE_URL}/contact/`,
     "description": "Get in touch with Mia for recipe questions, press, and brand sponsorships."
   };
   fs.writeFileSync(path.join(DIST_DIR, 'contact', 'index.html'), layout('Contact Us', contactContent, {
-    canonical: `${SITE_URL}/contact`,
+    canonical: `${SITE_URL}/contact/`,
     description: "Get in touch with Mia at ViralMia Kitchen for recipe questions, press, and brand sponsorships.",
     schemas: [contactSchema]
   }));
@@ -2776,9 +2878,9 @@ function buildStaticPages(posts = []) {
   `;
   ensureDir(path.join(DIST_DIR, 'privacy-policy'));
   fs.writeFileSync(path.join(DIST_DIR, 'privacy-policy', 'index.html'), layout('Privacy Policy', privacyContent, {
-    canonical: `${SITE_URL}/privacy-policy`,
+    canonical: `${SITE_URL}/privacy-policy/`,
     description: "Privacy policy for ViralMia.me explaining analytics, cookies, and data protection practices.",
-    schemas: [{ "@context": "https://schema.org", "@type": "WebPage", "name": `Privacy Policy - ${SITE_NAME}`, "url": `${SITE_URL}/privacy-policy` }]
+    schemas: [{ "@context": "https://schema.org", "@type": "WebPage", "name": `Privacy Policy - ${SITE_NAME}`, "url": `${SITE_URL}/privacy-policy/` }]
   }));
 
   const termsContent = `
@@ -2797,9 +2899,9 @@ function buildStaticPages(posts = []) {
   `;
   ensureDir(path.join(DIST_DIR, 'terms'));
   fs.writeFileSync(path.join(DIST_DIR, 'terms', 'index.html'), layout('Terms of Service', termsContent, {
-    canonical: `${SITE_URL}/terms`,
+    canonical: `${SITE_URL}/terms/`,
     description: "Terms of service and culinary disclaimer for ViralMia Kitchen.",
-    schemas: [{ "@context": "https://schema.org", "@type": "WebPage", "name": `Terms of Service - ${SITE_NAME}`, "url": `${SITE_URL}/terms` }]
+    schemas: [{ "@context": "https://schema.org", "@type": "WebPage", "name": `Terms of Service - ${SITE_NAME}`, "url": `${SITE_URL}/terms/` }]
   }));
 
   // Branded 404 Page for Cloudflare Pages
@@ -2811,23 +2913,23 @@ function buildStaticPages(posts = []) {
       <p class="article-dek">The page you're looking for may have moved, but we've got plenty of 15-minute dinners ready right now.</p>
       <div class="action-buttons">
         <a href="/" class="btn-action btn-primary-action">Browse All Recipes &rarr;</a>
-        <a href="/category/quick-dinners" class="btn-action">🍝 Quick Dinners</a>
-        <a href="/category/air-fryer-meals" class="btn-action">🍗 Air Fryer</a>
+        <a href="/category/quick-dinners/" class="btn-action">🍝 Quick Dinners</a>
+        <a href="/category/air-fryer-meals/" class="btn-action">🍗 Air Fryer</a>
       </div>
       ${top3.length ? `
         <div class="related-grid" style="text-align: left; margin-top: 40px;">
           ${top3.map(r => `
             <article class="post-card">
               <div class="card-img-wrap">
-                <a href="/recipes/${r.slug}">
+                <a href="/recipes/${r.slug}/">
                   <img class="post-card-img" src="${escapeAttr(r.heroImage)}" alt="${escapeAttr(r.title)}" loading="lazy">
                 </a>
                 <span class="card-badge">${r.category}</span>
               </div>
               <div class="post-card-body">
-                <h4 class="post-card-title"><a href="/recipes/${r.slug}">${r.title}</a></h4>
+                <h4 class="post-card-title"><a href="/recipes/${r.slug}/">${r.title}</a></h4>
                 <div class="card-footer" style="padding-top: 10px;">
-                  <a href="/recipes/${r.slug}" class="view-btn-arrow">Get Recipe &rarr;</a>
+                  <a href="/recipes/${r.slug}/" class="view-btn-arrow">Get Recipe &rarr;</a>
                 </div>
               </div>
             </article>
@@ -2837,7 +2939,8 @@ function buildStaticPages(posts = []) {
     </article>
   `;
   fs.writeFileSync(path.join(DIST_DIR, '404.html'), layout('Page Not Found', notFoundContent, {
-    canonical: `${SITE_URL}/404`,
+    canonical: `${SITE_URL}/404.html`,
+    robots: 'noindex, follow',
     description: "Page not found on ViralMia Kitchen. Explore our 15-minute dinners and kitchen hacks."
   }));
 }
@@ -2848,20 +2951,20 @@ function buildSeoFiles(posts, categories = []) {
 
   const staticUrls = [
     { loc: `${SITE_URL}/`, priority: '1.0', changefreq: 'daily' },
-    { loc: `${SITE_URL}/about`, priority: '0.8', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/contact`, priority: '0.7', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/privacy-policy`, priority: '0.5', changefreq: 'yearly' },
-    { loc: `${SITE_URL}/terms`, priority: '0.5', changefreq: 'yearly' }
+    { loc: `${SITE_URL}/about/`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${SITE_URL}/contact/`, priority: '0.7', changefreq: 'monthly' },
+    { loc: `${SITE_URL}/privacy-policy/`, priority: '0.5', changefreq: 'yearly' },
+    { loc: `${SITE_URL}/terms/`, priority: '0.5', changefreq: 'yearly' }
   ];
 
   const categoryUrls = categories.map(cat => ({
-    loc: `${SITE_URL}/category/${slugify(cat)}`,
+    loc: `${SITE_URL}/category/${slugify(cat)}/`,
     priority: '0.8',
     changefreq: 'daily'
   }));
 
   const postUrls = posts.map(p => ({
-    loc: `${SITE_URL}/recipes/${p.slug}`,
+    loc: `${SITE_URL}/recipes/${p.slug}/`,
     lastmod: p.date,
     priority: '0.9',
     changefreq: 'weekly',
@@ -2890,7 +2993,7 @@ ${allUrls.map(u => `  <url>
   // RSS 2.0 Feed (Pinterest Auto-Publish, Flipboard & Google Discover)
   const rssItems = posts.slice(0, 25).map(p => {
     const pubDate = new Date(`${p.date}T12:00:00Z`).toUTCString();
-    const link = `${SITE_URL}/recipes/${p.slug}`;
+    const link = `${SITE_URL}/recipes/${p.slug}/`;
     return `    <item>
       <title>${escapeXml(p.title)}</title>
       <link>${escapeXml(link)}</link>
@@ -2906,7 +3009,7 @@ ${allUrls.map(u => `  <url>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(SITE_NAME)}</title>
-    <link>${SITE_URL}</link>
+    <link>${SITE_URL}/</link>
     <description>${escapeXml(SITE_DESC)}</description>
     <language>en-us</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
@@ -2938,7 +3041,8 @@ Sitemap: ${SITE_URL}/sitemap.xml
   fs.writeFileSync(path.join(DIST_DIR, `${indexNowKey}.txt`), indexNowKey);
 
   // Cloudflare Pages _redirects
-  const redirects = `/recipes/viral-air-fryer-apple%20cider-donuts /recipes/viral-air-fryer-apple-cider-donuts 301
+  const redirects = `/recipes/viral-air-fryer-apple%20cider-donuts /recipes/viral-air-fryer-apple-cider-donuts/ 301
+/recipes/viral-air-fryer-apple%20cider-donuts/ /recipes/viral-air-fryer-apple-cider-donuts/ 301
 `;
   fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirects);
 
@@ -2947,6 +3051,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=300, must-revalidate
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -2970,12 +3075,21 @@ function main() {
   if (fs.existsSync(distRecipesDir)) fs.rmSync(distRecipesDir, { recursive: true, force: true });
   if (fs.existsSync(distCategoryDir)) fs.rmSync(distCategoryDir, { recursive: true, force: true });
 
+  const distAssets = path.join(DIST_DIR, 'assets');
+  ensureDir(distAssets);
   const localAssets = path.join(__dirname, 'assets');
   if (fs.existsSync(localAssets)) {
-    const distAssets = path.join(DIST_DIR, 'assets');
-    ensureDir(distAssets);
     fs.cpSync(localAssets, distAssets, { recursive: true });
   }
+
+  // Clean old hashed CSS/JS bundles and write current content-hashed assets
+  for (const file of fs.readdirSync(distAssets)) {
+    if (/^(styles|app)\.[a-f0-9]+\.(css|js)$/.test(file)) {
+      fs.unlinkSync(path.join(distAssets, file));
+    }
+  }
+  fs.writeFileSync(path.join(distAssets, `styles.${CSS_HASH}.css`), GLOBAL_CSS);
+  fs.writeFileSync(path.join(distAssets, `app.${JS_HASH}.js`), GLOBAL_JS);
 
   const posts = getAllPosts();
   console.log(`Loaded ${posts.length} recipes.`);
