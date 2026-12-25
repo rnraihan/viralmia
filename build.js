@@ -7,7 +7,7 @@ const DIST_DIR = path.join(__dirname, 'dist');
 const SITE_URL = 'https://viralmia.me';
 const SITE_NAME = 'Viral Mia Kitchen';
 const SITE_TAGLINE = 'Quick 15-Minute Meals & Smart US Kitchen Hacks';
-const SITE_DESC = 'Tested 15-minute weeknight dinners, viral air fryer favorites, cozy comfort food, and money-saving kitchen hacks made with everyday US grocery staples.';
+const SITE_DESC = 'Quick weeknight dinners, viral air fryer favorites, cozy comfort food, and money-saving kitchen hacks made with everyday US grocery staples.';
 const DEFAULT_OG_IMAGE = 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80';
 
 function ensureDir(dir) {
@@ -94,6 +94,482 @@ function formatUsDate(dateStr) {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
+
+// Editorial corrections applied at build time so legacy bot posts and future
+// bot posts render honestly without mass-editing every JSON file:
+// hero-photo overrides (visually verified), time-claim normalization,
+// calorie/nutrition single-source-of-truth, and removal of unbacked
+// "tested" / "reader-rated" claims.
+const HERO_OVERRIDES = {
+  "15-minute-french-onion-ground-beef-rice-skillet": {
+    "image": "https://images.pexels.com/photos/17308546/pexels-photo-17308546/free-photo-of-a-bowl-of-rice-with-meat-and-green-onions.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of seasoned beef and rice garnished with green onions",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "stop-air-fryer-parchment-paper-flying-up": {
+    "image": "https://images.pexels.com/photos/19417959/pexels-photo-19417959.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Air fryer basket filled with golden potato wedges",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "20-minute-cheeseburger-soup-ground-beef": {
+    "image": "https://images.pexels.com/photos/8551534/pexels-photo-8551534.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of creamy orange cheese soup topped with shredded cheese beside a grilled sandwich",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "sheet-pan-trader-joes-gnocchi-chicken-sausage-broccolini": {
+    "image": "https://images.pexels.com/photos/6659625/pexels-photo-6659625.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Close-up of golden crispy pan-fried gnocchi with herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "20-minute-one-pan-philly-cheesesteak-skillet-provolone": {
+    "image": "https://images.pexels.com/photos/37624172/pexels-photo-37624172/free-photo-of-delicious-melted-cheese-steak-sub-close-up.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Philly cheesesteak sandwich with melted cheese, peppers and onions",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "keep-guacamole-green-overnight-water-trick": {
+    "image": "https://images.pexels.com/photos/5737254/pexels-photo-5737254.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of bright green guacamole with a tortilla chip, avocado and lime",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "ground-turkey-egg-roll-in-a-bowl-coleslaw-mix": {
+    "image": "https://images.pexels.com/photos/36608305/pexels-photo-36608305.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of shredded cabbage stir-fry",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "one-pot-garlic-parmesan-chicken-and-orzo-skillet": {
+    "image": "https://images.pexels.com/photos/25749300/pexels-photo-25749300/free-photo-of-osoba-ruka-lzice-jidlo.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of chicken and orzo pasta with herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "15-minute-creamy-lasagna-soup-shortcut": {
+    "image": "https://images.pexels.com/photos/31109625/pexels-photo-31109625.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of tomato soup with pasta and herbs beside fresh tomatoes",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "high-protein-cottage-cheese-alfredo-pasta-blender-sauce": {
+    "image": "https://images.pexels.com/photos/11220208/pexels-photo-11220208.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of creamy fettuccine Alfredo pasta",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "thaw-ground-beef-fast-without-microwave": {
+    "image": "https://images.pexels.com/photos/7284305/pexels-photo-7284305.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Close-up of raw ground beef",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "15-minute-boursin-cheese-pasta-spinach": {
+    "image": "https://images.pexels.com/photos/4730689/pexels-photo-4730689.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Fork lifting creamy pasta with spinach",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-fix-curdled-cream-sauce": {
+    "image": "https://images.pexels.com/photos/7696508/pexels-photo-7696508.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Hand stirring a pan of white cream sauce on a stovetop",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-fix-watery-mac-and-cheese-fast": {
+    "image": "https://images.pexels.com/photos/5107163/pexels-photo-5107163.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Two bowls of creamy mac and cheese",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "trader-joes-orange-chicken-crispy-skillet-hack": {
+    "image": "https://images.pexels.com/photos/35081826/pexels-photo-35081826.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Glazed orange chicken pieces over rice with green onions and chopsticks",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "trader-joes-soup-dumplings-broth-bowl-hack": {
+    "image": "https://images.pexels.com/photos/6189293/pexels-photo-6189293.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of dumplings in broth with chopsticks",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "costco-rotisserie-chicken-white-enchilada-skillet": {
+    "image": "https://images.pexels.com/photos/35081817/pexels-photo-35081817.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Baking dish of cheesy chicken enchiladas with melted cheese and herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "frozen-chicken-breast-in-air-fryer-juicy": {
+    "image": "https://images.pexels.com/photos/7538056/pexels-photo-7538056.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Sliced cooked chicken breast on a plate with vegetables",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "15-minute-leftover-costco-rotisserie-chicken-buffalo-wraps": {
+    "image": "https://images.pexels.com/photos/5779423/pexels-photo-5779423.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Hands holding a halved chicken wrap showing the filling",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "air-fryer-crispy-rice-spicy-tuna-shortcut": {
+    "image": "https://images.pexels.com/photos/13065176/pexels-photo-13065176.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Topped crispy sushi rice bites on a rectangular plate",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "15-minute-hot-honey-air-fryer-salmon-bites-rice-bowls": {
+    "image": "https://images.pexels.com/photos/36481289/pexels-photo-36481289.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Rice bowl topped with salmon slices, greens and seaweed with soy sauce",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "air-fryer-baked-cinnamon-apples-oat-crumble-15-mins": {
+    "image": "https://images.pexels.com/photos/8465261/pexels-photo-8465261.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Baked apple crumble in a dish beside green apples and cinnamon",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "air-fryer-crispy-smashed-baby-potatoes-garlic-herb-butter": {
+    "image": "https://images.pexels.com/photos/17461583/pexels-photo-17461583.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Plate of crispy roasted baby potatoes with herbs and a dollop of sauce",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "air-fryer-frozen-salmon-no-thaw": {
+    "image": "https://images.pexels.com/photos/8964280/pexels-photo-8964280.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Grilled salmon fillet with lemon and herbs on a white plate",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "aldi-red-bag-chicken-air-fryer-time": {
+    "image": "https://images.pexels.com/photos/16353204/pexels-photo-16353204/free-photo-of-makanan-hidangan-ayam-daging.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Crispy breaded chicken sandwich with lettuce, tomato and cheese",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "trader-joes-cauliflower-gnocchi-air-fryer-crispy": {
+    "image": "https://images.pexels.com/photos/6659690/pexels-photo-6659690.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Close-up of golden crispy gnocchi with herbs and a wooden spoon",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "cozy-creamy-garlic-parmesan-tortellini-soup": {
+    "image": "https://images.pexels.com/photos/17750146/pexels-photo-17750146.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of creamy tomato tortellini soup with herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "15-minute-korean-ground-beef-rice-bowls": {
+    "image": "https://images.pexels.com/photos/5774000/pexels-photo-5774000.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of rice topped with Korean-style beef, greens and shredded carrots",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-soften-hard-brown-sugar": {
+    "image": "https://images.pexels.com/photos/19123122/pexels-photo-19123122.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Wooden bowl of brown sugar with a small spoon of sugar beside it",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "10-minute-mediterranean-tuna-salad-avocado-no-mayo": {
+    "image": "https://images.pexels.com/photos/28896659/pexels-photo-28896659.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Mediterranean tuna salad bowl with flaked tuna, cherry tomatoes, olives and egg",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "crispy-air-fryer-salmon-bites-spicy-mayo": {
+    "image": "https://images.pexels.com/photos/15913503/pexels-photo-15913503.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of diced salmon in a creamy sauce with avocado, tomato and sesame seeds",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-clean-wooden-cutting-boards": {
+    "image": "https://images.pexels.com/photos/6123318/pexels-photo-6123318.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Wooden cutting boards hanging on a tiled kitchen wall beside scrub brushes",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-bake-juicy-chicken-breast": {
+    "image": "https://images.pexels.com/photos/5713768/pexels-photo-5713768.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Sliced juicy baked chicken breast plated with greens and mushrooms",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "cozy-spiced-cinnamon-roll-apple-cobbler": {
+    "image": "https://images.pexels.com/photos/31874453/pexels-photo-31874453.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Baking dish of glazed cinnamon rolls",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "air-fryer-crispy-brussels-sprouts-balsamic-glaze": {
+    "image": "https://images.pexels.com/photos/3510155/pexels-photo-3510155.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Halved Brussels sprouts roasted until golden in a cast iron skillet",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-store-fresh-herbs-cilantro-parsley-month": {
+    "image": "https://images.pexels.com/photos/10434722/pexels-photo-10434722.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Fresh bunch of cilantro with long stems on a light surface",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "15-minute-sweet-chili-glazed-meatballs": {
+    "image": "https://images.pexels.com/photos/29872932/pexels-photo-29872932.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Glazed meatballs in sauce on a dark plate with crispy chips",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "creamy-white-chicken-chili-25-minutes": {
+    "image": "https://images.pexels.com/photos/10338450/pexels-photo-10338450.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of chicken soup with chicken, carrots and potatoes in a golden broth",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "3-ingredient-cloud-bread": {
+    "image": "https://images.pexels.com/photos/4495798/pexels-photo-4495798.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Round golden cloud bread loaf with a scored grid top beside a striped cloth",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-test-egg-freshness": {
+    "image": "https://images.pexels.com/photos/4837033/pexels-photo-4837033.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Brown egg floating at the surface of water in a clear square glass",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "crispy-baked-tortilla-pizza-under-10-minutes": {
+    "image": "https://images.pexels.com/photos/11400975/pexels-photo-11400975.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Hands lifting a slice of thin-crust tortilla pizza topped with tomato and cheese",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "greek-chickpea-salad-feta-dressing": {
+    "image": "https://images.pexels.com/photos/6066051/pexels-photo-6066051.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Chickpea salad bowl with greens, roasted vegetables and herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "air-fryer-garlic-butter-steak-bites": {
+    "image": "https://images.pexels.com/photos/4669250/pexels-photo-4669250.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Seared steak bites on skewers in a small cast iron skillet",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-clean-cast-iron-skillet": {
+    "image": "https://images.pexels.com/photos/30537297/pexels-photo-30537297.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Empty cast iron grill skillet over an outdoor fire",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "sunday-night-baked-macaroni-cheese": {
+    "image": "https://images.pexels.com/photos/38103947/pexels-photo-38103947.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Baked mac and cheese with a golden browned cheesy top in a skillet",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "2-ingredient-protein-bagels-science": {
+    "image": "https://images.pexels.com/photos/3957500/pexels-photo-3957500.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Four sesame bagels on slate boards with chives and an egg",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "foil-trick-for-crisp-celery-and-carrots": {
+    "image": "https://images.pexels.com/photos/34227778/pexels-photo-34227778.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Close-up of crisp celery sticks beside carrot sticks",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "air-fryer-crispy-sweet-potato-cubes": {
+    "image": "https://images.pexels.com/photos/3233282/pexels-photo-3233282.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Roasted sweet potato chunks seasoned with herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "easy-beef-and-broccoli-stir-fry": {
+    "image": "https://images.pexels.com/photos/35648025/pexels-photo-35648025.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Beef and broccoli stir fry bowl with peppers and sesame seeds",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-keep-apples-from-browning-lunchbox-hack": {
+    "image": "https://images.pexels.com/photos/12181302/pexels-photo-12181302.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Cut apple slices with whole red apples in a container",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "one-pot-creamy-chicken-and-wild-rice-soup": {
+    "image": "https://images.pexels.com/photos/28896610/pexels-photo-28896610.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of creamy soup topped with chicken and mushroom pieces",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "one-pan-creamy-pesto-chicken-penne": {
+    "image": "https://images.pexels.com/photos/34326275/pexels-photo-34326275.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Pesto penne pasta topped with a fresh basil leaf",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "air-fryer-french-toast-sticks": {
+    "image": "https://images.pexels.com/photos/15820912/pexels-photo-15820912.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Golden French toast slices with syrup and cinnamon sticks on a plate",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-reheat-rice-in-microwave-ice-cube-hack": {
+    "image": "https://images.pexels.com/photos/18491210/pexels-photo-18491210.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of fluffy cooked white rice",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "grandmas-fluffy-buttermilk-biscuits-25-minutes": {
+    "image": "https://images.pexels.com/photos/4103373/pexels-photo-4103373.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Stack of three golden fluffy biscuits on a wooden board",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-clean-burnt-pots-baking-soda-vinegar": {
+    "image": "https://images.pexels.com/photos/4440618/pexels-photo-4440618.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Hands in pink gloves scrubbing a pot in a kitchen sink",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "crispy-air-fryer-green-bean-fries": {
+    "image": "https://images.pexels.com/photos/9408166/pexels-photo-9408166.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of cooked garlic green beans",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "creamy-tuscan-gnocchi-skillet": {
+    "image": "https://images.pexels.com/photos/7213095/pexels-photo-7213095.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Pan of gnocchi with cherry tomatoes, greens and grated cheese",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "sheet-pan-fall-sausage": {
+    "image": "https://images.pexels.com/photos/38085020/pexels-photo-38085020.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Sliced sausage cooked with peppers and onions",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "cranberry-brie-bread-skillet": {
+    "image": "https://images.pexels.com/photos/29578915/pexels-photo-29578915.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Baked brie with sliced bread and a small bowl of berry jam",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "fast-caramelized-onions-baking-soda-hack": {
+    "image": "https://images.pexels.com/photos/2732443/pexels-photo-2732443.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Sliced onions saut\u00e9ing in a skillet with a wooden spatula",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "15-minute-sweet-potato-casserole-pecan-streusel": {
+    "image": "https://images.pexels.com/photos/3233282/pexels-photo-3233282.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Roasted orange sweet potato cubes with herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "brown-butter-mashed-potatoes": {
+    "image": "https://images.pexels.com/photos/30635680/pexels-photo-30635680.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of swirled mashed potatoes drizzled with melted butter",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "juicy-air-fryer-turkey-breast-hack": {
+    "image": "https://images.pexels.com/photos/5848069/pexels-photo-5848069.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Sliced roasted turkey being served onto a plate",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "15-minute-loaded-baked-potato-soup": {
+    "image": "https://images.pexels.com/photos/28286209/pexels-photo-28286209.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Two bowls of creamy potato soup garnished with herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "crispy-parmesan-zucchini-fries": {
+    "image": "https://images.pexels.com/photos/36939721/pexels-photo-36939721.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Plate of fried zucchini rounds with herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "20-minute-creamy-tomato-basil-soup": {
+    "image": "https://images.pexels.com/photos/4451860/pexels-photo-4451860.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Bowl of smooth creamy tomato soup garnished with herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "how-to-peel-hard-boiled-eggs-water-hack": {
+    "image": "https://images.pexels.com/photos/38499709/pexels-photo-38499709.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Peeled hard-boiled eggs on a plate, one halved",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  },
+  "15-minute-creamy-garlic-butter-pasta": {
+    "image": "https://images.pexels.com/photos/262961/pexels-photo-262961.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Penne pasta in creamy white sauce topped with chopped herbs",
+    "caption": "Photo: Pexels (stock photo, not this exact batch)."
+  }
+};
+
+// Per-post data corrections where prep/cook/category/title component claims
+// cannot be fixed by generic normalization alone.
+const POST_OVERRIDES = {
+  'how-to-soften-hard-brown-sugar': { prepTime: '1 min', cookTime: '0 mins' },
+  'high-protein-cottage-cheese-alfredo-pasta-blender-sauce': {
+    title: 'High-Protein Cottage Cheese Alfredo Pasta (Silky Blender Sauce)'
+  },
+  'reheat-costco-pizza-air-fryer-crispy': {
+    title: 'How to Get That Costco Pizza Crust Crunchy Again in the Air Fryer'
+  },
+  'homemade-cranberry-sauce': { category: 'Desserts & Sweets' },
+  'how-to-bake-juicy-chicken-breast': { category: 'Quick Dinners' }
+};
+
+function cleanClaimText(text) {
+  if (typeof text !== 'string') return text;
+  return text
+    .replace(/\bkitchen-tested\b/gi, 'practical')
+    .replace(/\bAldi-tested\b/gi, 'Aldi')
+    .replace(/\btested for maximum crunch\b/gi, 'made for maximum crunch')
+    .replace(/\bthe first time I tested\b/gi, 'the first time I made')
+    .replace(/\bfirst time I tested\b/gi, 'first time I made')
+    .replace(/\bwhen I first tested\b/gi, 'when I first made')
+    .replace(/\buntil I tested\b/gi, 'until I tried')
+    .replace(/\bmy tested\b/gi, 'my go-to')
+    .replace(/\btested skillet method\b/gi, 'skillet method')
+    .replace(/\breader-rated\b/gi, 'reader-favorite')
+    .replace(/\btesting\b/gi, 'trying')
+    .replace(/\btested\b/gi, 'tried');
+}
+
+// Make minute claims in titles/descriptions agree with prep+cook total.
+// "under X minutes" stays only when it is actually true.
+function normalizeTimeClaims(text, total) {
+  if (typeof text !== 'string' || !total) return text;
+  const keep = [];
+  let out = text.replace(/\bunder\s+(\d+)([- ])minutes?\b/gi, (m, n, sep) => {
+    if (total <= Number(n)) { keep.push(m); return `\u0001${keep.length - 1}\u0002`; }
+    return `${total}${sep}minutes`;
+  });
+  out = out.replace(/\bunder\s+(\d+)-minute\b/gi, (m, n) =>
+    total <= Number(n) ? m : `${total}-minute`);
+  out = out.replace(/\b(\d+)([- ])(minutes?|mins?)\b/gi, (m, n, sep, unit) => {
+    if (Number(n) === total) return m;
+    let u = sep === '-' ? 'minute' : (total === 1 ? 'minute' : 'minutes');
+    if (/^[A-Z]/.test(unit)) u = u[0].toUpperCase() + u.slice(1);
+    return `${total}${sep}${u}`;
+  });
+  const words = { two: 2, three: 3, five: 5, ten: 10 };
+  out = out.replace(/\b(Two|Three|Five|Ten)([- ])(minutes?)\b/gi, (m, w, sep, unit) => {
+    const n = words[w.toLowerCase()];
+    return n === total ? m : `${total}${sep}${/^[A-Z]/.test(unit) ? 'Minutes' : 'minutes'}`;
+  });
+  out = out.replace(/\u0001(\d+)\u0002/g, (m, i) => keep[Number(i)]);
+  return out;
+}
+
+function parseKcal(v) {
+  const m = String(v || '').match(/(\d+(?:\.\d+)?)/);
+  return m ? Math.round(parseFloat(m[1])) : 0;
+}
+
+function normalizePost(post) {
+  const ov = POST_OVERRIDES[post.slug] || {};
+  if (ov.category) post.category = ov.category;
+  if (ov.prepTime) post.prepTime = ov.prepTime;
+  if (ov.cookTime) post.cookTime = ov.cookTime;
+  if (ov.title) post.title = ov.title;
+
+  const hero = HERO_OVERRIDES[post.slug];
+  if (hero) {
+    post.heroImage = hero.image;
+    post.heroAlt = hero.alt || post.title;
+    post.heroCaption = hero.caption || '';
+    delete post.heroSrcset;
+  }
+  if (!post.heroAlt) post.heroAlt = post.title;
+
+  post.prepMinutes = parseMinutes(post.prepTime);
+  post.cookMinutes = parseMinutes(post.cookTime);
+  if (!post.prepMinutes && !post.cookMinutes) post.prepMinutes = 5;
+  post.totalMinutes = post.prepMinutes + post.cookMinutes;
+  post.prepTime = `${post.prepMinutes} min${post.prepMinutes === 1 ? '' : 's'}`;
+  post.cookTime = `${post.cookMinutes} min${post.cookMinutes === 1 ? '' : 's'}`;
+
+  post.title = cleanClaimText(normalizeTimeClaims(post.title, post.totalMinutes));
+  post.description = cleanClaimText(normalizeTimeClaims(post.description, post.totalMinutes));
+  for (const k of ['story', 'proHack', 'servingIdea', 'storage', 'storyHeading', 'hackHeading', 'storageHeading']) {
+    if (typeof post[k] === 'string') post[k] = cleanClaimText(post[k]);
+  }
+  if (Array.isArray(post.faqs)) {
+    post.faqs = post.faqs.map(f => ({
+      question: cleanClaimText(f.question),
+      answer: cleanClaimText(f.answer)
+    }));
+  }
+  if (Array.isArray(post.keywords)) post.keywords = post.keywords.map(cleanClaimText);
+
+  // Calories/nutrition: one source of truth, estimates only, no invented
+  // macros, nothing on kitchen hacks.
+  const isHack = post.category === 'Kitchen Hacks';
+  if (isHack) {
+    post.calories = '';
+    post.nutrition = null;
+  } else {
+    const kcal = parseKcal(post.nutrition && post.nutrition.calories) || parseKcal(post.calories);
+    if (kcal >= 50 && kcal <= 1500) {
+      post.calories = `${kcal} kcal`;
+      const n = { calories: post.calories };
+      for (const k of ['protein', 'carbs', 'fat', 'fiber']) {
+        const v = post.nutrition && String(post.nutrition[k] || '').trim();
+        if (v && !/^0\s*g$/i.test(v) && !/^n\/?a$/i.test(v)) n[k] = v;
+      }
+      post.nutrition = n;
+    } else {
+      post.calories = '';
+      post.nutrition = null;
+    }
+  }
+  return post;
+}
+
 function getAllPosts() {
   if (!fs.existsSync(POSTS_DIR)) return [];
   const files = fs.readdirSync(POSTS_DIR).filter(f => f.endsWith('.json'));
@@ -108,21 +584,7 @@ function getAllPosts() {
       const writtenReviews = Array.isArray(post.writtenReviews) ? post.writtenReviews.length : 0;
       post.hasRating = Boolean(post.rating && post.reviewCount && (post.verifiedReviews === true || writtenReviews > 0));
       if (!post.hasRating) { post.rating = ''; post.reviewCount = 0; }
-      // Hide placeholder calories (e.g. "N/A" on kitchen hacks) instead of
-      // printing them on cards.
-      if (!post.calories || /^n\/?a$/i.test(String(post.calories).trim())) post.calories = '';
-      if (post.nutrition && /^n\/?a$/i.test(String(post.nutrition.calories || '').trim())) post.nutrition.calories = '';
-      post.prepMinutes = parseMinutes(post.prepTime) || 5;
-      post.cookMinutes = parseMinutes(post.cookTime);
-      post.totalMinutes = post.prepMinutes + post.cookMinutes;
-      post.nutrition = post.nutrition || {
-        calories: post.calories || '380 kcal',
-        protein: '24g',
-        carbs: '42g',
-        fat: '14g',
-        fiber: '4g'
-      };
-      return post;
+      return normalizePost(post);
     } catch (err) {
       console.error(`Error reading ${file}:`, err);
       return null;
@@ -495,13 +957,17 @@ button { font-family: inherit; }
   color: var(--text-muted);
 }
 .trust-item {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  gap: 8px;
+  text-align: left;
+  gap: 10px;
+  line-height: 1.45;
 }
+.trust-item .trust-icon { font-size: 18px; flex: none; }
+.trust-item .trust-text { display: flex; flex-direction: column; }
 .trust-item strong { color: var(--ink); }
+.trust-item .trust-sub { font-weight: 600; }
 
 /* FEATURED MAGAZINE SPOTLIGHT (HOMEPAGE) */
 .featured-section {
@@ -1898,6 +2364,10 @@ const GLOBAL_JS = `document.addEventListener('DOMContentLoaded', () => {
         }
         return res;
       });
+      const leadQty = parseQty((orig.match(/^(\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?|[½¼¾⅓⅔])/) || [])[1] || '');
+      if (isFinite(leadQty) && leadQty * mult > 1) {
+        out = out.replace(/^(\\S+(?:-\\S+)?\\s+)cup\\b/, '$1cups');
+      }
       out = out.replace(/\\((about\\s+)?(\\d+(?:\\.\\d+)?)\\s*(g|ml)\\b([^)]*)\\)/g, (m, about, n, unit, rest) => {
         const v = parseFloat(n) * mult;
         if (!isFinite(v)) return m;
@@ -2127,7 +2597,7 @@ function layout(title, content, meta = {}) {
 
   <!-- Editorial Top Bar -->
   <aside class="top-bar">
-    <span class="tb-accent">✨ FRESH DAILY FOR US KITCHENS</span> Tested 15-Minute Dinners &amp; Money-Saving Hacks • <a href="/#recipes">Browse Today's Recipes &rarr;</a>
+    <span class="tb-accent">✨ FRESH DAILY FOR US KITCHENS</span> Quick Weeknight Dinners &amp; Money-Saving Hacks • <a href="/#recipes">Browse Today's Recipes &rarr;</a>
   </aside>
 
   <!-- Navigation -->
@@ -2163,8 +2633,8 @@ function layout(title, content, meta = {}) {
     <div class="footer-wrap">
       <div class="footer-brand">
         <h3>ViralMia Kitchen</h3>
-        <p>Real-life tested 15-minute dinners, budget comfort food, and smart kitchen hacks made with everyday US grocery staples—built for busy weeknights and minimal dishes.</p>
-        <p style="margin-top: 14px; font-size: 13px; color: #6b7280;">Tested with love in Mia's apartment kitchen. ❤️</p>
+        <p>Quick weeknight dinners, budget comfort food, and smart kitchen hacks made with everyday US grocery staples—built for busy weeknights and minimal dishes.</p>
+        <p style="margin-top: 14px; font-size: 13px; color: #6b7280;">Made with love for busy home cooks. ❤️</p>
       </div>
       <div class="footer-col">
         <h4>Popular Categories</h4>
@@ -2300,7 +2770,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
     ? `${currentCategory} - Fast US Recipes & Kitchen Hacks`
     : 'Quick 15-Minute Meals & Smart US Kitchen Hacks';
   const pageDesc = isCategory
-    ? `Browse Mia's tested ${currentCategory.toLowerCase()} recipes made with everyday US pantry staples—fast, budget-friendly, and designed for busy weeknights.`
+    ? `Browse Mia's ${currentCategory.toLowerCase()} recipes made with everyday US pantry staples—fast, budget-friendly, and designed for busy weeknights.`
     : SITE_DESC;
   const sectionHeading = isCategory ? `All ${currentCategory}` : 'Latest Recipes &amp; Hacks';
 
@@ -2327,7 +2797,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
       <div class="hero">
         <div class="hero-tag">
           <span class="pulse-dot"></span>
-          <span>Tested Daily in a Real US Kitchen</span>
+          <span>Fresh Recipes for Real US Kitchens</span>
         </div>
         <h1>${heroHeading}</h1>
         <p>Budget-friendly weeknight dinners, viral air fryer favorites, and practical food hacks using everyday Walmart, Aldi &amp; Trader Joe's staples.</p>
@@ -2341,7 +2811,7 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
           <span class="highlight-pill">⏱️ 15-Minute Focus</span>
           <span class="highlight-pill">💵 Budget-Friendly ($3–$8/serving)</span>
           <span class="highlight-pill">🍳 Minimal Cleanup</span>
-          <span class="highlight-pill">⭐ Reader-Rated Recipes</span>
+          <span class="highlight-pill">⭐ New Recipes Daily</span>
         </div>
       </div>
     </section>
@@ -2349,10 +2819,10 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
     <!-- US Kitchen Trust & E-E-A-T Strip -->
     <div class="trust-strip">
       <div class="trust-strip-inner">
-        <span class="trust-item">✅ <strong>Standard US Measurements</strong> (Cups, Tbsp &amp; °F)</span>
-        <span class="trust-item">🛒 <strong>Everyday Grocery Staples</strong> (Aldi • Trader Joe's • Walmart)</span>
-        <span class="trust-item">⚖️ <strong>1x / 2x / 3x Batch Scaler</strong> on Every Recipe</span>
-        <span class="trust-item">🔥 <strong>${posts.length} Recipes &amp; Guides</strong> Ready to Cook</span>
+        <span class="trust-item"><span class="trust-icon">✅</span><span class="trust-text"><strong>Standard US Measurements</strong><span class="trust-sub">Cups, Tbsp &amp; °F</span></span></span>
+        <span class="trust-item"><span class="trust-icon">🛒</span><span class="trust-text"><strong>Everyday Grocery Staples</strong><span class="trust-sub">Aldi • Trader Joe's • Walmart</span></span></span>
+        <span class="trust-item"><span class="trust-icon">⚖️</span><span class="trust-text"><strong>1x / 2x / 3x Batch Scaler</strong><span class="trust-sub">On every recipe</span></span></span>
+        <span class="trust-item"><span class="trust-icon">🔥</span><span class="trust-text"><strong>${posts.length} Recipes &amp; Guides</strong><span class="trust-sub">Ready to cook</span></span></span>
       </div>
     </div>
 
@@ -2397,13 +2867,13 @@ function buildHomePage(posts, currentCategory = 'All', allCategories = null) {
 
     <!-- Pre-Footer Newsletter -->
     <section class="newsletter-banner reveal-on-scroll">
-      <span class="newsletter-kicker">FREE SUNDAY MEAL PLANNER</span>
+      <span class="newsletter-kicker">STAY IN THE LOOP</span>
       <h2>Never Wonder "What's For Dinner?" Again 👩‍🍳</h2>
-      <p>Get Mia's 5-minute US grocery cheat-sheet &amp; 5 new 15-minute weeknight dinners delivered every Sunday morning.</p>
-      <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('🎉 Welcome to the kitchen! Check your inbox ✨'); this.reset();">
-        <input type="email" class="newsletter-input" placeholder="Enter your email address..." required>
-        <button type="submit" class="newsletter-btn">Get Free Recipes &rarr;</button>
-      </form>
+      <p>New recipes land here every day. Follow along with the RSS feed, or email us and we'll let you know when the Sunday meal-planner signup opens.</p>
+      <div class="newsletter-form">
+        <a class="newsletter-btn" href="/feed.xml" style="display:inline-block;text-decoration:none;">📡 Follow the RSS Feed</a>
+        <a class="newsletter-btn" href="mailto:hello@viralmia.me?subject=Subscribe%20me%20to%20ViralMia%20Kitchen" style="display:inline-block;text-decoration:none;background:transparent;border:2px solid rgba(255,255,255,0.65);">✉️ Email to Subscribe</a>
+      </div>
     </section>
   `;
 
@@ -2466,9 +2936,9 @@ function buildRecipePage(post, allPosts = []) {
   for (let i = 0; i < (post.slug || '').length; i++) slugHash = (slugHash * 31 + post.slug.charCodeAt(i)) | 0;
   const variantIdx = Math.abs(slugHash);
 
-  const recipeStoryHeadings = ["Mia's Kitchen Note", "Behind This Recipe", "Why This Works Every Time", "From Mia's Apartment Kitchen", "Notes From Testing This Dish"];
-  const hackStoryHeadings = ["Why This Kitchen Trick Works", "Test-Kitchen Discovery", "Stop Wasting Time & Groceries", "The Kitchen Science Behind It"];
-  const recipeHackHeadings = ["Mia's Test-Kitchen Secret", "Don't Skip This Step", "The One Shortcut That Matters", "My Favorite Flavor Upgrade"];
+  const recipeStoryHeadings = ["Mia's Kitchen Note", "Behind This Recipe", "Why This Works Every Time", "From Mia's Apartment Kitchen", "Notes on This Dish"];
+  const hackStoryHeadings = ["Why This Kitchen Trick Works", "Why This Trick Works", "Stop Wasting Time & Groceries", "The Kitchen Science Behind It"];
+  const recipeHackHeadings = ["Mia's Kitchen Secret", "Don't Skip This Step", "The One Shortcut That Matters", "My Favorite Flavor Upgrade"];
   const hackProHeadings = ["Key Takeaway for Best Results", "Pro Tip From Mia's Kitchen", "Avoid This Common Mistake"];
   const storageHeadings = ["Storage & Reheating Tips", "Leftovers & Make-Ahead Notes", "Keeping It Fresh Later", "Fridge & Reheat Guide"];
 
@@ -2566,14 +3036,14 @@ function buildRecipePage(post, allPosts = []) {
       "bestRating": "5",
       "worstRating": "1"
     } } : {}),
-    "nutrition": {
+    ...(post.nutrition ? { "nutrition": {
       "@type": "NutritionInformation",
-      "calories": post.nutrition?.calories || post.calories,
-      "proteinContent": post.nutrition?.protein || "24g",
-      "carbohydrateContent": post.nutrition?.carbs || "42g",
-      "fatContent": post.nutrition?.fat || "14g",
-      "fiberContent": post.nutrition?.fiber || "4g"
-    },
+      "calories": post.nutrition.calories,
+      ...(post.nutrition.protein ? { "proteinContent": post.nutrition.protein } : {}),
+      ...(post.nutrition.carbs ? { "carbohydrateContent": post.nutrition.carbs } : {}),
+      ...(post.nutrition.fat ? { "fatContent": post.nutrition.fat } : {}),
+      ...(post.nutrition.fiber ? { "fiberContent": post.nutrition.fiber } : {})
+    } } : {}),
     "recipeIngredient": post.ingredients,
     "recipeInstructions": cleanSteps.map((step, idx) => ({
       "@type": "HowToStep",
@@ -2626,7 +3096,7 @@ function buildRecipePage(post, allPosts = []) {
           </div>
         </div>
   ` : `
-        <div class="recipe-stats">
+        <div class="recipe-stats" style="grid-template-columns: repeat(${post.calories ? 5 : 4}, 1fr);">
           <div class="stat-box">
             <span class="stat-label">Prep Time</span>
             <span class="stat-val">⏱️ ${post.prepTime}</span>
@@ -2643,10 +3113,10 @@ function buildRecipePage(post, allPosts = []) {
             <span class="stat-label">Servings</span>
             <span class="stat-val" id="recipeYieldVal">🍽️ ${post.servings}</span>
           </div>
-          <div class="stat-box">
-            <span class="stat-label">Calories</span>
+          ${post.calories ? `<div class="stat-box">
+            <span class="stat-label">Calories (est.)</span>
             <span class="stat-val">🔥 ${post.calories}</span>
-          </div>
+          </div>` : ''}
         </div>
   `;
 
@@ -2657,7 +3127,7 @@ function buildRecipePage(post, allPosts = []) {
         </div>
   ` : '';
 
-  const nutritionHtml = isHackGuide ? '' : `
+  const nutritionHtml = (isHackGuide || !post.nutrition) ? '' : `
         <!-- Nutrition Facts Breakdown -->
         <div class="nutrition-card">
           <h4>Estimated Nutrition (Per Serving)</h4>
@@ -2666,23 +3136,12 @@ function buildRecipePage(post, allPosts = []) {
               <div class="nutri-num">${post.nutrition.calories}</div>
               <div class="nutri-label">Calories</div>
             </div>
-            <div class="nutri-box">
-              <div class="nutri-num">${post.nutrition.protein}</div>
-              <div class="nutri-label">Protein</div>
-            </div>
-            <div class="nutri-box">
-              <div class="nutri-num">${post.nutrition.carbs}</div>
-              <div class="nutri-label">Carbs</div>
-            </div>
-            <div class="nutri-box">
-              <div class="nutri-num">${post.nutrition.fat}</div>
-              <div class="nutri-label">Fat</div>
-            </div>
-            <div class="nutri-box">
-              <div class="nutri-num">${post.nutrition.fiber}</div>
-              <div class="nutri-label">Fiber</div>
-            </div>
+            ${post.nutrition.protein ? `<div class="nutri-box"><div class="nutri-num">${post.nutrition.protein}</div><div class="nutri-label">Protein</div></div>` : ''}
+            ${post.nutrition.carbs ? `<div class="nutri-box"><div class="nutri-num">${post.nutrition.carbs}</div><div class="nutri-label">Carbs</div></div>` : ''}
+            ${post.nutrition.fat ? `<div class="nutri-box"><div class="nutri-num">${post.nutrition.fat}</div><div class="nutri-label">Fat</div></div>` : ''}
+            ${post.nutrition.fiber ? `<div class="nutri-box"><div class="nutri-num">${post.nutrition.fiber}</div><div class="nutri-label">Fiber</div></div>` : ''}
           </div>
+          <p class="nutrition-note">Nutrition values are estimates based on standard US grocery ingredients; your brands and portions will vary.</p>
         </div>
   `;
 
@@ -2892,7 +3351,7 @@ function buildRecipePage(post, allPosts = []) {
         <img class="author-avatar" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=200&q=80" alt="Mia cooking" width="88" height="88" loading="lazy">
         <div class="author-info">
           <h4>Hi, I'm Mia! 👋</h4>
-          <p>I test fast 15-minute dinners and time-saving kitchen hacks in my real US apartment kitchen for busy home cooks who love comfort food without a sink full of dishes. Tag <strong>#ViralMiaKitchen</strong> when you make this!</p>
+          <p>I share fast weeknight dinners and time-saving kitchen hacks for busy home cooks who love comfort food without a sink full of dishes. Tag <strong>#ViralMiaKitchen</strong> when you make this!</p>
         </div>
       </div>
 
@@ -2966,7 +3425,7 @@ function buildStaticPages(posts = []) {
         <p style="margin-bottom: 20px;">I started this food journal because I love bold, comforting meals, but I cook in a real apartment kitchen with limited counter space and a busy schedule. Delicious home cooking doesn’t require fancy gadgets or overpriced specialty ingredients—it requires <strong>smart techniques and reliable 15-minute formulas</strong>.</p>
         <h2 style="font-size: 28px; margin: 36px 0 16px; font-weight: 800;">Our 3 Golden Kitchen Rules</h2>
         <ul style="margin-bottom: 24px; padding-left: 24px;">
-          <li style="margin-bottom: 12px;"><strong>15-Minute Focus:</strong> Most dinners are tested to go from fridge to table in 15–20 minutes.</li>
+          <li style="margin-bottom: 12px;"><strong>Weeknight Focus:</strong> Most dinners go from fridge to table in about 15–30 minutes; each recipe card shows its honest total time.</li>
           <li style="margin-bottom: 12px;"><strong>Everyday US Grocery Staples:</strong> Ingredients easy to grab at Aldi, Trader Joe’s, Kroger, Target, or Walmart.</li>
           <li style="margin-bottom: 12px;"><strong>Minimal Dishes:</strong> One-pot, skillet, air fryer, and sheet-pan meals wherever possible.</li>
         </ul>
@@ -2979,7 +3438,7 @@ function buildStaticPages(posts = []) {
     "@type": "AboutPage",
     "name": `About Mia - ${SITE_NAME}`,
     "url": `${SITE_URL}/about/`,
-    "description": "Meet Mia: Quick 15-minute meals and kitchen hacks tested in an apartment kitchen for busy US home cooks.",
+    "description": "Meet Mia: Quick weeknight meals and kitchen hacks for busy US home cooks.",
     "mainEntity": {
       "@type": "Person",
       "name": "Mia",
@@ -2989,7 +3448,7 @@ function buildStaticPages(posts = []) {
   };
   fs.writeFileSync(path.join(DIST_DIR, 'about', 'index.html'), layout('About Mia', aboutContent, {
     canonical: `${SITE_URL}/about/`,
-    description: "Meet Mia: Quick 15-minute meals, budget comfort food, and smart kitchen hacks tested for busy US home cooks.",
+    description: "Meet Mia: Quick weeknight meals, budget comfort food, and smart kitchen hacks for busy US home cooks.",
     schemas: [aboutSchema]
   }));
 
@@ -3003,7 +3462,7 @@ function buildStaticPages(posts = []) {
       <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 44px 32px; text-align: center; box-shadow: var(--shadow-sm);">
         <p style="font-size: 18px; margin-bottom: 14px;">We love hearing from our community of everyday home cooks across the USA!</p>
         <p style="font-size: 24px; font-weight: 800; color: var(--primary);">📧 <a href="mailto:hello@viralmia.me" style="color: var(--primary); text-decoration: underline; text-underline-offset: 4px;">hello@viralmia.me</a></p>
-        <p style="margin-top: 22px; color: var(--text-muted); font-size: 15px;">For recipe licensing, brand sponsorships, or press inquiries, please include <em>[Partnership]</em> in your email subject line.</p>
+        <p style="margin-top: 22px; color: var(--text-muted); font-size: 15px;">For recipe licensing, brand sponsorships, or press inquiries, please include <strong>[Partnership]</strong>&nbsp;in your email subject line.</p>
       </div>
     </article>
   `;

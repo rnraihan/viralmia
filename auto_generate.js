@@ -280,7 +280,7 @@ const EDITORIAL_STYLES = [
   },
   {
     id: 'kitchen-science',
-    name: 'Test-Kitchen Food Science Breakdown',
+    name: 'Food Science Breakdown',
     storyHeading: 'The Kitchen Science Behind This Method',
     hackHeading: 'Why This Technique Actually Works',
     storageHeading: 'How to Keep the Texture Perfect Later',
@@ -306,7 +306,7 @@ const EDITORIAL_STYLES = [
     storageHeading: 'Storing & Reheating Without Losing Flavor',
     stepRange: '5 to 6 sensory steps',
     faqCount: '3 warm reader questions',
-    guideline: 'Tone: Warm, vivid, sensory food writing focused on aroma, texture, sizzling butter, toasted spices, and cozy weeknight comfort. Include one honest trial-and-error lesson from testing the dish.'
+    guideline: 'Tone: Warm, vivid, sensory food writing focused on aroma, texture, sizzling butter, toasted spices, and cozy weeknight comfort. Include one practical technique lesson for the dish.'
   },
   {
     id: 'minimalist-pan',
@@ -376,14 +376,15 @@ async function generateNextPost() {
 EDITORIAL STYLE FOR THIS SPECIFIC POST:
 - Archetype: ${chosenStyle.name}
 - ${chosenStyle.guideline}
-- Post Type: ${isKitchenHack ? 'Practical Kitchen Hack / Food-Science How-To Guide (NOT a full dinner recipe)' : 'Tested Everyday US Recipe'}
+- Post Type: ${isKitchenHack ? 'Practical Kitchen Hack / Food-Science How-To Guide (NOT a full dinner recipe)' : 'Everyday US Recipe'}
 
 STRICT AUTHENTICITY & ANTI-AI FOOTPRINT RULES:
 1. FORBIDDEN AI CLICHES: NEVER use "delve", "testament", "symphony of flavors", "culinary masterpiece", "game-changer", "elevate", "nestled", "tapestry", "embark", "mouthwatering delight", or open your story with "Look, I love..." or "Nothing beats...".
 2. DISTINCT HUMAN VOICE: Write like a real published US food editor—natural contractions, concrete sensory details, realistic kitchen timings, and zero robotic filler.
-3. REAL TEST-KITCHEN LESSON (E-E-A-T): Share one brief, specific mistake or testing discovery (e.g., exact pan temp, resting time, moisture trick, or ingredient brand insight).
+3. PRACTICAL KITCHEN LESSON: Share one brief, specific technique insight (e.g., exact pan temp, resting time, moisture trick, or ingredient brand insight). NEVER claim the recipe was tested, reader-rated, or reviewed; do not invent first-person testing anecdotes.
 4. AUTHENTIC US PANTRY & UNITS: Standard US measurements (cups, tbsp, tsp, oz, °F, mins) and natural mentions of real US staples when relevant.
-5. NATURAL STRUCTURAL VARIETY: Write ${chosenStyle.stepRange} (do NOT prefix steps with "Step 1:" — just write each step directly) and ${chosenStyle.faqCount}.
+5. HONEST TIMES & NUMBERS: Any minute claim in the title or description MUST equal prepTime + cookTime exactly (no "15-minute" title for a 22-minute recipe, no "under X minutes" unless total is truly under X). calories and nutrition.calories MUST be identical estimates; kitchen hacks use "N/A" for both. Never include rating/reviewCount fields.
+6. NATURAL STRUCTURAL VARIETY: Write ${chosenStyle.stepRange} (do NOT prefix steps with "Step 1:" — just write each step directly) and ${chosenStyle.faqCount}.
 
 TOPIC TO WRITE ABOUT:
 - Topic: "${targetTopic.topic}"
@@ -414,7 +415,7 @@ Return ONLY a valid raw JSON object (no markdown code fences) with these exact k
     "fat": "${isKitchenHack ? '0g' : '15g'}",
     "fiber": "${isKitchenHack ? '0g' : '4g'}"
   },
-  "story": "An authentic, fresh 130-175 word personal intro written strictly in the '${chosenStyle.name}' voice with a real testing insight.",
+  "story": "An authentic, fresh 130-175 word personal intro written strictly in the '${chosenStyle.name}' voice with a practical technique insight (no tested/reviewed claims).",
   "ingredients": [
     "5 to 9 specific ${isKitchenHack ? 'supplies or pantry items' : 'ingredients with exact US measurements'}"
   ],
@@ -459,6 +460,16 @@ Return ONLY a valid raw JSON object (no markdown code fences) with these exact k
     // genuine reader reviews exist.
     delete recipeData.rating;
     delete recipeData.reviewCount;
+    // Honest image credit: hero is stock photography, not the exact batch.
+    recipeData.heroAlt = recipeData.title || targetTopic.topic;
+    recipeData.heroCaption = 'Photo: stock image (not this exact batch).';
+    // Calorie single source of truth; hacks carry no calories/nutrition.
+    if (isKitchenHack) {
+      recipeData.calories = 'N/A';
+      if (recipeData.nutrition) recipeData.nutrition.calories = 'N/A';
+    } else if (recipeData.nutrition && recipeData.nutrition.calories) {
+      recipeData.calories = recipeData.nutrition.calories;
+    }
     recipeData.category = recipeData.category || targetTopic.category;
     recipeData.date = recipeData.date || new Date().toISOString().split('T')[0];
     recipeData.postStyle = recipeData.postStyle || chosenStyle.id;
