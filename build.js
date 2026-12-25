@@ -1480,6 +1480,32 @@ button { font-family: inherit; }
 }
 
 /* Print Friendly */
+
+/* Professional recipe sections (equipment, notes, troubleshooting, step images) */
+.pro-section { margin: 28px 0; }
+.pro-section h3 { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
+.equipment-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 18px; padding: 0; margin: 0; }
+.equipment-list li { font-size: 15px; color: var(--text-muted); line-height: 1.6; padding-left: 22px; position: relative; }
+.equipment-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent, #2e7d5b); font-weight: 800; }
+.note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.note-card { background: var(--bg); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 16px 18px; }
+.note-card h4 { font-size: 15.5px; font-weight: 800; margin: 0 0 6px; }
+.note-card p { font-size: 14.5px; color: var(--text-muted); line-height: 1.7; margin: 0; }
+.hero-figure { margin: 0 0 28px; }
+.hero-figure .article-hero { margin-bottom: 10px; }
+.hero-caption { font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 8px; line-height: 1.6; }
+.step-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 22px 0; }
+.step-images figure { margin: 0; }
+.step-images img { width: 100%; height: auto; border-radius: var(--radius-md); display: block; }
+.step-images figcaption { font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.6; }
+.internal-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.internal-links li { font-size: 15px; line-height: 1.65; color: var(--text-muted); }
+.internal-links a { font-weight: 800; }
+.nutrition-note { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-top: 12px; }
+.pin-preview { text-align: center; margin: 28px 0; }
+.pin-preview img { max-width: 320px; width: 100%; height: auto; border-radius: var(--radius-md); }
+.pin-preview figcaption { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
 @media print {
   .top-bar, .navbar, .action-buttons, .recipe-action-toolbar, .scaler-group, .rate-recipe-box, .social-share, .author-card, .related-recipes-wrap, .footer, .back-to-top, .toast-msg, .newsletter-banner {
     display: none !important;
@@ -1813,7 +1839,7 @@ const GLOBAL_JS = `document.addEventListener('DOMContentLoaded', () => {
           num = parseFloat(match);
         }
         return isNaN(num) ? match : formatNum(num * mult);
-      });
+      }).replace(/\((\d+(?:\.\d+)?)\s*(g|ml)\)/g, (m, n, unit) => '(' + formatNum(parseFloat(n) * mult) + ' ' + unit + ')');
     };
 
     const ingLabels = document.querySelectorAll('.ingredients-list label');
@@ -1830,9 +1856,10 @@ const GLOBAL_JS = `document.addEventListener('DOMContentLoaded', () => {
           lbl.textContent = scaleIngredientText(lbl.dataset.original || lbl.textContent, mult);
         });
         if (yieldEl && yieldEl.dataset.original) {
-          const baseNum = parseFloat(yieldEl.dataset.original);
-          if (!isNaN(baseNum)) {
-            yieldEl.textContent = '🍽️ ' + Math.round(baseNum * mult) + (mult > 1 ? ' (' + mult + 'x)' : '');
+          if (mult === 1) {
+            yieldEl.textContent = yieldEl.dataset.original;
+          } else {
+            yieldEl.textContent = yieldEl.dataset.original.replace(/\d+(?:\.\d+)?/g, (n) => formatNum(parseFloat(n) * mult)) + ' (' + mult + 'x)';
           }
         }
         showToast(mult === 1 ? 'Reset to original 1x servings' : 'Scaled ingredients to ' + mult + 'x batch!');
@@ -2440,7 +2467,9 @@ function buildRecipePage(post, allPosts = []) {
         "url": post.heroImage,
         "width": imgDims.width,
         "height": imgDims.height
-      }
+      },
+      ...(post.pinImage ? [{ "@type": "ImageObject", "url": post.pinImage, "width": 1000, "height": 1500 }] : []),
+      ...((post.stepImages || []).map(img => ({ "@type": "ImageObject", "url": img.src, "width": img.width || 1000, "height": img.height || 750 })))
     ],
     "author": { "@type": "Person", "name": "Mia", "url": `${SITE_URL}/about/` },
     "publisher": {
@@ -2449,7 +2478,7 @@ function buildRecipePage(post, allPosts = []) {
       "logo": { "@type": "ImageObject", "url": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=400&q=80" }
     },
     "datePublished": post.date,
-    "dateModified": post.date,
+    "dateModified": post.updatedDate || post.date,
     "description": post.description,
     "inLanguage": "en-US",
     "prepTime": toIsoDuration(prepMins),
@@ -2508,7 +2537,7 @@ function buildRecipePage(post, allPosts = []) {
 
   const shareUrl = encodeURIComponent(recipeUrl);
   const shareTitle = encodeURIComponent(post.title);
-  const shareImg = encodeURIComponent(post.heroImage);
+  const shareImg = encodeURIComponent(post.pinImage || post.heroImage);
 
   const statsGridHtml = isHackGuide ? `
         <div class="recipe-stats" style="grid-template-columns: repeat(3, 1fr);">
@@ -2586,6 +2615,57 @@ function buildRecipePage(post, allPosts = []) {
         </div>
   `;
 
+
+  const equipmentHtml = (post.equipment && post.equipment.length) ? `
+        <section class="pro-section">
+          <h3>🧰 Equipment</h3>
+          <ul class="equipment-list">
+            ${post.equipment.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </section>` : '';
+
+  const ingredientNotesHtml = (post.ingredientNotes && post.ingredientNotes.length) ? `
+        <section class="pro-section">
+          <h3>📝 Ingredient Notes &amp; Substitutions</h3>
+          <div class="note-grid">
+            ${post.ingredientNotes.map(n => `<div class="note-card"><h4>${n.title}</h4><p>${n.note}</p></div>`).join('')}
+          </div>
+        </section>` : '';
+
+  const stepImagesHtml = (post.stepImages && post.stepImages.length) ? `
+        <div class="step-images">
+          ${post.stepImages.map(img => `<figure><img src="${escapeAttr(img.src)}" alt="${escapeAttr(img.alt || post.title)}" width="${img.width || 1000}" height="${img.height || 750}" loading="lazy" decoding="async">${img.caption ? `<figcaption>${img.caption}</figcaption>` : ''}</figure>`).join('')}
+        </div>` : '';
+
+  const troubleshootingHtml = (post.troubleshooting && post.troubleshooting.length) ? `
+        <section class="pro-section">
+          <h3>🛠️ Troubleshooting</h3>
+          <div class="note-grid">
+            ${post.troubleshooting.map(t => `<div class="note-card"><h4>${t.problem}</h4><p>${t.fix}</p></div>`).join('')}
+          </div>
+        </section>` : '';
+
+  const makeAheadHtml = post.makeAhead ? `
+        <section class="pro-section">
+          <h3>🗓️ Make-Ahead &amp; Meal Prep</h3>
+          <p style="font-size: 15.5px; color: var(--text-muted); line-height: 1.8; margin: 0;">${post.makeAhead}</p>
+          ${post.scalingNote ? `<p style="font-size: 15.5px; color: var(--text-muted); line-height: 1.8; margin: 12px 0 0;"><strong>Scaling up:</strong> ${post.scalingNote}</p>` : ''}
+        </section>` : '';
+
+  const internalLinksHtml = (post.internalLinks && post.internalLinks.length) ? `
+        <section class="pro-section">
+          <h3>🔗 More Like This</h3>
+          <ul class="internal-links">
+            ${post.internalLinks.map(l => `<li><a href="/recipes/${escapeAttr(l.slug)}/">${l.title}</a> — ${l.note}</li>`).join('')}
+          </ul>
+        </section>` : '';
+
+  const pinPreviewHtml = post.pinImage ? `
+        <figure class="pin-preview">
+          <img src="${escapeAttr(post.pinImage)}" alt="${escapeAttr(post.pinImageAlt || post.title)}" width="1000" height="1500" loading="lazy" decoding="async">
+          <figcaption>Save this one for taco night — tap Pin It above to keep it on Pinterest.</figcaption>
+        </figure>` : '';
+
   const content = `
     <article class="article-wrap">
       <!-- Breadcrumbs -->
@@ -2616,7 +2696,10 @@ function buildRecipePage(post, allPosts = []) {
         </div>
       </header>
 
-      <img class="article-hero" src="${escapeAttr(post.heroImage)}" alt="${escapeAttr(post.title)}" width="1200" height="750" fetchpriority="high" decoding="async">
+      <figure class="hero-figure">
+        <img class="article-hero" src="${escapeAttr(post.heroImage)}"${post.heroSrcset ? ` srcset="${escapeAttr(post.heroSrcset)}" sizes="(max-width: 800px) 100vw, 800px"` : ''} alt="${escapeAttr(post.heroAlt || post.title)}" width="1200" height="750" fetchpriority="high" decoding="async">
+        ${post.heroCaption ? `<figcaption class="hero-caption">${post.heroCaption}</figcaption>` : ''}
+      </figure>
 
       <!-- Editorial Kitchen Intro -->
       <div class="diary-card reveal-on-scroll">
@@ -2656,6 +2739,8 @@ function buildRecipePage(post, allPosts = []) {
 
         ${statsGridHtml}
 
+        ${equipmentHtml}
+
         <!-- Ingredients / Supplies Checklist -->
         <section class="ingredients-sec">
           <div class="ingredients-header-row">
@@ -2674,6 +2759,8 @@ function buildRecipePage(post, allPosts = []) {
           </ul>
         </section>
 
+        ${ingredientNotesHtml}
+
         <!-- Step-by-Step Instructions -->
         <section class="steps-sec">
           <h3>${isHackGuide ? '⚡ Step-by-Step Method' : '👩‍🍳 Instructions'}</h3>
@@ -2683,6 +2770,8 @@ function buildRecipePage(post, allPosts = []) {
           </ol>
         </section>
 
+        ${stepImagesHtml}
+
         <!-- Insider Tip Box -->
         <div class="hack-banner">
           <div class="hack-banner-title">💡 ${hackHeading}</div>
@@ -2691,6 +2780,12 @@ function buildRecipePage(post, allPosts = []) {
 
         ${servingIdeaHtml}
 
+        ${troubleshootingHtml}
+
+        ${makeAheadHtml}
+
+        ${internalLinksHtml}
+
         <!-- Storage & Results -->
         <div style="margin: 28px 0;">
           <h3 style="font-size: 21px; font-weight: 800; margin-bottom: 8px;">🥡 ${storageHeading}</h3>
@@ -2698,6 +2793,9 @@ function buildRecipePage(post, allPosts = []) {
         </div>
 
         ${nutritionHtml}
+        ${post.nutritionNote ? `<p class="nutrition-note">${post.nutritionNote}</p>` : ''}
+
+        ${pinPreviewHtml}
 
         <!-- Interactive Star Rating -->
         <div class="rate-recipe-box">
@@ -2774,7 +2872,7 @@ function buildRecipePage(post, allPosts = []) {
     description: post.description,
     canonical: recipeUrl,
     image: post.heroImage,
-    imageAlt: post.title,
+    imageAlt: post.heroAlt || post.title,
     preloadImage: post.heroImage,
     type: 'article',
     publishedTime: post.date,
