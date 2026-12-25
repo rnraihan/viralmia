@@ -1,9 +1,9 @@
-name: ViralMia Auto Post 3x Daily
+name: ViralMia Auto Post 2x Daily
 
 on:
   schedule:
-    # Runs at 12:00, 17:00, 23:00 UTC (8:00 AM, 1:00 PM, 7:00 PM US Eastern Time)
-    - cron: '0 12,17,23 * * *'
+    # Runs 2x daily at 14:00 & 23:00 UTC (9:00 AM & 6:00 PM US EST / 10:00 AM & 7:00 PM US EDT)
+    - cron: '0 14,23 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub UI anytime
 
 permissions:
