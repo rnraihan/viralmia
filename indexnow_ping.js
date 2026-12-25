@@ -34,7 +34,7 @@ async function pingIndexNow() {
     ];
   }
 
-  urlList = [...new Set(urlList)].slice(0, 100);
+  urlList = [...new Set(urlList)].slice(0, 10000);
   if (urlList.length === 0) {
     console.log('⚠️ No URLs found to submit to IndexNow.');
     return;

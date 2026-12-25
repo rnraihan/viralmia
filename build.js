@@ -3054,12 +3054,15 @@ Sitemap: ${SITE_URL}/sitemap.xml
   Cache-Control: public, max-age=300, must-revalidate
 
 /assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /sitemap.xml
+  ! Cache-Control
   Cache-Control: public, max-age=3600
 
 /feed.xml
+  ! Cache-Control
   Cache-Control: public, max-age=3600
 `;
   fs.writeFileSync(path.join(DIST_DIR, '_headers'), headers);
