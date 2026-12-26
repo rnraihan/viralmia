@@ -6,7 +6,7 @@
   --primary-glow: rgba(200, 62, 38, 0.22);
   --sage: #245d4a;
   --sage-light: #eaf4f0;
-  --gold: #d97706;
+  --gold: #92400e;
   --gold-soft: #fef3c7;
   --bg: #fbf8f3;
   --bg-warm: #f4eee4;
@@ -29,6 +29,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+#recipe-card, .step-row, [id] { scroll-margin-top: 110px; }
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg);
@@ -331,21 +332,26 @@ button { font-family: inherit; }
 .trust-strip-inner {
   max-width: 1260px;
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  flex-wrap: wrap;
   gap: 16px;
   font-size: 13px;
   font-weight: 700;
   color: var(--text-muted);
 }
 .trust-item {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  text-align: left;
+  gap: 10px;
+  line-height: 1.45;
 }
+.trust-item .trust-icon { font-size: 18px; flex: none; }
+.trust-item .trust-text { display: flex; flex-direction: column; }
 .trust-item strong { color: var(--ink); }
+.trust-item .trust-sub { font-weight: 600; }
 
 /* FEATURED MAGAZINE SPOTLIGHT (HOMEPAGE) */
 .featured-section {
@@ -1351,6 +1357,32 @@ button { font-family: inherit; }
 }
 
 /* Print Friendly */
+
+/* Professional recipe sections (equipment, notes, troubleshooting, step images) */
+.pro-section { margin: 28px 0; }
+.pro-section h3 { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
+.equipment-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 18px; padding: 0; margin: 0; }
+.equipment-list li { font-size: 15px; color: var(--text-muted); line-height: 1.6; padding-left: 22px; position: relative; }
+.equipment-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent, #2e7d5b); font-weight: 800; }
+.note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.note-card { background: var(--bg); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 16px 18px; }
+.note-card h4 { font-size: 15.5px; font-weight: 800; margin: 0 0 6px; }
+.note-card p { font-size: 14.5px; color: var(--text-muted); line-height: 1.7; margin: 0; }
+.hero-figure { margin: 0 0 28px; }
+.hero-figure .article-hero { margin-bottom: 10px; }
+.hero-caption { font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 8px; line-height: 1.6; }
+.step-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 22px 0; }
+.step-images figure { margin: 0; }
+.step-images img { width: 100%; height: auto; border-radius: var(--radius-md); display: block; }
+.step-images figcaption { font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.6; }
+.internal-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.internal-links li { font-size: 15px; line-height: 1.65; color: var(--text-muted); }
+.internal-links a { font-weight: 800; }
+.nutrition-note { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-top: 12px; }
+.pin-preview { text-align: center; margin: 28px 0; }
+.pin-preview img { max-width: 320px; width: 100%; height: auto; border-radius: var(--radius-md); margin: 0 auto; }
+.pin-preview figcaption { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
 @media print {
   .top-bar, .navbar, .action-buttons, .recipe-action-toolbar, .scaler-group, .rate-recipe-box, .social-share, .author-card, .related-recipes-wrap, .footer, .back-to-top, .toast-msg, .newsletter-banner {
     display: none !important;
@@ -1379,7 +1411,7 @@ button { font-family: inherit; }
   .hero h1 { font-size: 33px; }
   .hero p { font-size: 15.5px; }
   .floating-particle { display: none; }
-  .trust-strip-inner { justify-content: center; text-align: center; gap: 10px; font-size: 12px; }
+  .trust-strip-inner { grid-template-columns: repeat(2, 1fr); text-align: center; gap: 10px; font-size: 12px; }
   .featured-title { font-size: 26px; }
   .catalog-title-group h2 { font-size: 25px; }
   .posts-grid { grid-template-columns: 1fr; gap: 22px; }

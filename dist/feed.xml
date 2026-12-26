@@ -3,9 +3,18 @@
   <channel>
     <title>Viral Mia Kitchen</title>
     <link>https://viralmia.me/</link>
-    <description>Tested 15-minute weeknight dinners, viral air fryer favorites, cozy comfort food, and money-saving kitchen hacks made with everyday US grocery staples.</description>
+    <description>Quick weeknight dinners, viral air fryer favorites, cozy comfort food, and money-saving kitchen hacks made with everyday US grocery staples.</description>
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>10-Minute Mediterranean Couscous Jar Salad for Work</title>
+      <link>https://viralmia.me/recipes/10-minute-mediterranean-couscous-jar-salad-work/</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/10-minute-mediterranean-couscous-jar-salad-work/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Quick Lunches</category>
+      <description>Whip up a vibrant Mediterranean couscous jar salad for work in just 10 minutes. Packed with bright lemon, crisp cucumbers, and hearty grains.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/qxytrx1511304021.jpg" type="image/jpeg" />
+    </item>
     <item>
       <title>15-Minute Korean Ground Beef Rice Bowls Under $3 Per Serving</title>
       <link>https://viralmia.me/recipes/15-minute-korean-ground-beef-rice-bowls/</link>
@@ -13,7 +22,16 @@
       <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Dinners</category>
       <description>Whip up these fast, cheap Korean ground beef rice bowls in just 15 minutes. Big garlic-ginger flavor that feeds the whole family for under $3 a serving.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/1nalo51765188375.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/5774000/pexels-photo-5774000.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Air Fryer Frozen Shrimp Tacos in 12 Minutes</title>
+      <link>https://viralmia.me/recipes/air-fryer-frozen-shrimp-tacos/</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/air-fryer-frozen-shrimp-tacos/</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Air Fryer Meals</category>
+      <description>Frozen shrimp, straight from the freezer to the air fryer — no thawing, no skillet splatter. Twelve minutes to warm corn tortillas filled with chili-lime shrimp, guacamole, pico de gallo, sweet corn, and chipotle-lime crema.</description>
+      <enclosure url="https://images.pexels.com/photos/27365310/pexels-photo-27365310.jpeg?w=1000" type="image/jpeg" />
     </item>
     <item>
       <title>15-Minute French Onion Ground Beef Rice Skillet</title>
@@ -22,7 +40,7 @@
       <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
       <category>Comfort Food</category>
       <description>Make a comforting French onion ground beef rice skillet in just 15 minutes. Rich beef flavor, caramelized onions, and melted cheese for under $4 a serving.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/yvpuuy1511797244.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/17308546/pexels-photo-17308546/free-photo-of-a-bowl-of-rice-with-meat-and-green-onions.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>How to Stop Air Fryer Parchment Paper from Flying Up and Burning</title>
@@ -31,7 +49,7 @@
       <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
       <category>Kitchen Hacks</category>
       <description>Stop air fryer parchment paper from flying up into the heating element. Here is the 2-second safe fix that saves dinner and prevents smoking.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/sfahy01763752319.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/19417959/pexels-photo-19417959.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>20-Minute Cheeseburger Soup with Ground Beef and Sharp Cheddar</title>
@@ -40,7 +58,7 @@
       <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
       <category>Comfort Food</category>
       <description>Make this rich 20 minute cheeseburger soup with ground beef and sharp cheddar in a single pot. Creamy, comforting, and minimal dishes to wash.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/sqpqtp1515365614.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/8551534/pexels-photo-8551534.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>Crispy Sheet Pan Gnocchi with Chicken Sausage and Broccolini</title>
@@ -49,7 +67,7 @@
       <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Dinners</category>
       <description>Master sheet pan gnocchi chicken sausage broccolini with this science-backed method. Get crispy golden pillows without boiling. Quick 25-minute weeknight dinner.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/tyywsw1505930373.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/6659625/pexels-photo-6659625.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>20-Minute One-Pan Philly Cheesesteak Skillet with Provolone</title>
@@ -58,7 +76,7 @@
       <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Dinners</category>
       <description>Skip the hoagie roll and make this fast 20-minute one-pan Philly cheesesteak skillet featuring thinly sliced beef, peppers, onions, and melted provolone.</description>
-      <enclosure url="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/37624172/pexels-photo-37624172/free-photo-of-delicious-melted-cheese-steak-sub-close-up.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>How to Keep Guacamole Bright Green for 2 Days Using the Cold Water Trick</title>
@@ -67,7 +85,7 @@
       <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
       <category>Kitchen Hacks</category>
       <description>Stop wasting brown avocados! Learn the simple cold water hack to keep your guacamole vibrant green and fresh for up to 48 hours in the fridge.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/5737254/pexels-photo-5737254.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>15-Minute Ground Turkey Egg Roll in a Bowl with Coleslaw Mix</title>
@@ -76,7 +94,7 @@
       <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Dinners</category>
       <description>Make a quick 15-minute ground turkey egg roll in a bowl using coleslaw mix. Discover the high-heat science behind crisp cabbage and savory umami flavor.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/ypuxtw1511297463.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/36608305/pexels-photo-36608305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>One-Pot Garlic Parmesan Chicken and Orzo Skillet in 20 Minutes</title>
@@ -85,7 +103,7 @@
       <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
       <category>Comfort Food</category>
       <description>Make a creamy one pot garlic parmesan chicken orzo skillet in just 20 minutes with zero extra pans to wash. Big flavor, minimal weeknight cleanup.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/vwwspt1487394060.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/25749300/pexels-photo-25749300/free-photo-of-osoba-ruka-lzice-jidlo.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>15-Minute Creamy Lasagna Soup Shortcut Using Broken Oven-Ready Noodles</title>
@@ -94,16 +112,16 @@
       <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
       <category>Comfort Food</category>
       <description>Skip the rolling boil and layering. This quick lasagna soup shortcut delivers cheesy Italian comfort in 15 minutes for a fraction of DoorDash prices.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/rvxxuy1468312893.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/31109625/pexels-photo-31109625.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
-      <title>High-Protein Cottage Cheese Alfredo Pasta (Silky 10-Minute Blender Sauce)</title>
+      <title>High-Protein Cottage Cheese Alfredo Pasta (Silky Blender Sauce)</title>
       <link>https://viralmia.me/recipes/high-protein-cottage-cheese-alfredo-pasta-blender-sauce/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/high-protein-cottage-cheese-alfredo-pasta-blender-sauce/</guid>
       <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Dinners</category>
-      <description>Make creamy, high-protein cottage cheese alfredo pasta in 10 minutes using a blender sauce. Rich, cheesy comfort without heavy cream.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/w0rsga1782683912.jpg" type="image/jpeg" />
+      <description>Make creamy, high-protein cottage cheese alfredo pasta in 12 minutes using a blender sauce. Rich, cheesy comfort without heavy cream.</description>
+      <enclosure url="https://images.pexels.com/photos/11220208/pexels-photo-11220208.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>How to Thaw Ground Beef Fast Without Microwave Gray Edges</title>
@@ -112,7 +130,7 @@
       <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
       <category>Kitchen Hacks</category>
       <description>Learn how to thaw ground beef fast without microwave partial cooking using this simple warm-water bath and ziplock bag method for weeknight dinners.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/brmxra1782681940.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/7284305/pexels-photo-7284305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>15-Minute Garlic Boursin Cheese Pasta with Baby Spinach</title>
@@ -121,7 +139,7 @@
       <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Dinners</category>
       <description>Master creamy 15 minute boursin cheese pasta spinach with zero heavy cream. Learn the starch emulsion trick that keeps garlic-herb cheese silky every time.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/qcprt21782497529.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/4730689/pexels-photo-4730689.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>20-Minute Marry Me Chickpeas Skillet (My Tuesday Night Lifesaver)</title>
@@ -133,22 +151,22 @@
       <enclosure url="https://www.themealdb.com/images/media/meals/ctw3ba1763788978.jpg" type="image/jpeg" />
     </item>
     <item>
-      <title>How to Fix a Curdled Cream Sauce in Two Minutes Flat</title>
+      <title>How to Fix a Curdled Cream Sauce in 3 Minutes Flat</title>
       <link>https://viralmia.me/recipes/how-to-fix-curdled-cream-sauce/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/how-to-fix-curdled-cream-sauce/</guid>
       <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
       <category>Kitchen Hacks</category>
       <description>Don&apos;t toss that broken alfredo pan. Learn how to fix curdled cream sauce using basic fridge items without starting over or wasting expensive dairy.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/wurrux1468416624.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/7696508/pexels-photo-7696508.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
-      <title>The 2-Minute Starch Slurry Fix for Runny Mac and Cheese Sauce</title>
+      <title>The 3-Minute Starch Slurry Fix for Runny Mac and Cheese Sauce</title>
       <link>https://viralmia.me/recipes/how-to-fix-watery-mac-and-cheese-fast/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/how-to-fix-watery-mac-and-cheese-fast/</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
       <category>Kitchen Hacks</category>
-      <description>Stop your cheese sauce from separating. Learn the science of using a quick starch slurry to fix watery mac and cheese in under two minutes.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/7i6csk1780094394.jpg" type="image/jpeg" />
+      <description>Stop your cheese sauce from separating. Learn the science of using a quick starch slurry to fix watery mac and cheese in under 3 minutes.</description>
+      <enclosure url="https://images.pexels.com/photos/5107163/pexels-photo-5107163.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>My Skillet Hack for Crispy Trader Joe’s Orange Chicken Every Single Time</title>
@@ -156,16 +174,16 @@
       <guid isPermaLink="true">https://viralmia.me/recipes/trader-joes-orange-chicken-crispy-skillet-hack/</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Dinners</category>
-      <description>Stop eating soggy takeout. Learn my tested skillet method to make Trader Joe’s Mandarin Orange Chicken extra crunchy with fresh ginger and garlic.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/y4jpgq1560459207.jpg" type="image/jpeg" />
+      <description>Stop eating soggy takeout. Learn my go-to skillet method to make Trader Joe’s Mandarin Orange Chicken extra crunchy with fresh ginger and garlic.</description>
+      <enclosure url="https://images.pexels.com/photos/35081826/pexels-photo-35081826.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
-      <title>Everything Bagel Crusted Air Fryer Salmon in 12 Minutes</title>
+      <title>Everything Bagel Crusted Air Fryer Salmon in 15 Minutes</title>
       <link>https://viralmia.me/recipes/everything-bagel-air-fryer-salmon-12-minutes/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/everything-bagel-air-fryer-salmon-12-minutes/</guid>
       <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
       <category>Air Fryer Meals</category>
-      <description>Make crispy everything bagel air fryer salmon in 12 minutes flat. Skip the $35 delivery fee with this stupidly easy, foolproof weeknight dinner recipe.</description>
+      <description>Make crispy everything bagel air fryer salmon in 15 minutes flat. Skip the $35 delivery fee with this stupidly easy, foolproof weeknight dinner recipe.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/xxrxux1503070723.jpg" type="image/jpeg" />
     </item>
     <item>
@@ -175,7 +193,7 @@
       <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Lunches</category>
       <description>Turn frozen soup dumplings into a rich, spicy broth bowl in 10 minutes using one skillet. The ultimate quick lunch with practically zero dishes to wash.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/x2fw9e1560460636.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/6189293/pexels-photo-6189293.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>20-Minute Creamy White Chicken Enchilada Skillet (The Costco Hack)</title>
@@ -184,7 +202,7 @@
       <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Dinners</category>
       <description>Skip the rolling! This creamy white chicken enchilada skillet uses Costco rotisserie chicken and a 20-minute stovetop method for the ultimate cozy weeknight fix.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/92wbmf1763252334.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/35081817/pexels-photo-35081817.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>How to Cook Frozen Chicken Breasts in an Air Fryer Without Drying Them Out</title>
@@ -193,7 +211,7 @@
       <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
       <category>Air Fryer Meals</category>
       <description>Learn how to cook frozen chicken breast in air fryer juicy every time. Skip the thaw and get tender, perfectly seasoned weeknight chicken fast.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/sktequ1764447186.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/7538056/pexels-photo-7538056.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>15-Minute Leftover Costco Rotisserie Chicken Buffalo Wraps</title>
@@ -202,7 +220,7 @@
       <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
       <category>Quick Lunches</category>
       <description>Turn that five-dollar warehouse club bird into crispy, spicy leftover costco rotisserie chicken buffalo wraps for under $3.50 a serving.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/1529446352.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/5779423/pexels-photo-5779423.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
     <item>
       <title>Air Fryer Crispy Rice Spicy Tuna Bites: The 10-Minute Shortcut</title>
@@ -211,25 +229,7 @@
       <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
       <category>Snacks &amp; Sides</category>
       <description>Make restaurant-style crispy rice spicy tuna at home in just 10 minutes using this genius air fryer shortcut. Warm, crunchy, and packed with flavor.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/5r5rvx1763287943.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>15-Minute Hot Honey Air Fryer Salmon Bites Rice Bowls</title>
-      <link>https://viralmia.me/recipes/15-minute-hot-honey-air-fryer-salmon-bites-rice-bowls/</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/15-minute-hot-honey-air-fryer-salmon-bites-rice-bowls/</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Air Fryer Meals</category>
-      <description>Make quick hot honey air fryer salmon bites rice bowls in 15 minutes. Crispy, sweet-spicy salmon over warm rice with fresh veggies for an easy dinner.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/y75q5j1782685779.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Air Fryer Baked Cinnamon Apples with Oat Crumble in 15 Minutes</title>
-      <link>https://viralmia.me/recipes/air-fryer-baked-cinnamon-apples-oat-crumble-15-mins/</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/air-fryer-baked-cinnamon-apples-oat-crumble-15-mins/</guid>
-      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Desserts &amp; Sweets</category>
-      <description>Make crispy, warm air fryer baked cinnamon apples with an oat crumble in 15 minutes. A budget-friendly US dessert that costs less than $3.50 a serving.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/9tddhg1764443699.jpg" type="image/jpeg" />
+      <enclosure url="https://images.pexels.com/photos/13065176/pexels-photo-13065176.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
   </channel>
 </rss>

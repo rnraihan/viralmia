@@ -2,81 +2,91 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://viralmia.me/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://viralmia.me/about/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://viralmia.me/contact/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://viralmia.me/privacy-policy/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://viralmia.me/terms/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://viralmia.me/category/quick-lunches/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://viralmia.me/category/quick-dinners/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://viralmia.me/category/comfort-food/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://viralmia.me/category/kitchen-hacks/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://viralmia.me/category/air-fryer-meals/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/quick-lunches/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://viralmia.me/category/comfort-food/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://viralmia.me/category/kitchen-hacks/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://viralmia.me/category/snacks-sides/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://viralmia.me/category/desserts-sweets/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://viralmia.me/category/breakfast-brunch/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://viralmia.me/recipes/10-minute-mediterranean-couscous-jar-salad-work/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.themealdb.com/images/media/meals/qxytrx1511304021.jpg</image:loc>
+      <image:title>10-Minute Mediterranean Couscous Jar Salad for Work</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://viralmia.me/recipes/15-minute-korean-ground-beef-rice-bowls/</loc>
@@ -84,8 +94,18 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/1nalo51765188375.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/5774000/pexels-photo-5774000.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>15-Minute Korean Ground Beef Rice Bowls Under $3 Per Serving</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://viralmia.me/recipes/air-fryer-frozen-shrimp-tacos/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://images.pexels.com/photos/27365310/pexels-photo-27365310.jpeg?w=1000</image:loc>
+      <image:title>Air Fryer Frozen Shrimp Tacos in 12 Minutes</image:title>
     </image:image>
   </url>
   <url>
@@ -94,7 +114,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/yvpuuy1511797244.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/17308546/pexels-photo-17308546/free-photo-of-a-bowl-of-rice-with-meat-and-green-onions.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>15-Minute French Onion Ground Beef Rice Skillet</image:title>
     </image:image>
   </url>
@@ -104,7 +124,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/sfahy01763752319.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/19417959/pexels-photo-19417959.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Stop Air Fryer Parchment Paper from Flying Up and Burning</image:title>
     </image:image>
   </url>
@@ -114,7 +134,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/sqpqtp1515365614.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/8551534/pexels-photo-8551534.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>20-Minute Cheeseburger Soup with Ground Beef and Sharp Cheddar</image:title>
     </image:image>
   </url>
@@ -124,7 +144,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/tyywsw1505930373.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/6659625/pexels-photo-6659625.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Crispy Sheet Pan Gnocchi with Chicken Sausage and Broccolini</image:title>
     </image:image>
   </url>
@@ -134,7 +154,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/37624172/pexels-photo-37624172/free-photo-of-delicious-melted-cheese-steak-sub-close-up.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>20-Minute One-Pan Philly Cheesesteak Skillet with Provolone</image:title>
     </image:image>
   </url>
@@ -144,7 +164,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/5737254/pexels-photo-5737254.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Keep Guacamole Bright Green for 2 Days Using the Cold Water Trick</image:title>
     </image:image>
   </url>
@@ -154,7 +174,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/ypuxtw1511297463.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/36608305/pexels-photo-36608305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>15-Minute Ground Turkey Egg Roll in a Bowl with Coleslaw Mix</image:title>
     </image:image>
   </url>
@@ -164,7 +184,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/vwwspt1487394060.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/25749300/pexels-photo-25749300/free-photo-of-osoba-ruka-lzice-jidlo.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>One-Pot Garlic Parmesan Chicken and Orzo Skillet in 20 Minutes</image:title>
     </image:image>
   </url>
@@ -174,7 +194,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/rvxxuy1468312893.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/31109625/pexels-photo-31109625.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>15-Minute Creamy Lasagna Soup Shortcut Using Broken Oven-Ready Noodles</image:title>
     </image:image>
   </url>
@@ -184,8 +204,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/w0rsga1782683912.jpg</image:loc>
-      <image:title>High-Protein Cottage Cheese Alfredo Pasta (Silky 10-Minute Blender Sauce)</image:title>
+      <image:loc>https://images.pexels.com/photos/11220208/pexels-photo-11220208.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:title>High-Protein Cottage Cheese Alfredo Pasta (Silky Blender Sauce)</image:title>
     </image:image>
   </url>
   <url>
@@ -194,7 +214,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/brmxra1782681940.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/7284305/pexels-photo-7284305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Thaw Ground Beef Fast Without Microwave Gray Edges</image:title>
     </image:image>
   </url>
@@ -204,7 +224,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/qcprt21782497529.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/4730689/pexels-photo-4730689.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>15-Minute Garlic Boursin Cheese Pasta with Baby Spinach</image:title>
     </image:image>
   </url>
@@ -224,8 +244,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/wurrux1468416624.jpg</image:loc>
-      <image:title>How to Fix a Curdled Cream Sauce in Two Minutes Flat</image:title>
+      <image:loc>https://images.pexels.com/photos/7696508/pexels-photo-7696508.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:title>How to Fix a Curdled Cream Sauce in 3 Minutes Flat</image:title>
     </image:image>
   </url>
   <url>
@@ -234,8 +254,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/7i6csk1780094394.jpg</image:loc>
-      <image:title>The 2-Minute Starch Slurry Fix for Runny Mac and Cheese Sauce</image:title>
+      <image:loc>https://images.pexels.com/photos/5107163/pexels-photo-5107163.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:title>The 3-Minute Starch Slurry Fix for Runny Mac and Cheese Sauce</image:title>
     </image:image>
   </url>
   <url>
@@ -244,7 +264,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/y4jpgq1560459207.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/35081826/pexels-photo-35081826.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>My Skillet Hack for Crispy Trader Joe’s Orange Chicken Every Single Time</image:title>
     </image:image>
   </url>
@@ -255,7 +275,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.themealdb.com/images/media/meals/xxrxux1503070723.jpg</image:loc>
-      <image:title>Everything Bagel Crusted Air Fryer Salmon in 12 Minutes</image:title>
+      <image:title>Everything Bagel Crusted Air Fryer Salmon in 15 Minutes</image:title>
     </image:image>
   </url>
   <url>
@@ -264,7 +284,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/x2fw9e1560460636.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/6189293/pexels-photo-6189293.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Trader Joe&apos;s Soup Dumplings 10-Minute Chili Crisp Broth Bowl</image:title>
     </image:image>
   </url>
@@ -274,7 +294,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/92wbmf1763252334.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/35081817/pexels-photo-35081817.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>20-Minute Creamy White Chicken Enchilada Skillet (The Costco Hack)</image:title>
     </image:image>
   </url>
@@ -284,7 +304,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/sktequ1764447186.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/7538056/pexels-photo-7538056.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Cook Frozen Chicken Breasts in an Air Fryer Without Drying Them Out</image:title>
     </image:image>
   </url>
@@ -294,7 +314,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/1529446352.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/5779423/pexels-photo-5779423.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>15-Minute Leftover Costco Rotisserie Chicken Buffalo Wraps</image:title>
     </image:image>
   </url>
@@ -304,7 +324,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/5r5rvx1763287943.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/13065176/pexels-photo-13065176.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Air Fryer Crispy Rice Spicy Tuna Bites: The 10-Minute Shortcut</image:title>
     </image:image>
   </url>
@@ -314,8 +334,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/y75q5j1782685779.jpg</image:loc>
-      <image:title>15-Minute Hot Honey Air Fryer Salmon Bites Rice Bowls</image:title>
+      <image:loc>https://images.pexels.com/photos/36481289/pexels-photo-36481289.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:title>13-Minute Hot Honey Air Fryer Salmon Bites Rice Bowls</image:title>
     </image:image>
   </url>
   <url>
@@ -324,7 +344,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/9tddhg1764443699.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/8465261/pexels-photo-8465261.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Air Fryer Baked Cinnamon Apples with Oat Crumble in 15 Minutes</image:title>
     </image:image>
   </url>
@@ -334,7 +354,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/1550441882.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/17461583/pexels-photo-17461583.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Air Fryer Crispy Smashed Baby Potatoes with Garlic Herb Butter</image:title>
     </image:image>
   </url>
@@ -344,8 +364,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/prrirc1763781360.jpg</image:loc>
-      <image:title>The 15-Minute Air Fryer Salmon Hack: No Thawing, No Mess, Just Garlic Butter</image:title>
+      <image:loc>https://images.pexels.com/photos/8964280/pexels-photo-8964280.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:title>The 16-Minute Air Fryer Salmon Hack: No Thawing, No Mess, Just Garlic Butter</image:title>
     </image:image>
   </url>
   <url>
@@ -354,7 +374,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/cj56fs1762340001.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/16353204/pexels-photo-16353204/free-photo-of-makanan-hidangan-ayam-daging.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Make the Aldi Red Bag Chicken Sandwich in the Air Fryer</image:title>
     </image:image>
   </url>
@@ -365,7 +385,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.themealdb.com/images/media/meals/lrfdwz1764438393.jpg</image:loc>
-      <image:title>How to Get That Costco Pizza Crust Crunchy Again in Under 4 Minutes</image:title>
+      <image:title>How to Get That Costco Pizza Crust Crunchy Again in the Air Fryer</image:title>
     </image:image>
   </url>
   <url>
@@ -374,7 +394,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/yleo1y1784839077.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/6659690/pexels-photo-6659690.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Cook Trader Joe&apos;s Cauliflower Gnocchi in the Air Fryer So It Gets Actually Crispy</image:title>
     </image:image>
   </url>
@@ -384,7 +404,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/zc9cwz1763196177.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/17750146/pexels-photo-17750146.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Cozy Creamy Garlic Parmesan Tortellini Soup</image:title>
     </image:image>
   </url>
@@ -404,7 +424,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/vvtvtr1511180578.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/19123122/pexels-photo-19123122.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Soften Hard Brown Sugar in 20 Seconds Flat</image:title>
     </image:image>
   </url>
@@ -414,7 +434,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/28896659/pexels-photo-28896659.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>10-Minute Mediterranean Tuna Salad with Avocado (No Mayo)</image:title>
     </image:image>
   </url>
@@ -434,7 +454,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/ikizdm1763760862.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/15913503/pexels-photo-15913503.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Crispy Air Fryer Salmon Bites with Spicy Mayo Dip</image:title>
     </image:image>
   </url>
@@ -444,7 +464,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/6123318/pexels-photo-6123318.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Clean Wooden Cutting Boards and Strip Garlic Odors with Kosher Salt</image:title>
     </image:image>
   </url>
@@ -464,7 +484,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/wyrqqq1468233628.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/5713768/pexels-photo-5713768.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Bake Juicy Chicken Breast Without Brining or Drying Out</image:title>
     </image:image>
   </url>
@@ -474,7 +494,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/7b862e1763194846.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/31874453/pexels-photo-31874453.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Cozy Spiced Cinnamon Roll Apple Cobbler</image:title>
     </image:image>
   </url>
@@ -494,7 +514,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/kvbotn1581012881.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/3510155/pexels-photo-3510155.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Air Fryer Crispy Brussels Sprouts with Balsamic Glaze</image:title>
     </image:image>
   </url>
@@ -504,7 +524,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/10434722/pexels-photo-10434722.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Store Fresh Cilantro and Parsley So They Last a Full Month</image:title>
     </image:image>
   </url>
@@ -514,7 +534,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/z458v91763817681.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/29872932/pexels-photo-29872932.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>15-Minute Sweet Chili Glazed Meatballs</image:title>
     </image:image>
   </url>
@@ -524,7 +544,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/uryqru1511798039.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/10338450/pexels-photo-10338450.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Creamy White Chicken Chili Made in 25 Minutes: A Food Science Approach</image:title>
     </image:image>
   </url>
@@ -534,7 +554,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/lmc6r51764365554.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/4495798/pexels-photo-4495798.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>3 Ingredient Cloud Bread That Actually Holds Together Without Falling Apart</image:title>
     </image:image>
   </url>
@@ -544,7 +564,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/nmxec11782498644.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/4837033/pexels-photo-4837033.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Test Egg Freshness with a Glass of Water</image:title>
     </image:image>
   </url>
@@ -554,7 +574,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/j223gc1784579841.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/11400975/pexels-photo-11400975.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Crispy Baked Tortilla Pizza That Bakes in Under 10 Minutes</image:title>
     </image:image>
   </url>
@@ -564,7 +584,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/k29viq1585565980.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/6066051/pexels-photo-6066051.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>10-Minute Greek Chickpea Salad with Tangy Feta Dressing</image:title>
     </image:image>
   </url>
@@ -574,7 +594,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/u2lhqb1763331899.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/4669250/pexels-photo-4669250.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Air Fryer Garlic Butter Steak Bites That Beat a $25 Steakhouse Plate</image:title>
     </image:image>
   </url>
@@ -584,7 +604,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1516594798947-e65505dbb29d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/30537297/pexels-photo-30537297.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Clean a Cast Iron Skillet Without Ruining the Seasoning</image:title>
     </image:image>
   </url>
@@ -594,7 +614,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/oal8x31764119345.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/38103947/pexels-photo-38103947.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>The Mac and Cheese My Family Requests Every Single Sunday</image:title>
     </image:image>
   </url>
@@ -604,7 +624,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/y2irzl1585563479.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/3957500/pexels-photo-3957500.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>The Science of 2-Ingredient Bagels: Why Strained Yogurt Changes Everything</image:title>
     </image:image>
   </url>
@@ -614,7 +634,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/34227778/pexels-photo-34227778.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Stop Wasting Produce: The Exact Foil Trick for Crisp Celery and Carrots</image:title>
     </image:image>
   </url>
@@ -624,7 +644,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/5vhbzt1782239221.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/3233282/pexels-photo-3233282.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Crispy Air Fryer Sweet Potato Cubes (Garlic Herb Crunch on a Budget)</image:title>
     </image:image>
   </url>
@@ -634,7 +654,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/pbzcrx1763765096.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/35648025/pexels-photo-35648025.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>15-Minute Beef and Broccoli Stir Fry That Beats the Delivery Fee</image:title>
     </image:image>
   </url>
@@ -644,7 +664,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/lyr07q1782505714.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/12181302/pexels-photo-12181302.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>How to Keep Cut Apples from Turning Brown in Lunchboxes Without Lemon Juice</image:title>
     </image:image>
   </url>
@@ -654,7 +674,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/er4d081765186828.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/28896610/pexels-photo-28896610.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>One-Pot Creamy Chicken and Wild Rice Soup</image:title>
     </image:image>
   </url>
@@ -665,7 +685,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.themealdb.com/images/media/meals/yypvst1511386427.jpg</image:loc>
-      <image:title>Rich &amp; Fudgy 5-Minute Microwave Mug Brownie for Late-Night Cravings</image:title>
+      <image:title>Rich &amp; Fudgy 4-Minute Microwave Mug Brownie for Late-Night Cravings</image:title>
     </image:image>
   </url>
   <url>
@@ -674,7 +694,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/34326275/pexels-photo-34326275.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>One-Pan Creamy Pesto Chicken and Penne</image:title>
     </image:image>
   </url>
@@ -704,7 +724,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/15820912/pexels-photo-15820912.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Better Than The Freezer Aisle: My Crispy Air Fryer French Toast Sticks</image:title>
     </image:image>
   </url>
@@ -714,7 +734,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.pexels.com/photos/31997380/pexels-photo-31997380.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:loc>https://images.pexels.com/photos/5793/food-healthy-hand-cooking.jpg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>The Lazy Girl Guide to Silky Slow Cooker Potato Leek Soup</image:title>
     </image:image>
   </url>
@@ -724,7 +744,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.pexels.com/photos/19813728/pexels-photo-19813728.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:loc>https://images.pexels.com/photos/18491210/pexels-photo-18491210.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>The $0 Rice Hack: Why I Put Ice Cubes in My Microwave (And Saved $25)</image:title>
     </image:image>
   </url>
@@ -744,7 +764,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/q47rkb1762324620.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/4103373/pexels-photo-4103373.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Grandma’s 25-Minute Fluffy Buttermilk Biscuits (Under $3 a Batch!)</image:title>
     </image:image>
   </url>
@@ -754,7 +774,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/4440618/pexels-photo-4440618.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>I Almost Ruined My Favorite Pot: How to Clean Burnt Pots with $1 Pantry Staples</image:title>
     </image:image>
   </url>
@@ -764,7 +784,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/21yc5s1760524759.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/9408166/pexels-photo-9408166.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Forget Soggy Veggies: These Crispy Air Fryer Green Bean Fries Are My New Obsession</image:title>
     </image:image>
   </url>
@@ -794,7 +814,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/7213095/pexels-photo-7213095.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>One-Pan Creamy Tuscan Gnocchi: Ready in 15 Minutes</image:title>
     </image:image>
   </url>
@@ -805,7 +825,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://images.pexels.com/photos/5718126/pexels-photo-5718126.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
-      <image:title>Stop Buying Canned Cranberry Sauce: This 3-Ingredient Homemade Version Takes 10 Minutes</image:title>
+      <image:title>Stop Buying Canned Cranberry Sauce: This 3-Ingredient Homemade Version Takes 12 Minutes</image:title>
     </image:image>
   </url>
   <url>
@@ -814,7 +834,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.pexels.com/photos/10794112/pexels-photo-10794112.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:loc>https://images.pexels.com/photos/38085020/pexels-photo-38085020.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Sheet Pan Maple Dijon Sausage and Veggies for Busy Weeknights</image:title>
     </image:image>
   </url>
@@ -824,7 +844,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.pexels.com/photos/5202240/pexels-photo-5202240.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:loc>https://images.pexels.com/photos/29578915/pexels-photo-29578915.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>This Cranberry Brie Bread is the Only Reason I’m Surviving Tuesday</image:title>
     </image:image>
   </url>
@@ -834,8 +854,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.pexels.com/photos/36295521/pexels-photo-36295521.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
-      <image:title>Forget the 45-Minute Wait: My 10-Minute Caramelized Onion Hack That Actually Works</image:title>
+      <image:loc>https://images.pexels.com/photos/2732443/pexels-photo-2732443.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:title>Forget the 15-Minute Wait: My 15-Minute Caramelized Onion Hack That Actually Works</image:title>
     </image:image>
   </url>
   <url>
@@ -844,7 +864,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1590165482129-1b8b27698780?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/3233282/pexels-photo-3233282.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>The 15-Minute Sweet Potato Casserole (Skip the 1-Hour Bake)</image:title>
     </image:image>
   </url>
@@ -864,7 +884,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.pexels.com/photos/30485743/pexels-photo-30485743.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
+      <image:loc>https://images.pexels.com/photos/30635680/pexels-photo-30635680.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Why Brown Butter Mashed Potatoes Beat $20 Steakhouse Sides</image:title>
     </image:image>
   </url>
@@ -894,7 +914,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/5848069/pexels-photo-5848069.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>The Juicy Air Fryer Turkey Breast Hack That Cut My Deli Bill in Half</image:title>
     </image:image>
   </url>
@@ -914,7 +934,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/28286209/pexels-photo-28286209.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>The 15-Minute Loaded Baked Potato Soup That Saved My Cold Weeknights</image:title>
     </image:image>
   </url>
@@ -924,7 +944,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.themealdb.com/images/media/meals/h3ijwo1581013377.jpg</image:loc>
+      <image:loc>https://images.pexels.com/photos/36939721/pexels-photo-36939721.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Crispy Parmesan Zucchini Fries That Actually Stay Crunchy</image:title>
     </image:image>
   </url>
@@ -984,7 +1004,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/4451860/pexels-photo-4451860.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>20-Minute Creamy Tomato Basil Soup That Saved My Sanity</image:title>
     </image:image>
   </url>
@@ -994,7 +1014,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/38499709/pexels-photo-38499709.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>Why Everyone Is Wrong About How to Peel Hard Boiled Eggs</image:title>
     </image:image>
   </url>
@@ -1014,7 +1034,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
+      <image:loc>https://images.pexels.com/photos/262961/pexels-photo-262961.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200</image:loc>
       <image:title>15-Minute Creamy Garlic Butter Pasta with Lemon</image:title>
     </image:image>
   </url>

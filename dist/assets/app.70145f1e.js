@@ -97,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const loadMoreWrap = document.getElementById('loadMoreWrap');
   const loadMoreBtn = document.getElementById('loadMoreBtn');
   const loadMoreMeta = document.getElementById('loadMoreMeta');
+  const catalogCount = document.getElementById('catalogCount');
   const PAGE_SIZE = 24;
   let visibleLimit = PAGE_SIZE;
   let activeSort = 'newest';
@@ -154,6 +155,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      if (catalogCount) {
+        catalogCount.textContent = query
+          ? 'Showing ' + matchingCount + ' matching recipe' + (matchingCount === 1 ? '' : 's') + ' & guides'
+          : (activeSort === 'saved'
+            ? 'Showing ' + matchingCount + ' saved recipe' + (matchingCount === 1 ? '' : 's')
+            : 'Showing ' + matchingCount + ' recipes & guides');
+      }
+
       if (searchEmpty) {
         searchEmpty.style.display = matchingCount === 0 ? 'block' : 'none';
       }
@@ -206,29 +215,68 @@ document.addEventListener('DOMContentLoaded', () => {
   const scaleBtns = document.querySelectorAll('.scale-btn');
   if (scaleBtns.length > 0) {
     const formatNum = (val) => {
+      if (!isFinite(val)) return '';
+      const whole = Math.floor(val);
+      const frac = val - whole;
+      const fracs = [[0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾']];
+      for (const pair of fracs) {
+        if (Math.abs(frac - pair[0]) < 0.04) return whole > 0 ? whole + pair[1] : pair[1];
+      }
       const rounded = Math.round(val * 4) / 4;
-      const whole = Math.floor(rounded);
-      const frac = rounded - whole;
-      const fracMap = { 0.25: '1/4', 0.5: '1/2', 0.75: '3/4' };
-      if (fracMap[frac]) return whole > 0 ? whole + ' ' + fracMap[frac] : fracMap[frac];
-      return Number.isInteger(rounded) ? String(rounded) : String(Math.round(val * 10) / 10);
+      if (Number.isInteger(rounded)) return String(rounded);
+      const rWhole = Math.floor(rounded);
+      const rMap = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+      if (rMap[rounded - rWhole]) return rWhole > 0 ? rWhole + rMap[rounded - rWhole] : rMap[rounded - rWhole];
+      return String(Math.round(val * 10) / 10);
+    };
+    const formatMetric = (val) => {
+      if (!isFinite(val)) return '';
+      if (val >= 10) return String(Math.round(val));
+      return String(Math.round(val * 10) / 10);
+    };
+    const parseQty = (str) => {
+      const uni = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
+      if (uni[str] !== undefined) return uni[str];
+      const parts = str.trim().split(/\s+/);
+      if (parts.length === 2 && parts[1].includes('/')) {
+        const f = parts[1].split('/');
+        return parseFloat(parts[0]) + (parseFloat(f[0]) / parseFloat(f[1]));
+      }
+      if (str.includes('/')) {
+        const f = str.split('/');
+        return parseFloat(f[0]) / parseFloat(f[1]);
+      }
+      return parseFloat(str);
     };
     const scaleIngredientText = (orig, mult) => {
       if (mult === 1) return orig;
-      return orig.replace(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)/, (match) => {
-        let num = 0;
-        if (match.includes(' ')) {
-          const parts = match.split(/\s+/);
-          const f = parts[1].split('/');
-          num = parseFloat(parts[0]) + (parseFloat(f[0]) / parseFloat(f[1]));
-        } else if (match.includes('/')) {
-          const f = match.split('/');
-          num = parseFloat(f[0]) / parseFloat(f[1]);
-        } else {
-          num = parseFloat(match);
+      let out = orig.replace(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?|[½¼¾⅓⅔])(\s*-\s*(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?))?/, (m, first, rangePart, second) => {
+        const a = parseQty(first);
+        if (!isFinite(a)) return m;
+        let res = formatNum(a * mult);
+        if (second) {
+          const b = parseQty(second);
+          if (isFinite(b)) res += '-' + formatNum(b * mult);
         }
-        return isNaN(num) ? match : formatNum(num * mult);
+        return res;
       });
+      const leadQty = parseQty((orig.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?|[½¼¾⅓⅔])/) || [])[1] || '');
+      if (isFinite(leadQty) && leadQty * mult > 1) {
+        out = out.replace(/^(\S+(?:-\S+)?\s+)cup\b/, '$1cups');
+      }
+      out = out.replace(/\((about\s+)?(\d+(?:\.\d+)?)\s*(g|ml)\b([^)]*)\)/g, (m, about, n, unit, rest) => {
+        const v = parseFloat(n) * mult;
+        if (!isFinite(v)) return m;
+        return '(' + (about || '') + formatMetric(v) + ' ' + unit + (rest || '') + ')';
+      });
+      return out;
+    };
+    const scaleYieldText = (orig, mult) => {
+      if (mult === 1) return orig;
+      return orig.replace(/\d+(?:\.\d+)?/g, (n) => {
+        const v = parseFloat(n) * mult;
+        return isFinite(v) ? formatNum(v) : n;
+      }) + ' (' + mult + 'x)';
     };
 
     const ingLabels = document.querySelectorAll('.ingredients-list label');
@@ -245,9 +293,10 @@ document.addEventListener('DOMContentLoaded', () => {
           lbl.textContent = scaleIngredientText(lbl.dataset.original || lbl.textContent, mult);
         });
         if (yieldEl && yieldEl.dataset.original) {
-          const baseNum = parseFloat(yieldEl.dataset.original);
-          if (!isNaN(baseNum)) {
-            yieldEl.textContent = '🍽️ ' + Math.round(baseNum * mult) + (mult > 1 ? ' (' + mult + 'x)' : '');
+          if (mult === 1) {
+            yieldEl.textContent = yieldEl.dataset.original;
+          } else {
+            yieldEl.textContent = scaleYieldText(yieldEl.dataset.original, mult);
           }
         }
         showToast(mult === 1 ? 'Reset to original 1x servings' : 'Scaled ingredients to ' + mult + 'x batch!');
