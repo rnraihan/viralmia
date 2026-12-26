@@ -37,6 +37,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://viralmia.me/category/desserts-sweets/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://viralmia.me/category/quick-dinners/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
@@ -67,12 +73,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viralmia.me/category/desserts-sweets/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://viralmia.me/category/breakfast-brunch/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
@@ -86,6 +86,16 @@
     <image:image>
       <image:loc>https://www.themealdb.com/images/media/meals/qxytrx1511304021.jpg</image:loc>
       <image:title>10-Minute Mediterranean Couscous Jar Salad for Work</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://viralmia.me/recipes/5-minute-single-serve-cinnamon-roll-in-a-mug/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.themealdb.com/images/media/meals/as88dq1762772486.jpg</image:loc>
+      <image:title>5-Minute Single-Serve Cinnamon Roll in a Mug</image:title>
     </image:image>
   </url>
   <url>
