@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>3-Ingredient Frozen Yogurt Bark with Berries and Honey</title>
+      <link>https://viralmia.me/recipes/3-ingredient-frozen-yogurt-bark-berries/</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/3-ingredient-frozen-yogurt-bark-berries/</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Desserts &amp; Sweets</category>
+      <description>Beat the evening heat with this ultra-fast 3 ingredient frozen yogurt bark with berries and honey. No baking, minimal cleanup, and ready in 15 mins.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/a1mi7t1779643816.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>Air Fryer Trader Joe&apos;s Hashbrown Patties Breakfast Melt</title>
       <link>https://viralmia.me/recipes/air-fryer-trader-joes-hashbrown-patties-breakfast-melt/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/air-fryer-trader-joes-hashbrown-patties-breakfast-melt/</guid>
@@ -221,15 +230,6 @@
       <category>Quick Lunches</category>
       <description>Turn frozen soup dumplings into a rich, spicy broth bowl in 10 minutes using one skillet. The ultimate quick lunch with practically zero dishes to wash.</description>
       <enclosure url="https://images.pexels.com/photos/6189293/pexels-photo-6189293.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
-    </item>
-    <item>
-      <title>20-Minute Creamy White Chicken Enchilada Skillet (The Costco Hack)</title>
-      <link>https://viralmia.me/recipes/costco-rotisserie-chicken-white-enchilada-skillet/</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/costco-rotisserie-chicken-white-enchilada-skillet/</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Quick Dinners</category>
-      <description>Skip the rolling! This creamy white chicken enchilada skillet uses Costco rotisserie chicken and a 20-minute stovetop method for the ultimate cozy weeknight fix.</description>
-      <enclosure url="https://images.pexels.com/photos/35081817/pexels-photo-35081817.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
   </channel>
 </rss>
