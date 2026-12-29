@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>10-Minute Caprese Pesto Grilled Cheese on Sourdough</title>
+      <link>https://viralmia.me/recipes/10-minute-caprese-pesto-grilled-cheese-sourdough/</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/10-minute-caprese-pesto-grilled-cheese-sourdough/</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Quick Lunches</category>
+      <description>Make a crispy caprese pesto grilled cheese on sourdough in just 10 minutes using one skillet. A fast, cheesy lunch with minimal cleanup required.</description>
+      <enclosure url="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" type="image/jpeg" />
+    </item>
+    <item>
       <title>3-Ingredient Frozen Yogurt Bark with Berries and Honey</title>
       <link>https://viralmia.me/recipes/3-ingredient-frozen-yogurt-bark-berries/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/3-ingredient-frozen-yogurt-bark-berries/</guid>
@@ -221,15 +230,6 @@
       <category>Quick Dinners</category>
       <description>Stop eating soggy takeout. Learn my go-to skillet method to make Trader Joe’s Mandarin Orange Chicken extra crunchy with fresh ginger and garlic.</description>
       <enclosure url="https://images.pexels.com/photos/35081826/pexels-photo-35081826.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Everything Bagel Crusted Air Fryer Salmon in 15 Minutes</title>
-      <link>https://viralmia.me/recipes/everything-bagel-air-fryer-salmon-12-minutes/</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/everything-bagel-air-fryer-salmon-12-minutes/</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Air Fryer Meals</category>
-      <description>Make crispy everything bagel air fryer salmon in 15 minutes flat. Skip the $35 delivery fee with this stupidly easy, foolproof weeknight dinner recipe.</description>
-      <enclosure url="https://www.themealdb.com/images/media/meals/xxrxux1503070723.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
