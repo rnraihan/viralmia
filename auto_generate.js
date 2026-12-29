@@ -159,30 +159,101 @@ async function isImageReachable(url) {
   }
 }
 
-// Query TheMealDB's free food photography database for an exact, unused dish photo
-async function findUniqueMealDbImage(topic, usedImages) {
-  const stopWords = new Set(['how', 'to', 'the', 'for', 'with', 'and', 'in', 'a', 'an', 'of', 'my', 'your', 'best', 'easy', 'quick', 'minute', 'minutes', 'viral', 'hack', 'air', 'fryer', 'one', 'pot', 'pan', 'sheet', 'crispy', 'creamy', 'homemade', 'recipe', 'recipes', 'stay', 'keep', 'fresh', 'ways', 'without', 'using', 'under', 'lazy', 'budget', 'ultimate', 'perfect', 'simple']);
-  const words = topic.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(w => w.length >= 4 && !stopWords.has(w));
+// Core dish words for hero-photo relevance. Generic cooking adjectives and
+// equipment words do not prove a photo shows this dish, so they never count.
+const HERO_STOP_WORDS = new Set(['how', 'to', 'the', 'for', 'with', 'and', 'in', 'a', 'an', 'of', 'my', 'your', 'best', 'easy', 'quick', 'minute', 'minutes', 'viral', 'hack', 'air', 'fryer', 'one', 'pot', 'pan', 'sheet', 'crispy', 'creamy', 'homemade', 'recipe', 'recipes', 'stay', 'keep', 'fresh', 'ways', 'without', 'using', 'under', 'lazy', 'budget', 'ultimate', 'perfect', 'simple', 'spicy', 'sweet', 'savory', 'loaded', 'stuffed', 'baked', 'roasted', 'grilled', 'fried', 'frozen', 'single', 'serve', 'small', 'batch']);
+const HERO_PROTEINS = ['chicken', 'turkey', 'beef', 'pork', 'ham', 'bacon', 'sausage', 'shrimp', 'prawn', 'salmon', 'tuna', 'cod', 'fish', 'lamb', 'duck', 'egg', 'tofu'];
 
-  // Try exact food keywords first (longest/most specific words)
-  const searchTerms = [...new Set(words)].slice(0, 5);
+function heroCoreWords(text) {
+  return [...new Set(String(text || '').toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/)
+    .filter(w => w.length >= 3 && !HERO_STOP_WORDS.has(w))
+    .map(w => w.endsWith('ies') ? `${w.slice(0, -3)}y` : (w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w)))];
+}
+
+// A candidate photo is relevant only when its dish name shares at least two
+// core words with the post title (one when the title has a single core word)
+// and shows no protein the title does not name. This rejects e.g. penne pasta
+// for tuna wraps (only "spicy" matched) and shrimp-topped thighs for a
+// chicken-thigh recipe.
+function heroRelevanceScore(title, mealName) {
+  const titleWords = heroCoreWords(title);
+  const mealWords = new Set(heroCoreWords(mealName));
+  const matched = titleWords.filter(w => mealWords.has(w));
+  const foreignProtein = HERO_PROTEINS.some(p => mealWords.has(p) && !titleWords.includes(p));
+  if (foreignProtein) return -1;
+  const required = Math.min(2, titleWords.length);
+  return matched.length >= required ? matched.length : -1;
+}
+
+// Query TheMealDB's free food photography database for a relevant, unused
+// dish photo. Phrase searches run first; single-word searches only collect
+// candidates, which still have to pass the relevance check above.
+async function findUniqueMealDbImage(topic, usedImages) {
+  const words = heroCoreWords(topic);
+  const phrases = [];
+  for (let i = 0; i + 1 < words.length; i++) phrases.push(`${words[i]} ${words[i + 1]}`);
+  const searchTerms = [...new Set([...phrases, ...words])].slice(0, 8);
+  const candidates = new Map();
+
   for (const term of searchTerms) {
     try {
       const res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(term)}`);
       if (!res.ok) continue;
       const data = await res.json();
-      const meals = data.meals || [];
-      for (const meal of meals) {
-        if (meal.strMealThumb && !usedImages.has(meal.strMealThumb)) {
-          if (await isImageReachable(meal.strMealThumb)) {
-            console.log(`📸 Matched unique dish photo via TheMealDB ("${meal.strMeal}")`);
-            return meal.strMealThumb;
-          }
+      for (const meal of data.meals || []) {
+        if (!meal.strMealThumb || usedImages.has(meal.strMealThumb)) continue;
+        const score = heroRelevanceScore(topic, meal.strMeal);
+        if (score >= 0 && !candidates.has(meal.strMealThumb)) {
+          candidates.set(meal.strMealThumb, { meal, score });
         }
       }
     } catch {}
   }
+
+  const ranked = [...candidates.values()].sort((a, b) => b.score - a.score);
+  for (const { meal } of ranked) {
+    if (await isImageReachable(meal.strMealThumb)) {
+      console.log(`📸 Matched relevant dish photo via TheMealDB ("${meal.strMeal}")`);
+      return meal.strMealThumb;
+    }
+  }
   return null;
+}
+
+function parseMinutes(value) {
+  const text = String(value || '').toLowerCase();
+  let total = 0;
+  const hours = text.match(/(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b/);
+  const mins = text.match(/(\d+(?:\.\d+)?)\s*(?:minutes?|mins?)\b/);
+  if (hours) total += parseFloat(hours[1]) * 60;
+  if (mins) total += parseFloat(mins[1]);
+  return Math.round(total);
+}
+
+// Sum explicit durations in the instructions, including passive freeze /
+// chill / marinate / rest time. Ranges count at their upper end. If the steps
+// need longer than prep + cook claims, cookTime grows to cover the difference
+// so the card (and the build-time title normalization) stays honest instead
+// of hiding e.g. a 4-hour freeze behind a "ready in 15 minutes" claim.
+function enforceHonestTimes(recipeData) {
+  const prep = parseMinutes(recipeData.prepTime);
+  const cook = parseMinutes(recipeData.cookTime);
+  let stepMinutes = 0;
+  for (const step of recipeData.instructions || []) {
+    const text = String(step || '').toLowerCase();
+    const pattern = /(?:(\d+(?:\.\d+)?)\s*(?:-|–|to)\s*)?(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)\b/g;
+    let m;
+    while ((m = pattern.exec(text)) !== null) {
+      const amount = parseFloat(m[2]);
+      stepMinutes += m[3].startsWith('h') ? amount * 60 : amount;
+    }
+  }
+  stepMinutes = Math.round(stepMinutes);
+  if (stepMinutes > prep + cook) {
+    recipeData.cookTime = `${cook + (stepMinutes - prep - cook)} mins`;
+    console.log(`⏱️ Step durations total ${stepMinutes} mins; cookTime raised to ${recipeData.cookTime} for an honest total.`);
+  }
+  return recipeData;
 }
 
 function isHighResPhotoUrl(url) {
@@ -383,7 +454,7 @@ STRICT AUTHENTICITY & ANTI-AI FOOTPRINT RULES:
 2. DISTINCT HUMAN VOICE: Write like a real published US food editor—natural contractions, concrete sensory details, realistic kitchen timings, and zero robotic filler.
 3. PRACTICAL KITCHEN LESSON: Share one brief, specific technique insight (e.g., exact pan temp, resting time, moisture trick, or ingredient brand insight). NEVER claim the recipe was tested, reader-rated, or reviewed; do not invent first-person testing anecdotes.
 4. AUTHENTIC US PANTRY & UNITS: Standard US measurements (cups, tbsp, tsp, oz, °F, mins) and natural mentions of real US staples when relevant.
-5. HONEST TIMES & NUMBERS: Any minute claim in the title or description MUST equal prepTime + cookTime exactly (no "15-minute" title for a 22-minute recipe, no "under X minutes" unless total is truly under X). calories and nutrition.calories MUST be identical estimates; kitchen hacks use "N/A" for both. Never include rating/reviewCount fields.
+5. HONEST TIMES & NUMBERS: Any minute claim in the title or description MUST equal prepTime + cookTime exactly (no "15-minute" title for a 22-minute recipe, no "under X minutes" unless total is truly under X). The durations inside your instructions MUST fit within prepTime + cookTime: if a step says steam 5 minutes, cookTime must cover it. Passive time counts too — freezing, chilling, marinating, resting or rising time MUST be included in cookTime, and you must never write "ready in X minutes" when the dish also needs hours to freeze or chill. If the title claims an ingredient count (e.g. "3-Ingredient"), the ingredient list must contain exactly that many ingredients, with nothing extra hidden in the steps. calories and nutrition.calories MUST be identical estimates; kitchen hacks use "N/A" for both. Never include rating/reviewCount fields.
 6. NATURAL STRUCTURAL VARIETY: Write ${chosenStyle.stepRange} (do NOT prefix steps with "Step 1:" — just write each step directly) and ${chosenStyle.faqCount}.
 
 TOPIC TO WRITE ABOUT:
@@ -456,6 +527,7 @@ Return ONLY a valid raw JSON object (no markdown code fences) with these exact k
     if (!recipeData.title || !Array.isArray(recipeData.ingredients) || !Array.isArray(recipeData.instructions)) {
       throw new Error('Generated JSON is missing required recipe fields (title, ingredients, or instructions).');
     }
+    enforceHonestTimes(recipeData);
     // Never publish invented ratings: a new post starts unrated until
     // genuine reader reviews exist.
     delete recipeData.rating;
