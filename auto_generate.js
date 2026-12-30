@@ -292,7 +292,7 @@ async function selectUniqueSmartImage(topic, category, usedImages) {
     pool = CURATED_FOOD_IMAGES.eggs;
   } else if (text.includes('pancake') || text.includes('waffle') || text.includes('breakfast') || text.includes('french toast') || text.includes('oatmeal')) {
     pool = CURATED_FOOD_IMAGES.breakfast;
-  } else if (text.includes('biscuit') || text.includes('bread') || text.includes('brie') || text.includes('roll') || text.includes('garlic knot')) {
+  } else if (text.includes('biscuit') || text.includes('bread') || text.includes('brie') || text.includes('roll') || text.includes('garlic knot') || text.includes('sandwich') || text.includes('sourdough') || text.includes('grilled cheese') || text.includes('toast') || text.includes('taco') || text.includes('wrap') || text.includes('quesadilla') || text.includes('melt')) {
     pool = CURATED_FOOD_IMAGES.bread;
   } else if (text.includes('brownie') || text.includes('cookie') || text.includes('cake') || text.includes('donut') || text.includes('apple crisp') || text.includes('pear crisp') || text.includes('crumble') || text.includes('pie') || text.includes('dessert') || text.includes('chocolate')) {
     pool = CURATED_FOOD_IMAGES.dessert;
@@ -323,18 +323,14 @@ async function selectUniqueSmartImage(topic, category, usedImages) {
     if (await isImageReachable(candidate)) return candidate;
   }
 
-  // 5. Fallback across all curated pools (1200px+ high-res first, then others)
-  const allUnused = [...new Set(Object.values(CURATED_FOOD_IMAGES).flat())].filter(u => !usedImages.has(u));
-  for (const candidate of allUnused.filter(isHighResPhotoUrl)) {
+  // 5. No cross-category fallback: a photo of a different dish is worse
+  // than a neutral kitchen image. If neither TheMealDB nor the matched pool
+  // has a relevant unused photo, use a neutral kitchen/hack image instead of
+  // e.g. a salad bowl on a grilled-cheese post.
+  for (const candidate of CURATED_FOOD_IMAGES.hack.filter(u => !usedImages.has(u))) {
     if (await isImageReachable(candidate)) return candidate;
   }
-  for (const candidate of allUnused.filter(u => !isHighResPhotoUrl(u))) {
-    if (await isImageReachable(candidate)) return candidate;
-  }
-
-  // 6. Last resort: reuse the matched category pool's first image rather
-  // than a random unrelated meal photo.
-  return pool[0];
+  return CURATED_FOOD_IMAGES.hack[0];
 }
 
 // 6 Distinct Authentic Human Editorial Styles (Prevents Robotic Footprint)
