@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>10-Minute Air Fryer S&apos;mores Dip Skillet</title>
+      <link>https://viralmia.me/recipes/10-minute-air-fryer-smores-dip-skillet/</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/10-minute-air-fryer-smores-dip-skillet/</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Desserts &amp; Sweets</category>
+      <description>Make this gooey 10-minute air fryer s&apos;mores dip skillet for under $5. Skip the $18 restaurant dessert and use simple pantry staples like Aldi chocolate chips.</description>
+      <enclosure url="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" type="image/jpeg" />
+    </item>
+    <item>
       <title>10-Minute Caprese Pesto Grilled Cheese on Sourdough</title>
       <link>https://viralmia.me/recipes/10-minute-caprese-pesto-grilled-cheese-sourdough/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/10-minute-caprese-pesto-grilled-cheese-sourdough/</guid>
@@ -221,15 +230,6 @@
       <category>Kitchen Hacks</category>
       <description>Stop your cheese sauce from separating. Learn the science of using a quick starch slurry to fix watery mac and cheese in under 3 minutes.</description>
       <enclosure url="https://images.pexels.com/photos/5107163/pexels-photo-5107163.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
-    </item>
-    <item>
-      <title>My Skillet Hack for Crispy Trader Joe’s Orange Chicken Every Single Time</title>
-      <link>https://viralmia.me/recipes/trader-joes-orange-chicken-crispy-skillet-hack/</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/trader-joes-orange-chicken-crispy-skillet-hack/</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Quick Dinners</category>
-      <description>Stop eating soggy takeout. Learn my go-to skillet method to make Trader Joe’s Mandarin Orange Chicken extra crunchy with fresh ginger and garlic.</description>
-      <enclosure url="https://images.pexels.com/photos/35081826/pexels-photo-35081826.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
   </channel>
 </rss>
