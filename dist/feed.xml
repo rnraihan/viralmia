@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>5-Minute Rotisserie Chicken Caesar Pasta Salad</title>
+      <link>https://viralmia.me/recipes/5-minute-rotisserie-chicken-caesar-pasta-salad/</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/5-minute-rotisserie-chicken-caesar-pasta-salad/</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Quick Lunches</category>
+      <description>Skip the $35 delivery fee and toss together this speedy rotisserie chicken caesar pasta salad using leftover pasta and store-bought dressing.</description>
+      <enclosure url="https://images.pexels.com/photos/36895511/pexels-photo-36895511.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
+    </item>
+    <item>
       <title>10-Minute Air Fryer S&apos;mores Dip Skillet</title>
       <link>https://viralmia.me/recipes/10-minute-air-fryer-smores-dip-skillet/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/10-minute-air-fryer-smores-dip-skillet/</guid>
@@ -221,15 +230,6 @@
       <category>Comfort Food</category>
       <description>Tired of takeout fees? This 20-minute marry me chickpeas skillet turns two pantry cans, sun-dried tomatoes, and cream into a fast, rich dinner.</description>
       <enclosure url="https://www.themealdb.com/images/media/meals/ctw3ba1763788978.jpg" type="image/jpeg" />
-    </item>
-    <item>
-      <title>How to Fix a Curdled Cream Sauce in 3 Minutes Flat</title>
-      <link>https://viralmia.me/recipes/how-to-fix-curdled-cream-sauce/</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/how-to-fix-curdled-cream-sauce/</guid>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Kitchen Hacks</category>
-      <description>Don&apos;t toss that broken alfredo pan. Learn how to fix curdled cream sauce using basic fridge items without starting over or wasting expensive dairy.</description>
-      <enclosure url="https://images.pexels.com/photos/7696508/pexels-photo-7696508.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
   </channel>
 </rss>
