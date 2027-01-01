@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>10-Minute High-Protein Turkey Taco Bento Box</title>
+      <link>https://viralmia.me/recipes/10-minute-high-protein-turkey-taco-bento-box/</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/10-minute-high-protein-turkey-taco-bento-box/</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Quick Lunches</category>
+      <description>Pack a rapid lunch with this 10-minute high-protein turkey taco bento box. Learn how temperature management prevents soggy greens and keeps taco meat juicy.</description>
+      <enclosure url="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" type="image/jpeg" />
+    </item>
+    <item>
       <title>Air Fryer Honey Garlic Pork Tenderloin in 35 Minutes</title>
       <link>https://viralmia.me/recipes/air-fryer-honey-garlic-pork-tenderloin/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/air-fryer-honey-garlic-pork-tenderloin/</guid>
@@ -221,15 +230,6 @@
       <category>Quick Dinners</category>
       <description>Make creamy, high-protein cottage cheese alfredo pasta in 12 minutes using a blender sauce. Rich, cheesy comfort without heavy cream.</description>
       <enclosure url="https://images.pexels.com/photos/11220208/pexels-photo-11220208.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
-    </item>
-    <item>
-      <title>How to Thaw Ground Beef Fast Without Microwave Gray Edges</title>
-      <link>https://viralmia.me/recipes/thaw-ground-beef-fast-without-microwave/</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/thaw-ground-beef-fast-without-microwave/</guid>
-      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Kitchen Hacks</category>
-      <description>Learn how to thaw ground beef fast without microwave partial cooking using this simple warm-water bath and ziplock bag method for weeknight dinners.</description>
-      <enclosure url="https://images.pexels.com/photos/7284305/pexels-photo-7284305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
   </channel>
 </rss>
