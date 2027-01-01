@@ -7,6 +7,15 @@
     <language>en-us</language>
     <atom:link href="https://viralmia.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Air Fryer Honey Garlic Pork Tenderloin in 35 Minutes</title>
+      <link>https://viralmia.me/recipes/air-fryer-honey-garlic-pork-tenderloin/</link>
+      <guid isPermaLink="true">https://viralmia.me/recipes/air-fryer-honey-garlic-pork-tenderloin/</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <category>Air Fryer Meals</category>
+      <description>Make an easy air fryer honey garlic pork tenderloin in just 35 minutes. Juicy pork coated in a sticky soy-honey glaze for busy weeknight family dinners.</description>
+      <enclosure url="https://www.themealdb.com/images/media/meals/wympxc1779734808.jpg" type="image/jpeg" />
+    </item>
+    <item>
       <title>5-Minute Rotisserie Chicken Caesar Pasta Salad</title>
       <link>https://viralmia.me/recipes/5-minute-rotisserie-chicken-caesar-pasta-salad/</link>
       <guid isPermaLink="true">https://viralmia.me/recipes/5-minute-rotisserie-chicken-caesar-pasta-salad/</guid>
@@ -221,15 +230,6 @@
       <category>Kitchen Hacks</category>
       <description>Learn how to thaw ground beef fast without microwave partial cooking using this simple warm-water bath and ziplock bag method for weeknight dinners.</description>
       <enclosure url="https://images.pexels.com/photos/7284305/pexels-photo-7284305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
-    </item>
-    <item>
-      <title>15-Minute Garlic Boursin Cheese Pasta with Baby Spinach</title>
-      <link>https://viralmia.me/recipes/15-minute-boursin-cheese-pasta-spinach/</link>
-      <guid isPermaLink="true">https://viralmia.me/recipes/15-minute-boursin-cheese-pasta-spinach/</guid>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Quick Dinners</category>
-      <description>Master creamy 15 minute boursin cheese pasta spinach with zero heavy cream. Learn the starch emulsion trick that keeps garlic-herb cheese silky every time.</description>
-      <enclosure url="https://images.pexels.com/photos/4730689/pexels-photo-4730689.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" type="image/jpeg" />
     </item>
   </channel>
 </rss>
